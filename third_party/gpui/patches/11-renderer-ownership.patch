@@ -1,0 +1,217 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
+@@ -1,9 +1,9 @@
+ use std::{
+-    mem::ManuallyDrop,
+     sync::{Arc, OnceLock},
+ };
+ 
+ use ::util::ResultExt;
++use crate::loof_resource_slot::ResourceSlot;
+ use anyhow::{Context, Result};
+ use windows::{
+     Win32::{
+@@ -38,9 +38,11 @@
+ 
+ pub(crate) struct DirectXRenderer {
+     hwnd: HWND,
++    size: (u32, u32),
++    disable_direct_composition: bool,
+     atlas: Arc<DirectXAtlas>,
+-    devices: ManuallyDrop<DirectXRendererDevices>,
+-    resources: ManuallyDrop<DirectXResources>,
++    devices: ResourceSlot<DirectXRendererDevices>,
++    resources: ResourceSlot<DirectXResources>,
+     globals: DirectXGlobalElements,
+     pipelines: DirectXRenderPipelines,
+     direct_composition: Option<DirectComposition>,
+@@ -60,7 +62,7 @@
+ struct DirectXResources {
+     // Direct3D rendering objects
+     swap_chain: IDXGISwapChain1,
+-    render_target: ManuallyDrop<ID3D11Texture2D>,
++    render_target: ResourceSlot<ID3D11Texture2D>,
+     render_target_view: [Option<ID3D11RenderTargetView>; 1],
+ 
+     // Path intermediate textures (with MSAA)
+@@ -100,7 +102,7 @@
+     pub(crate) fn new(
+         directx_devices: &DirectXDevices,
+         disable_direct_composition: bool,
+-    ) -> Result<ManuallyDrop<Self>> {
++    ) -> Result<ResourceSlot<Self>> {
+         let DirectXDevices {
+             adapter,
+             dxgi_factory,
+@@ -113,7 +115,7 @@
+             Some(device.cast().context("Creating DXGI device")?)
+         };
+ 
+-        Ok(ManuallyDrop::new(Self {
++        Ok(ResourceSlot::new(Self {
+             adapter: adapter.clone(),
+             dxgi_factory: dxgi_factory.clone(),
+             device: device.clone(),
+@@ -157,6 +159,8 @@
+ 
+         Ok(DirectXRenderer {
+             hwnd,
++            size: (1, 1),
++            disable_direct_composition,
+             atlas,
+             devices,
+             resources,
+@@ -172,6 +176,7 @@
+     }
+ 
+     fn pre_draw(&self) -> Result<()> {
++        anyhow::ensure!(self.resources.is_present() && self.resources.render_target.is_present(), "renderer resources unavailable after failure");
+         update_buffer(
+             &self.devices.device_context,
+             self.globals.global_params_buffer[0].as_ref().unwrap(),
+@@ -224,7 +229,7 @@
+     }
+ 
+     fn handle_device_lost_impl(&mut self, directx_devices: &DirectXDevices) -> Result<()> {
+-        let disable_direct_composition = self.direct_composition.is_none();
++        let disable_direct_composition = self.disable_direct_composition;
+ 
+         unsafe {
+             #[cfg(debug_assertions)]
+@@ -232,7 +237,8 @@
+                 .context("Failed to report live objects after device lost")
+                 .log_err();
+ 
+-            ManuallyDrop::drop(&mut self.resources);
++            drop(self.direct_composition.take());
++            self.resources.clear();
+             self.devices.device_context.OMSetRenderTargets(None, None);
+             self.devices.device_context.ClearState();
+             self.devices.device_context.Flush();
+@@ -242,16 +248,15 @@
+                 .context("Failed to report live objects after device lost")
+                 .log_err();
+ 
+-            drop(self.direct_composition.take());
+-            ManuallyDrop::drop(&mut self.devices);
++            // Keep a valid device owner until its replacement is ready.
+         }
+ 
+         let devices = DirectXRendererDevices::new(directx_devices, disable_direct_composition)
+             .context("Recreating DirectX devices")?;
+         let resources = DirectXResources::new(
+             &devices,
+-            self.resources.width,
+-            self.resources.height,
++            self.size.0,
++            self.size.1,
+             self.hwnd,
+             disable_direct_composition,
+         )?;
+@@ -316,18 +321,18 @@
+     }
+ 
+     pub(crate) fn resize(&mut self, new_size: Size<DevicePixels>) -> Result<()> {
++        anyhow::ensure!(self.resources.is_present(), "renderer recovery required before resize");
+         let width = new_size.width.0.max(1) as u32;
+         let height = new_size.height.0.max(1) as u32;
+-        if self.resources.width == width && self.resources.height == height {
++        if self.resources.width == width && self.resources.height == height && self.resources.render_target.is_present() {
+             return Ok(());
+         }
+-        self.resources.width = width;
+-        self.resources.height = height;
++        self.size = (width, height);
+ 
+         // Clear the render target before resizing
+         unsafe { self.devices.device_context.OMSetRenderTargets(None, None) };
+-        unsafe { ManuallyDrop::drop(&mut self.resources.render_target) };
+-        drop(self.resources.render_target_view[0].take().unwrap());
++        self.resources.render_target.clear();
++        self.resources.render_target_view[0].take();
+ 
+         // Resizing the swap chain requires a call to the underlying DXGI adapter, which can return the device removed error.
+         // The app might have moved to a monitor that's attached to a different graphics device.
+@@ -348,6 +353,8 @@
+ 
+         self.resources
+             .recreate_resources(&self.devices, width, height)?;
++        self.resources.width = width;
++        self.resources.height = height;
+         unsafe {
+             self.devices
+                 .device_context
+@@ -659,7 +666,7 @@
+         height: u32,
+         hwnd: HWND,
+         disable_direct_composition: bool,
+-    ) -> Result<ManuallyDrop<Self>> {
++    ) -> Result<ResourceSlot<Self>> {
+         let swap_chain = if disable_direct_composition {
+             create_swap_chain(&devices.dxgi_factory, &devices.device, hwnd, width, height)?
+         } else {
+@@ -682,7 +689,7 @@
+         ) = create_resources(devices, &swap_chain, width, height)?;
+         set_rasterizer_state(&devices.device, &devices.device_context)?;
+ 
+-        Ok(ManuallyDrop::new(Self {
++        Ok(ResourceSlot::new(Self {
+             swap_chain,
+             render_target,
+             render_target_view,
+@@ -996,20 +1003,16 @@
+ 
+ impl Drop for DirectXRenderer {
+     fn drop(&mut self) {
+-        #[cfg(debug_assertions)]
+-        report_live_objects(&self.devices.device).ok();
++        // Remove the composition reference before releasing render resources.
++        drop(self.direct_composition.take());
+         unsafe {
+-            ManuallyDrop::drop(&mut self.devices);
+-            ManuallyDrop::drop(&mut self.resources);
+-        }
+-    }
+-}
+-
+-impl Drop for DirectXResources {
+-    fn drop(&mut self) {
+-        unsafe {
+-            ManuallyDrop::drop(&mut self.render_target);
+-        }
++            self.devices.device_context.OMSetRenderTargets(None, None);
++            self.devices.device_context.ClearState();
++            self.devices.device_context.Flush();
++        }
++        self.resources.clear();
++        // ResourceSlot releases each live COM owner exactly once, including
++        // partially constructed locals on every error return.
+     }
+ }
+ 
+@@ -1082,7 +1085,7 @@
+     width: u32,
+     height: u32,
+ ) -> Result<(
+-    ManuallyDrop<ID3D11Texture2D>,
++    ResourceSlot<ID3D11Texture2D>,
+     [Option<ID3D11RenderTargetView>; 1],
+     ID3D11Texture2D,
+     [Option<ID3D11ShaderResourceView>; 1],
+@@ -1113,14 +1116,14 @@
+     swap_chain: &IDXGISwapChain1,
+     device: &ID3D11Device,
+ ) -> Result<(
+-    ManuallyDrop<ID3D11Texture2D>,
++    ResourceSlot<ID3D11Texture2D>,
+     [Option<ID3D11RenderTargetView>; 1],
+ )> {
+     let render_target: ID3D11Texture2D = unsafe { swap_chain.GetBuffer(0) }?;
+     let mut render_target_view = None;
+     unsafe { device.CreateRenderTargetView(&render_target, None, Some(&mut render_target_view))? };
+     Ok((
+-        ManuallyDrop::new(render_target),
++        ResourceSlot::new(render_target),
+         [Some(render_target_view.unwrap())],
+     ))
+ }

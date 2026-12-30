@@ -1,0 +1,732 @@
+# Shell background registry: shared background, Neon contours and Chromatic motion.
+
+schema = 1
+domain = "shell"
+
+# ── shell ──
+[[node]]
+id = "shell"
+label = "Shell"
+facet = "activation"
+parent = "shell"
+
+# ── shell.background ──
+[[node]]
+id = "shell.background"
+label = "Background"
+facet = "background"
+summary = ["shell.background.material", "shell.background.color", "shell.background.blur-radius"]
+search_terms = ["glass", "backdrop", "wallpaper blur"]
+
+[[param]]
+id = "shell.background.material"
+kind = "material"
+default = "wallpaper"
+level = "simple"
+document = "theme"
+widget = "custom:material-grid"
+label = "Material"
+description = "What shows through the Bars, Docks and popups: a Windows material, a blur of what is behind them, or Glass. Blur and Glass need Windows build 28000 or later and use more graphics power."
+aliases = ["--shell-background-material"]
+consumers = []
+values = ["off", "wallpaper", "blur", "custom-glass", "acrylic", "thin", "mica", "mica-alt"]
+value_labels = { off = "No material", wallpaper = "Windows Blur", blur = "Blur", custom-glass = "Glass", acrylic = "Acrylic", thin = "Thin", mica = "Mica", mica-alt = "Mica Alt" }
+search_terms = ["glass", "blur", "acrylic", "mica", "backdrop"]
+
+# ── shell.background.veil ──
+[[node]]
+id = "shell.background.veil"
+label = "Veil"
+facet = "background"
+
+[[param]]
+id = "shell.background.veil.color"
+kind = "color"
+default = "#58506e"
+level = "simple"
+document = "theme"
+label = "Veil color"
+description = "Color Windows lays over the Acrylic and Thin materials, under the background color."
+aliases = ["--shell-background-veil-color"]
+consumers = []
+when = "shell.background.material in [acrylic, thin]"
+search_terms = ["veil", "acrylic", "mica", "tint"]
+
+[[param]]
+id = "shell.background.veil.strength"
+kind = "number"
+default = "0.35"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil strength"
+description = "How much the veil color covers the material. At 0 the veil is gone."
+aliases = ["--shell-background-veil-strength"]
+consumers = []
+when = "shell.background.material in [acrylic, thin]"
+search_terms = ["veil", "transparency", "acrylic", "mica"]
+
+[[param]]
+id = "shell.background.veil.depth"
+kind = "number"
+default = "0.25"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil depth"
+description = "How deeply the veil color soaks into the blur. At 0 the blur is left as it is."
+aliases = ["--shell-background-veil-depth"]
+consumers = []
+when = "shell.background.material in [acrylic, thin]"
+search_terms = ["veil", "luminosity", "darkness", "acrylic", "mica"]
+
+[[param]]
+id = "shell.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.plane.surface} calc({material.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Color laid over the material of the Bars, Docks and popups. The more transparent it is, the more the material shows through."
+aliases = ["--shell-background-color"]
+consumers = []
+references = ["palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour", "transparency", "alpha", "see-through"]
+
+[[param]]
+id = "shell.background.blur-radius"
+kind = "length"
+default = "1.5px"
+min = 0
+max = 250
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Blur radius"
+description = "How strongly what is behind the Bars, Docks and popups is blurred."
+aliases = ["--shell-background-blur-radius"]
+consumers = []
+when = "shell.background.material in [blur, custom-glass]"
+search_terms = ["frosted", "softness", "frost"]
+
+# ── shell.background.custom-glass ──
+[[node]]
+id = "shell.background.custom-glass"
+label = "Custom glass"
+facet = "background"
+
+[[param]]
+id = "shell.background.custom-glass.preset"
+kind = "enum"
+default = "clear-glass"
+level = "simple"
+document = "theme"
+widget = "custom:glass-preset-grid"
+label = "Glass preset"
+description = "A ready-made Glass to start from: Clear Glass, or Vivid Glass, which spreads colors more and shines more. Changing a Glass setting below switches it to Custom."
+aliases = ["--shell-custom-glass-preset"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+values = ["clear-glass", "vivid-glass", "custom"]
+value_labels = { clear-glass = "Clear Glass", vivid-glass = "Vivid Glass", custom = "Custom" }
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.refraction"
+kind = "number"
+default = "3.5"
+min = 0
+max = 60
+step = 0.25
+unit = "px"
+level = "simple"
+document = "theme"
+label = "Refraction"
+description = "How far the rim of the Glass moves what is behind it."
+aliases = ["--shell-custom-glass-refraction"]
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.content-depth"
+kind = "number"
+default = "0.5"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Content depth"
+description = "How deep icons and text sit in the Glass of the Bars and Docks, and in a liquid popup while it ripples. At 0 they float on its surface, untouched by its refraction; at 1 they are fully in the Glass, bent exactly like what is behind it."
+aliases = ["--shell-custom-glass-content-depth"]
+consumers = ["popup"]
+when = "shell.background.material == custom-glass"
+search_terms = ["refraction", "icons", "readable", "lens", "distortion", "float"]
+
+[[param]]
+id = "shell.background.custom-glass.content-tone"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Content tone"
+description = "How much of the saturation and the light floor of the Glass icons and text take. At 0 they keep their own colors."
+aliases = ["--shell-custom-glass-content-tone"]
+consumers = []
+when = "shell.background.material == custom-glass"
+search_terms = ["saturation", "light floor", "colors", "icons", "milky"]
+
+[[param]]
+id = "shell.background.custom-glass.depth"
+kind = "length"
+default = "14px"
+min = 0
+max = 60
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Depth"
+description = "Width of the curved rim of the Glass, where it bends what is behind it."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.curve"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Curve"
+description = "How the Glass curves: at 0 the bend hugs the edge and a long shape swells across its width only; at 1 the bend spreads over the whole depth and the swell over the whole length."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.outer-ring"
+kind = "length"
+default = "0px"
+min = 0
+max = 20
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Outer ring"
+description = "A thin ring at the very edge that bends the other way and pulls in what is just outside the Glass."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.dispersion"
+kind = "number"
+default = "0.3"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Dispersion"
+description = "How far colors split apart where the Glass bends, as through a prism."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.magnify"
+kind = "number"
+default = "1"
+min = 1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Magnify"
+description = "How much the middle of the Glass swells, like a drop: what is behind grows towards the middle and stays in place at the edge."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.thickness"
+kind = "number"
+default = "0"
+min = 0
+max = 50
+step = 1
+level = "simple"
+document = "theme"
+label = "Thickness"
+description = "How much more of what is behind the Glass shows through it, drawn smaller into its bounds as a thick lens does: at 10, an area 10 % wider and taller. With Magnify, the edges are drawn smaller and the middle larger."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.saturation"
+kind = "number"
+default = "1"
+min = 0
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Saturation"
+description = "How vivid colors are through the Glass."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.light-floor"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Light floor"
+description = "Lifts the darkest tones seen through the Glass, for a milkier Glass."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.rim"
+kind = "number"
+default = "0.5"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Rim"
+description = "Strength of the light caught by the edge of the Glass."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.rim-width"
+kind = "length"
+default = "1.2px"
+min = 0.5
+max = 6
+step = 0.1
+level = "simple"
+document = "theme"
+label = "Rim width"
+description = "Thickness of the light caught by the edge."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.dark-edge"
+kind = "number"
+default = "0.3"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Dark edge"
+description = "A dark line just inside the edge, which gives the Glass its thickness."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.light-spill"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Light spill"
+description = "How much light from around the Glass spills onto its edge."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.inner-glow"
+kind = "number"
+default = "0.15"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Inner glow"
+description = "Brightens the rim on the side the light leaves the Glass by."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.background.custom-glass.inner-shade"
+kind = "number"
+default = "0.1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Inner shade"
+description = "Shades the rim on the side the light enters the Glass by."
+consumers = ["bar", "dock", "popup", "material"]
+when = "shell.background.material == custom-glass"
+
+# ── shell.background.grain ──
+[[node]]
+id = "shell.background.grain"
+label = "Grain"
+facet = "background"
+link = "material.grain"
+
+[[param]]
+id = "shell.background.grain.opacity"
+kind = "number"
+default = "{material.grain.opacity}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Grain opacity"
+description = "Strength of the fine grain texture over the material."
+aliases = ["--shell-background-grain-opacity"]
+consumers = []
+references = ["material.grain.opacity"]
+when = "shell.background.material != off"
+
+[[param]]
+id = "shell.background.grain.size"
+kind = "length"
+default = "{material.grain.size}"
+min = 8
+max = 320
+step = 8
+level = "simple"
+document = "theme"
+label = "Grain size"
+description = "Size of the grain: lower values give a finer grain."
+aliases = ["--shell-background-grain-size"]
+consumers = []
+references = ["material.grain.size"]
+when = "shell.background.material != off"
+
+[[param]]
+id = "shell.background.grain.grey"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Grey grain"
+description = "Draws the grain in grey only, without its specks of color."
+consumers = ["bar", "dock", "popup"]
+when = "shell.background.material != off"
+
+# ── shell.chromatic-motion ──
+[[node]]
+id = "shell.chromatic-motion"
+label = "Chromatic motion"
+facet = "content"
+toggle = "shell.chromatic-motion.enabled"
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.chromatic-motion.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Enable chromatic motion"
+description = "Animates a wash of color taken from what is seen through the Glass."
+aliases = ["--shell-custom-glass-motion-enabled"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.pattern"
+kind = "set"
+min_items = 1
+value_type = "glass-motion-pattern"
+default = "orbit"
+level = "simple"
+document = "theme"
+label = "Motion patterns"
+description = "The paths the moving colors follow, and the Neon contours too when they move. Patterns chosen together add up their moves."
+aliases = ["--shell-custom-glass-motion-pattern"]
+consumers = ["bar", "popup", "material"]
+values = ["drift", "orbit", "flow", "random", "zap", "flicker", "lightning", "depth"]
+value_labels = { drift = "Drift", orbit = "Orbit", flow = "Flow", random = "Random", zap = "Zap", flicker = "Flicker", lightning = "Lightning", depth = "Depth" }
+
+[[param]]
+id = "shell.chromatic-motion.target"
+kind = "enum"
+value_type = "glass-motion-target"
+default = "both"
+level = "simple"
+document = "theme"
+label = "Target"
+description = "What moves: the color wash, the Neon contours, or both."
+aliases = ["--shell-custom-glass-motion-target"]
+consumers = ["bar", "popup", "material"]
+values = ["background", "neon", "both"]
+value_labels = { background = "Background", neon = "Neon contours", both = "Background + Neon" }
+
+[[param]]
+id = "shell.chromatic-motion.amount"
+kind = "length"
+default = "1.8px"
+min = 0
+max = 40
+step = 0.1
+level = "simple"
+document = "theme"
+label = "Motion amount"
+description = "How far the colors move. Small, fast moves flicker; large, slow ones drift."
+aliases = ["--shell-custom-glass-motion-amount"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.speed"
+kind = "number"
+default = ".75"
+min = 0
+max = 5
+step = 0.05
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Motion speed"
+description = "How fast the colors move. When Windows reduces motion, the colors stay but stop moving."
+aliases = ["--shell-custom-glass-motion-speed"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.frequency"
+kind = "number"
+default = ".5"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Event frequency"
+description = "How often the patterns that act by fits do so: the bursts of Zap, the misfires of Flicker, the strikes of Lightning."
+aliases = ["--shell-custom-glass-motion-frequency"]
+consumers = ["bar", "popup", "material"]
+when = "shell.chromatic-motion.pattern in [zap, flicker, lightning]"
+
+[[param]]
+id = "shell.chromatic-motion.intensity"
+kind = "number"
+default = "1"
+min = 0
+max = 2
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Event intensity"
+description = "How strongly those fits show, in movement and in light."
+aliases = ["--shell-custom-glass-motion-intensity"]
+consumers = ["bar", "popup", "material"]
+when = "shell.chromatic-motion.pattern in [zap, flicker, lightning]"
+
+[[param]]
+id = "shell.chromatic-motion.scale"
+kind = "number"
+default = "15"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Color scale"
+description = "Size of the color patches: higher values make wider patches."
+aliases = ["--shell-custom-glass-motion-scale"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.fluidity"
+kind = "number"
+default = "20"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Fluidity"
+description = "How much the moving colors spread, from sharp color echoes to a smooth, liquid wash."
+aliases = ["--shell-custom-glass-motion-fluidity"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.mix"
+kind = "number"
+default = "35"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Color mixing"
+description = "How strong the two moving colors are."
+aliases = ["--shell-custom-glass-motion-mix"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.image-preservation"
+kind = "number"
+default = "100"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Image preservation"
+description = "How much of the image behind stays visible under the moving colors. 0 replaces it with color entirely."
+aliases = ["--shell-custom-glass-motion-image-preservation"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.primary"
+reference = true
+kind = "color"
+default = "#14f5ff"
+level = "simple"
+document = "theme"
+label = "Primary nuance"
+description = "First color of the moving wash."
+aliases = ["--shell-custom-glass-motion-primary"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.chromatic-motion.secondary"
+reference = true
+kind = "color"
+default = "#ff14c7"
+level = "simple"
+document = "theme"
+label = "Secondary nuance"
+description = "Second color of the moving wash."
+aliases = ["--shell-custom-glass-motion-secondary"]
+consumers = ["bar", "popup", "material"]
+
+# ── shell.neon ──
+[[node]]
+id = "shell.neon"
+label = "Neon contours"
+facet = "content"
+toggle = "shell.neon.enabled"
+when = "shell.background.material == custom-glass"
+
+[[param]]
+id = "shell.neon.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Enable Neon contours"
+description = "Draws glowing outlines, in two colors, of the shapes seen through the Glass. gloof's own text and borders are never outlined."
+aliases = ["--shell-custom-glass-neon-enabled"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.neon.intensity"
+kind = "number"
+default = "1"
+min = 0
+max = 2
+step = 0.05
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Intensity"
+description = "How bright the glowing outlines are."
+aliases = ["--shell-custom-glass-neon-intensity"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.neon.sensitivity"
+kind = "number"
+default = ".9"
+min = 0
+max = 2
+step = 0.05
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Edge sensitivity"
+description = "How many outlines are drawn: higher values also outline fainter shapes."
+aliases = ["--shell-custom-glass-neon-sensitivity"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.neon.softness"
+kind = "length"
+default = "1.25px"
+min = 0
+max = 5
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Line softness"
+description = "Softens and thickens the glowing outlines."
+aliases = ["--shell-custom-glass-neon-softness"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.neon.separation"
+kind = "length"
+default = "1.5px"
+min = 0
+max = 8
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Chromatic separation"
+description = "Distance between the two colored outlines."
+aliases = ["--shell-custom-glass-neon-separation"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.neon.primary"
+reference = true
+kind = "color"
+default = "#14f5ff"
+level = "simple"
+document = "theme"
+label = "Primary color"
+description = "Color of the first glowing outline."
+aliases = ["--shell-custom-glass-neon-primary"]
+consumers = ["bar", "popup", "material"]
+
+[[param]]
+id = "shell.neon.secondary"
+reference = true
+kind = "color"
+default = "#ff14c7"
+level = "simple"
+document = "theme"
+label = "Secondary color"
+description = "Color of the second glowing outline."
+aliases = ["--shell-custom-glass-neon-secondary"]
+consumers = ["bar", "popup", "material"]

@@ -1,0 +1,4149 @@
+{
+  "values": {
+    "bar.background.blur-radius": {
+      "value": {
+        "kind": "length",
+        "value": 1.5
+      },
+      "origin": "registry"
+    },
+    "bar.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.05490196,
+          "g": 0.058823533,
+          "b": 0.07450981,
+          "a": 0.72
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.background.content-depth": {
+      "value": {
+        "kind": "number",
+        "value": 0.5
+      },
+      "origin": "registry"
+    },
+    "bar.background.content-tone": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.background.grain.opacity": {
+      "value": {
+        "kind": "number",
+        "value": 0.08
+      },
+      "origin": "registry"
+    },
+    "bar.background.grain.size": {
+      "value": {
+        "kind": "length",
+        "value": 160.0
+      },
+      "origin": "registry"
+    },
+    "bar.background.islands": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.background.material": {
+      "value": {
+        "kind": "material",
+        "value": "wallpaper"
+      },
+      "origin": "registry"
+    },
+    "bar.background.veil.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.34509805,
+          "g": 0.3137255,
+          "b": 0.43137255,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.background.veil.depth": {
+      "value": {
+        "kind": "number",
+        "value": 0.25
+      },
+      "origin": "registry"
+    },
+    "bar.background.veil.strength": {
+      "value": {
+        "kind": "number",
+        "value": 0.35
+      },
+      "origin": "registry"
+    },
+    "bar.composed.accent": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.composed.muted-text": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.5411765,
+          "g": 0.56078434,
+          "b": 0.61960787,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.composed.text": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.color.bottom": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 0.18
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.color.left": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 0.18
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.color.right": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 0.18
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.color.top": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 0.18
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.width.bottom": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.width.left": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.width.right": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.border.width.top": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.extent": {
+      "value": {
+        "kind": "dock_extent",
+        "value": "fill"
+      },
+      "origin": "registry"
+    },
+    "bar.frame.margin.bottom": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.margin.left": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.margin.right": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.margin.top": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.padding.bottom": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 14.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 14.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.padding.top": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.radius.bottom-left": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.radius.bottom-right": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.radius.top-left": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.frame.radius.top-right": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.layout.gap": {
+      "value": {
+        "kind": "length",
+        "value": 14.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.adaptive-icon-contrast.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.gap": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icon-size": {
+      "value": {
+        "kind": "length",
+        "value": 18.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.brightness": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.contrast": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.grayscale": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.idle-opacity": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.saturation": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.tint": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.applications.icons.tint-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.modules.common.hover.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 0.08
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.modules.common.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.common.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.common.radius": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.datetime.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.datetime.icon.gap": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.media.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.height": {
+      "value": {
+        "kind": "length",
+        "value": 24.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.modules.separator.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.start.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.system-menu.action-icon.lock": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.system-menu.action-icon.restart": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.system-menu.action-icon.shutdown": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.system-menu.action-icon.sign-out": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.system-menu.action-icon.sleep": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.system-menu.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.system-menu.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.adaptive-icon-contrast.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.gap": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icon-size": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icons.brightness": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icons.contrast": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icons.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icons.grayscale": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icons.saturation": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icons.tint": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.icons.tint-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "bar.modules.tray.size": {
+      "value": {
+        "kind": "length",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "bar.modules.vol.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "bar.modules.vol.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "bar.modules.weather.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.amount": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.character": {
+      "value": {
+        "kind": "dock_liquid",
+        "value": "water"
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.damping": {
+      "value": {
+        "kind": "number",
+        "value": 7.0
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.highlights": {
+      "value": {
+        "kind": "number",
+        "value": 0.4
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.stiffness": {
+      "value": {
+        "kind": "number",
+        "value": 280.0
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.viscosity": {
+      "value": {
+        "kind": "number",
+        "value": 300.0
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.wake-strength": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.wake-width": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "bar.motion.liquid.wave-speed": {
+      "value": {
+        "kind": "number",
+        "value": 380.0
+      },
+      "origin": "registry"
+    },
+    "effects.systray-drag.drop-arc": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.drop-duration-ms": {
+      "value": {
+        "kind": "number",
+        "value": 220.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.ghost-background": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 1.0,
+          "g": 0.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.ghost-radius": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.indicator-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.indicator-glow": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.insertion-duration-ms": {
+      "value": {
+        "kind": "number",
+        "value": 150.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.landing-bounce-scale": {
+      "value": {
+        "kind": "number",
+        "value": 1.3
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.landing-duration-ms": {
+      "value": {
+        "kind": "number",
+        "value": 300.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.landing-glow": {
+      "value": {
+        "kind": "length",
+        "value": 15.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.landing-glow-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 1.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.lift-duration-ms": {
+      "value": {
+        "kind": "number",
+        "value": 200.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.neighbor-duration-ms": {
+      "value": {
+        "kind": "number",
+        "value": 180.0
+      },
+      "origin": "effect"
+    },
+    "effects.systray-drag.pickup-scale": {
+      "value": {
+        "kind": "number",
+        "value": 1.4
+      },
+      "origin": "effect"
+    },
+    "modules.active-window.adaptive-icon-contrast.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.icons.brightness": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.icons.contrast": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.icons.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.icons.grayscale": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.icons.saturation": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.icons.tint": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.icons.tint-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.active-window.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.active-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.29803923,
+          "g": 0.7607843,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.band": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.focus-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.74509805,
+          "g": 0.38039216,
+          "b": 0.80784315,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.gap": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.height": {
+      "value": {
+        "kind": "length",
+        "value": 200.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.hover-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 0.08
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.inset": {
+      "value": {
+        "kind": "length",
+        "value": 12.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.margin": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.radius": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.bat.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bat.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.battery.size": {
+      "value": {
+        "kind": "length",
+        "value": 15.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.battery.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.brand.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brand.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.size.inset": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.common.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.common.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.common.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.remaining.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.ring.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 0.22
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.ring.rest.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.2784314,
+          "g": 0.78039217,
+          "b": 0.5411765,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.ring.size": {
+      "value": {
+        "kind": "length",
+        "value": 14.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.ring.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.disk.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.disk.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.disk.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.disk.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "modules.disk.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.label.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.label.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.language.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.language.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.language.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.cover.radius": {
+      "value": {
+        "kind": "length",
+        "value": 5.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.cover.size": {
+      "value": {
+        "kind": "length",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.media.chip.title.max-width": {
+      "value": {
+        "kind": "length",
+        "value": 200.0
+      },
+      "origin": "registry"
+    },
+    "modules.media.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.media.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.mic.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.mic.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.mic.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.net.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.net.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.net.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.net.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "modules.net.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.privacy.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.ram.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.ram.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.ram.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.ram.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "modules.ram.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.start.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.start.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.tray.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.vol.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.vol.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.vol.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.weather.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.weather.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.weather.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.086274505,
+          "b": 0.10980392,
+          "a": 0.82
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.24
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.chip.text.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.windows-update.text-size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "palette.semantic.notification": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.9098039,
+          "g": 0.7019608,
+          "b": 0.29411766,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "palette.semantic.on-notification": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.03137255,
+          "g": 0.03529412,
+          "b": 0.039215688,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "shape.radius-sm": {
+      "value": {
+        "kind": "length",
+        "value": 5.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.curve": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.dark-edge": {
+      "value": {
+        "kind": "number",
+        "value": 0.3
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.depth": {
+      "value": {
+        "kind": "length",
+        "value": 14.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.dispersion": {
+      "value": {
+        "kind": "number",
+        "value": 0.3
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.inner-glow": {
+      "value": {
+        "kind": "number",
+        "value": 0.15
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.inner-shade": {
+      "value": {
+        "kind": "number",
+        "value": 0.1
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.light-floor": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.light-spill": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.magnify": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.outer-ring": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.refraction": {
+      "value": {
+        "kind": "number",
+        "value": 3.5
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.rim": {
+      "value": {
+        "kind": "number",
+        "value": 0.5
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.rim-width": {
+      "value": {
+        "kind": "length",
+        "value": 1.2
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.saturation": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.thickness": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.grain.grey": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.amount": {
+      "value": {
+        "kind": "length",
+        "value": 1.8
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.fluidity": {
+      "value": {
+        "kind": "number",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.frequency": {
+      "value": {
+        "kind": "number",
+        "value": 0.5
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.image-preservation": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.intensity": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.mix": {
+      "value": {
+        "kind": "number",
+        "value": 35.0
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.pattern": {
+      "value": {
+        "kind": "glass_motion_pattern",
+        "value": "orbit"
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.primary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.9607843,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.scale": {
+      "value": {
+        "kind": "number",
+        "value": 15.0
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.secondary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 1.0,
+          "g": 0.078431375,
+          "b": 0.78039217,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.speed": {
+      "value": {
+        "kind": "number",
+        "value": 0.75
+      },
+      "origin": "registry"
+    },
+    "shell.chromatic-motion.target": {
+      "value": {
+        "kind": "glass_motion_target",
+        "value": "both"
+      },
+      "origin": "registry"
+    },
+    "shell.neon.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.neon.intensity": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "shell.neon.primary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.9607843,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "shell.neon.secondary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 1.0,
+          "g": 0.078431375,
+          "b": 0.78039217,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "shell.neon.sensitivity": {
+      "value": {
+        "kind": "number",
+        "value": 0.9
+      },
+      "origin": "registry"
+    },
+    "shell.neon.separation": {
+      "value": {
+        "kind": "length",
+        "value": 1.5
+      },
+      "origin": "registry"
+    },
+    "shell.neon.softness": {
+      "value": {
+        "kind": "length",
+        "value": 1.25
+      },
+      "origin": "registry"
+    }
+  },
+  "issues": []
+}

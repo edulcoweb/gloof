@@ -1,0 +1,19 @@
+format = 10
+id = "dock-primary-frame-layer"
+name = "Dock primary frame"
+version = "2.0.0"
+kind = "layer"
+author = "gloof"
+description = "A focused Theme layer that gives every Dock a wide primary frame."
+
+[provenance]
+source = "gloof"
+item = "mods/dock-primary-frame"
+
+[values]
+"dock.background.opacity" = "0.08"
+"dock.frame.border.opacity" = "1"
+"dock.frame.border.width" = "6px"
+"dock.frame.radius" = "28px"
+"dock.background.blur-radius" = "0px"
+"dock.frame.shadow-opacity" = "0"

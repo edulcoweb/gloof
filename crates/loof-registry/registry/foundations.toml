@@ -1,0 +1,1102 @@
+# Foundations registry: palette, shape and material tokens shared by every surface.
+
+schema = 1
+domain = "foundations"
+
+# ── palette ──
+[[node]]
+id = "palette"
+label = "Palette"
+facet = "activation"
+parent = "foundations"
+
+# ── palette.accent ──
+[[node]]
+id = "palette.accent"
+label = "Accent"
+facet = "content"
+
+[[param]]
+id = "palette.accent.rest"
+kind = "color"
+default = "{palette.primary.500}"
+level = "advanced"
+document = "theme"
+label = "Rest"
+description = "Accent color at rest. It draws the gloof designs of the Start and System menu buttons, and the hidden Dock's handle at rest. It follows Primary unless you change it here."
+aliases = ["--primary"]
+consumers = ["dock"]
+
+[[param]]
+id = "palette.accent.hover"
+kind = "color"
+default = "{palette.primary.400}"
+level = "advanced"
+document = "theme"
+label = "Hover"
+description = "Accent color of what answers the pointer or the keyboard: the focus ring of window lists, and the hidden Dock's handle as the pointer comes near. It follows Hover unless you change it here."
+aliases = ["--primary-hover"]
+consumers = ["dock"]
+
+[[param]]
+id = "palette.accent.motion"
+kind = "color"
+default = "{palette.primary.300}"
+level = "advanced"
+document = "theme"
+label = "Motion"
+description = "Accent color of movement: the hidden Dock's handle while the Dock wakes up, and the glows around a tray icon you move. It follows Motion unless you change it here."
+aliases = ["--primary-motion"]
+consumers = ["dock"]
+
+[[param]]
+id = "palette.accent.pressed"
+kind = "color"
+default = "{palette.primary.600}"
+level = "advanced"
+document = "theme"
+label = "Pressed"
+description = "Accent color meant for pressed buttons and lasting selections, such as the active workspace. It follows Pressed. Nothing on the desktop reads it yet."
+aliases = ["--primary-pressed"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "palette.accent.soft"
+kind = "color"
+default = "color-mix(in srgb, var({palette.primary.500}) 45%, transparent)"
+level = "advanced"
+document = "theme"
+label = "Soft"
+description = "A see-through veil of the primary color, meant for dots and soft glows. Nothing on the desktop reads it yet."
+aliases = ["--primary-soft"]
+consumers = []
+status = "orphan"
+unused = "EXPR color-mix. | EXPR"
+
+[[param]]
+id = "palette.accent.on"
+kind = "color"
+default = "{palette.text.strong}"
+level = "advanced"
+document = "theme"
+label = "On"
+description = "Color of text and glyphs laid on an accent fill, such as the number in the Dock's window counter. It follows Strong text unless you change it here."
+aliases = ["--on-primary"]
+consumers = []
+
+# ── palette.border ──
+[[node]]
+id = "palette.border"
+label = "Border"
+facet = "content"
+
+[[param]]
+id = "palette.border.subtle"
+reference = true
+kind = "color"
+default = "#23252e"
+level = "simple"
+document = "theme"
+label = "Subtle border"
+description = "Color of faint separator lines. Chip and separator outlines use it too."
+aliases = ["--border-subtle"]
+consumers = []
+
+[[param]]
+id = "palette.border.default"
+reference = true
+kind = "color"
+default = "#2e313c"
+level = "simple"
+document = "theme"
+label = "Border"
+description = "Color of regular borders."
+aliases = ["--border"]
+consumers = []
+unused = "No desktop surface reads it through its own defaults: it colors Settings itself (loof-settings-model chrome_tokens), and reaches the Bar, the Dock and popups only through a Theme value that points at it (the shipped Themes do)."
+
+# ── palette.brand ──
+[[node]]
+id = "palette.brand"
+label = "Brand"
+facet = "content"
+
+[[param]]
+id = "palette.brand.windows-start"
+kind = "color"
+default = "#0078d4"
+level = "advanced"
+document = "theme"
+label = "Windows start"
+description = "Blue of the Windows logo in the Windows design of the Start button. The button does not read it yet and keeps the Windows blue; the gloof Windows design takes the primary color instead."
+aliases = ["--start-windows-color"]
+consumers = []
+status = "orphan"
+unused = "External Windows brand color, deliberately kept apart from the gloof semantic palette (start.design=windows only). Not editable in the current schema."
+
+# ── palette.feedback ──
+[[node]]
+id = "palette.feedback"
+label = "Feedback"
+facet = "content"
+
+[[param]]
+id = "palette.feedback.ok"
+reference = true
+kind = "color"
+default = "#47c78a"
+level = "simple"
+document = "theme"
+label = "Success"
+description = "Color that means success or all is well."
+aliases = ["--ok"]
+consumers = []
+
+[[param]]
+id = "palette.feedback.warn"
+reference = true
+kind = "color"
+default = "#e8b34b"
+level = "simple"
+document = "theme"
+label = "Warning"
+description = "Color of warnings. The notification badge uses it too."
+aliases = ["--warn"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.feedback.danger"
+reference = true
+kind = "color"
+default = "#e5636b"
+level = "simple"
+document = "theme"
+label = "Danger"
+description = "Color of errors and of actions that cannot be undone."
+aliases = ["--danger"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.feedback.info"
+reference = true
+kind = "color"
+default = "#4cc2ff"
+level = "simple"
+document = "theme"
+label = "Information"
+description = "Color of information. It also underlines the window you are using in the window list."
+aliases = ["--info"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.feedback.attention"
+kind = "color"
+default = "{palette.primary.200}"
+level = "advanced"
+document = "theme"
+label = "Attention"
+description = "Color meant for the glow that asks for your attention. Nothing reads it yet: the Dock's attention halo takes its color from the Dock app response Effect."
+aliases = ["--attention-color"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+# ── palette.plane ──
+[[node]]
+id = "palette.plane"
+label = "Plane"
+facet = "content"
+
+[[param]]
+id = "palette.plane.bg"
+reference = true
+kind = "color"
+default = "#08090a"
+level = "simple"
+document = "theme"
+label = "Background"
+description = "Base background color. Themes build the backgrounds of Bars, Docks and popups from it, and the Settings window takes it as its own."
+aliases = ["--bg"]
+consumers = []
+
+[[param]]
+id = "palette.plane.surface"
+reference = true
+kind = "color"
+default = "#0e0f13"
+level = "simple"
+document = "theme"
+label = "Surface"
+description = "Background color of the Bars, Docks and popups."
+aliases = ["--surface"]
+consumers = []
+
+[[param]]
+id = "palette.plane.raised"
+reference = true
+kind = "color"
+default = "#14161c"
+level = "simple"
+document = "theme"
+label = "Raised"
+description = "Background color of what sits on a background: chips, Dock tiles and the items of popups."
+aliases = ["--raised"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.plane.overlay"
+reference = true
+kind = "color"
+default = "#1a1d24"
+level = "simple"
+document = "theme"
+label = "Overlay"
+description = "Background color of overlays."
+aliases = ["--overlay"]
+consumers = []
+unused = "No desktop surface reads it through its own defaults: it colors Settings itself (loof-settings-model chrome_tokens), and reaches the Bar, the Dock and popups only through a Theme value that points at it (the shipped Themes do)."
+
+# ── palette.primary ──
+[[node]]
+id = "palette.primary"
+label = "Primary"
+facet = "content"
+
+[[param]]
+id = "palette.primary.200"
+reference = true
+kind = "color"
+default = "#dab9df"
+level = "simple"
+document = "theme"
+label = "Attention"
+description = "Color of the glow that asks for your attention on the Bar: around the dot of an update and around a timer or a reminder that calls. It also rings the slider the keyboard holds in a popup, and the Dock app response Effect of a Dock follows it until it sets a color of its own."
+aliases = ["--primary-200"]
+consumers = ["popup"]
+search_terms = ["highlight", "glow", "accent"]
+
+[[param]]
+id = "palette.primary.300"
+reference = true
+kind = "color"
+default = "#c887d3"
+level = "simple"
+document = "theme"
+label = "Motion"
+description = "Accent color of moving and active highlights."
+aliases = ["--primary-300"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.primary.400"
+reference = true
+kind = "color"
+default = "#be61ce"
+level = "simple"
+document = "theme"
+label = "Hover"
+description = "Accent color under the pointer or the keyboard focus, one step brighter than Primary."
+aliases = ["--primary-400"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.primary.500"
+reference = true
+kind = "color"
+default = "#b853ca"
+level = "simple"
+document = "theme"
+label = "Primary"
+description = "The main accent color of the Theme, at rest."
+aliases = ["--primary-500"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.primary.600"
+reference = true
+kind = "color"
+default = "#9934aa"
+level = "simple"
+document = "theme"
+label = "Pressed"
+description = "Accent color of pressed buttons and of lasting selections."
+aliases = ["--primary-600"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.primary.700"
+reference = true
+kind = "color"
+default = "#752883"
+level = "simple"
+document = "theme"
+label = "Deep primary"
+description = "Darkest accent color, for tinted backgrounds."
+aliases = ["--primary-700"]
+consumers = []
+unused = "No desktop surface reads it through its own defaults: it colors Settings itself (loof-settings-model chrome_tokens), and reaches the Bar, the Dock and popups only through a Theme value that points at it (the shipped Themes do)."
+
+# ── palette.semantic ──
+[[node]]
+id = "palette.semantic"
+label = "Semantic"
+facet = "content"
+
+[[param]]
+id = "palette.semantic.text"
+kind = "color"
+default = "{palette.text.default}"
+level = "advanced"
+document = "theme"
+label = "Text"
+description = "Color of text on Bars, Docks and popups, such as the clock and the module values. It follows Body text unless you change it here."
+aliases = ["--theme-fg"]
+consumers = ["dock", "popup"]
+
+[[param]]
+id = "palette.semantic.text-strong"
+kind = "color"
+default = "{palette.text.strong}"
+level = "advanced"
+document = "theme"
+label = "Text strong"
+description = "Color meant for emphasized text on Bars, Docks and popups. Nothing reads it yet: popups take Strong text directly."
+aliases = ["--theme-strong"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "palette.semantic.text-muted"
+kind = "color"
+default = "{palette.text.muted}"
+level = "advanced"
+document = "theme"
+label = "Text muted"
+description = "Color of secondary text on Bars, Docks and popups, such as the hint in the Launcher's empty search field. It follows Muted text unless you change it here."
+aliases = ["--theme-muted"]
+consumers = ["popup"]
+
+[[param]]
+id = "palette.semantic.text-faint"
+kind = "color"
+default = "color-mix(in srgb, var({palette.text.muted}) 60%, var({bar.composed.background}))"
+level = "advanced"
+document = "theme"
+label = "Text faint"
+description = "Color meant for the faintest text, such as inactive states, mixed from Muted text and the Bar's background. Nothing on the desktop reads it yet."
+aliases = ["--theme-faint"]
+consumers = []
+status = "orphan"
+unused = "EXPR color-mix; tertiary/inactive, exempt from WCAG. | EXPR"
+
+[[param]]
+id = "palette.semantic.bg"
+kind = "color"
+default = "{bar.composed.background}"
+level = "advanced"
+document = "theme"
+label = "Background"
+description = "Opaque background color meant for native popups. It follows the Bar's background. Nothing on the desktop reads it yet."
+aliases = ["--theme-bg"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "palette.semantic.surface"
+kind = "color"
+default = "color-mix(in srgb, var({palette.plane.surface}) 84%, transparent)"
+level = "advanced"
+document = "theme"
+label = "Surface"
+description = "See-through version of Surface, meant for the panel of Bars and Docks. Nothing reads it yet: their background comes from the Shell's Background settings."
+aliases = ["--theme-surface"]
+consumers = []
+status = "orphan"
+unused = "EXPR color-mix (translucent bar/dock material). | EXPR"
+
+[[param]]
+id = "palette.semantic.raised"
+kind = "color"
+default = "{palette.plane.raised}"
+level = "advanced"
+document = "theme"
+label = "Raised"
+description = "Color meant for opaque raised areas. It follows Raised. Nothing on the desktop reads it yet."
+aliases = ["--theme-raised"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "palette.semantic.overlay"
+kind = "color"
+default = "{palette.plane.overlay}"
+level = "advanced"
+document = "theme"
+label = "Overlay"
+description = "Color meant for overlays and native popups. It follows Overlay. Nothing on the desktop reads it yet."
+aliases = ["--theme-overlay"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "palette.semantic.elevated"
+kind = "color"
+default = "rgba(255, 255, 255, .055)"
+level = "advanced"
+document = "theme"
+label = "Elevated"
+description = "Light tint laid on a background to lift an item from it. Only the tile behind a tray icon you move uses it, with the Bar systray drag motion Effect."
+aliases = ["--theme-elevated"]
+consumers = []
+status = "orphan"
+unused = "rgba literal; on-surface tint (chips, systray tiles). | DIVERGENCE schema-default=\"rgba(255,255,255,.055)\" vs STARTER=\"rgba(255, 255, 255, .055)\" (STARTER kept)"
+
+[[param]]
+id = "palette.semantic.elevated-hover"
+kind = "color"
+default = "rgba(255, 255, 255, .10)"
+level = "advanced"
+document = "theme"
+label = "Elevated hover"
+description = "Light tint of a lifted item under the pointer. Nothing on the desktop draws it yet; gloof only uses it to check that text on it stays readable."
+aliases = ["--theme-elevated-hover"]
+consumers = []
+status = "orphan"
+unused = "DIVERGENCE schema-default=\"rgba(255,255,255,.10)\" vs STARTER=\"rgba(255, 255, 255, .10)\" (STARTER kept)"
+
+[[param]]
+id = "palette.semantic.border"
+kind = "color"
+default = "{palette.border.default}"
+level = "advanced"
+document = "theme"
+label = "Border"
+description = "Color meant for the borders of panels. It follows Border. Nothing on the desktop reads it yet."
+aliases = ["--theme-border"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "palette.semantic.hairline"
+kind = "color"
+default = "{palette.border.subtle}"
+level = "advanced"
+document = "theme"
+label = "Hairline"
+description = "Color meant for thin separator lines. It follows Subtle border. Nothing on the desktop reads it yet."
+aliases = ["--theme-hairline"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "palette.semantic.notification"
+kind = "color"
+default = "{palette.feedback.warn}"
+level = "advanced"
+document = "theme"
+label = "Notification"
+description = "Fill of the unread count on the Bar's notifications button. The Bar's modules also warn with it, such as the dot on the network icon. It follows Warning unless you change it here."
+aliases = ["--theme-notif"]
+consumers = ["bar"]
+search_terms = ["alert", "badge", "unread"]
+
+[[param]]
+id = "palette.semantic.on-notification"
+kind = "color"
+default = "{bar.composed.background}"
+level = "advanced"
+document = "theme"
+label = "On notification"
+description = "Color of the number on the Bar's unread notification badge. It follows the Bar's background, a dark ink that stays readable on the light badge."
+aliases = ["--on-notif"]
+consumers = ["bar"]
+
+# ── palette.text ──
+[[node]]
+id = "palette.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "palette.text.muted"
+reference = true
+kind = "color"
+default = "#8a8f9e"
+level = "simple"
+document = "theme"
+label = "Muted text"
+description = "Color of secondary text."
+aliases = ["--text-muted"]
+consumers = []
+
+[[param]]
+id = "palette.text.default"
+reference = true
+kind = "color"
+default = "#c9cdd8"
+level = "simple"
+document = "theme"
+label = "Body text"
+description = "Color of regular text."
+aliases = ["--text"]
+consumers = []
+
+[[param]]
+id = "palette.text.strong"
+reference = true
+kind = "color"
+default = "#eceef2"
+level = "simple"
+document = "theme"
+label = "Strong text"
+description = "Color of titles, and of text and icons on an accent color."
+aliases = ["--text-strong"]
+consumers = ["popup"]
+
+# ── shape ──
+[[node]]
+id = "shape"
+label = "Shape"
+facet = "activation"
+parent = "foundations"
+
+[[param]]
+id = "shape.radius"
+reference = true
+effect_kind = "radius"
+kind = "length"
+default = "8px"
+min = 0
+max = 32
+# Bound kept: an Effect parameter may reference this token, and its own bounds must contain the token's.
+step = 1
+level = "simple"
+document = "theme"
+label = "Default radius"
+description = "Corner rounding used by default, for example by Dock tiles and Launcher results."
+aliases = ["--radius"]
+consumers = ["popup"]
+
+[[param]]
+id = "shape.radius-sm"
+reference = true
+effect_kind = "radius"
+kind = "length"
+default = "5px"
+min = 0
+max = 20
+# Bound kept: an Effect parameter may reference this token, and its own bounds must contain the token's.
+step = 1
+level = "simple"
+document = "theme"
+label = "Small radius"
+description = "Small corner rounding, for the small buttons of the Bar, such as Start, app icons and the overflow button."
+aliases = ["--radius-sm"]
+consumers = ["bar"]
+
+[[param]]
+id = "shape.radius-lg"
+reference = true
+effect_kind = "radius"
+kind = "length"
+default = "20px"
+min = 0
+max = 48
+# Bound kept: an Effect parameter may reference this token, and its own bounds must contain the token's.
+step = 1
+level = "simple"
+document = "theme"
+label = "Large radius"
+description = "Large corner rounding, for the Dock and popups."
+aliases = ["--radius-lg"]
+consumers = []
+
+[[param]]
+id = "shape.radius-pill"
+kind = "length"
+default = "999px"
+level = "advanced"
+document = "theme"
+label = "Radius pill"
+description = "Fully round corners. The Dock's window counter, focus and open-window marks, chips, separators and the microphone level meter use it by default."
+aliases = ["--radius-pill"]
+consumers = []
+
+[[param]]
+id = "shape.shadow"
+kind = "shadow"
+default = "0 10px 34px rgba(0, 0, 0, .45)"
+level = "advanced"
+document = "theme"
+label = "Shadow"
+description = "Shadow meant for floating panels. Nothing reads it yet: the Dock and the chips have their own shadow settings, and popups draw no shadow."
+aliases = ["--shadow"]
+consumers = []
+status = "orphan"
+unused = "Not editable; shadow of floating panels (CSS box-shadow literal). | DIVERGENCE schema-default=\"0 10px 34px rgba(0,0,0,.45)\" vs STARTER=\"0 10px 34px rgba(0, 0, 0, .45)\" (STARTER kept)"
+
+[[param]]
+id = "shape.shadow-drag"
+kind = "shadow"
+default = "0 10px 22px rgba(0, 0, 0, .55)"
+level = "advanced"
+document = "theme"
+label = "Shadow drag"
+description = "Shadow meant for an item you lift and move. Nothing on the desktop reads it yet."
+aliases = ["--shadow-drag"]
+consumers = []
+status = "orphan"
+unused = "Not editable; shadow of a lifted/moved element. | DIVERGENCE schema-default=\"0 10px 22px rgba(0,0,0,.55)\" vs STARTER=\"0 10px 22px rgba(0, 0, 0, .55)\" (STARTER kept)"
+
+[[param]]
+id = "shape.font"
+kind = "font"
+default = "'Hanken Grotesk', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif"
+level = "advanced"
+document = "theme"
+label = "Font"
+description = "Typeface meant for the whole shell. Bars, Docks and popups do not read it yet."
+aliases = ["--font"]
+consumers = []
+status = "orphan"
+unused = "Not editable; embedded system font (Hanken Grotesk)."
+
+# ── shape.font-size ──
+[[node]]
+id = "shape.font-size"
+label = "Font size"
+facet = "content"
+
+[[param]]
+id = "shape.font-size.xs"
+kind = "length"
+default = "11px"
+level = "advanced"
+document = "theme"
+label = "Xs"
+description = "Smallest text size of the type scale. Nothing on the desktop reads it yet."
+aliases = ["--fs-xs"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-size.sm"
+kind = "length"
+default = "12px"
+level = "advanced"
+document = "theme"
+label = "Sm"
+description = "Small text size of the type scale, one step above the smallest. Nothing on the desktop reads it yet."
+aliases = ["--fs-sm"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-size.md"
+kind = "length"
+default = "13px"
+level = "advanced"
+document = "theme"
+label = "Md"
+description = "Middle text size of the type scale, one step below the base size. Nothing on the desktop reads it yet."
+aliases = ["--fs-md"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-size.base"
+kind = "length"
+default = "14px"
+level = "advanced"
+document = "theme"
+label = "Base"
+description = "Base text size of the type scale, for regular text. Nothing on the desktop reads it yet."
+aliases = ["--fs-base"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-size.lg"
+kind = "length"
+default = "16px"
+level = "advanced"
+document = "theme"
+label = "Lg"
+description = "Large text size of the type scale, one step above the base size. Nothing on the desktop reads it yet."
+aliases = ["--fs-lg"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-size.xl"
+kind = "length"
+default = "20px"
+level = "advanced"
+document = "theme"
+label = "Xl"
+description = "Extra large text size of the type scale, for titles. Nothing on the desktop reads it yet."
+aliases = ["--fs-xl"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-size.2xl"
+kind = "length"
+default = "28px"
+level = "advanced"
+document = "theme"
+label = "2xl"
+description = "Largest text size of the type scale. Nothing on the desktop reads it yet."
+aliases = ["--fs-2xl"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+# ── shape.font-weight ──
+[[node]]
+id = "shape.font-weight"
+label = "Font weight"
+facet = "content"
+
+[[param]]
+id = "shape.font-weight.light"
+kind = "weight"
+default = "300"
+level = "advanced"
+document = "theme"
+label = "Light"
+description = "Lightest text weight, meant for large display text. Nothing on the desktop reads it yet."
+aliases = ["--weight-light"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-weight.regular"
+kind = "weight"
+default = "400"
+level = "advanced"
+document = "theme"
+label = "Regular"
+description = "Text weight meant for regular text. Nothing on the desktop reads it yet."
+aliases = ["--weight-regular"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-weight.medium"
+kind = "weight"
+default = "550"
+level = "advanced"
+document = "theme"
+label = "Medium"
+description = "Text weight meant for emphasized values. Nothing on the desktop reads it yet."
+aliases = ["--weight-medium"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.font-weight.semibold"
+kind = "weight"
+default = "650"
+level = "advanced"
+document = "theme"
+label = "Semibold"
+description = "Text weight meant for badges and active states. Nothing on the desktop reads it yet."
+aliases = ["--weight-semibold"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+# ── shape.spacing ──
+[[node]]
+id = "shape.spacing"
+label = "Spacing"
+facet = "content"
+
+[[param]]
+id = "shape.spacing.1"
+kind = "length"
+default = "4px"
+level = "advanced"
+document = "theme"
+label = "1"
+description = "Smallest step of the spacing scale. Nothing on the desktop reads it yet."
+aliases = ["--sp-1"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.spacing.2"
+kind = "length"
+default = "8px"
+level = "advanced"
+document = "theme"
+label = "2"
+description = "Second step of the spacing scale. Single-button modules use it for the space beside their content, and window lists for the space between thumbnails and from the icon."
+aliases = ["--sp-2"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.spacing.3"
+kind = "length"
+default = "12px"
+level = "advanced"
+document = "theme"
+label = "3"
+description = "Third step of the spacing scale. Window lists use it for the space between their edge and their content."
+aliases = ["--sp-3"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.spacing.4"
+kind = "length"
+default = "16px"
+level = "advanced"
+document = "theme"
+label = "4"
+description = "Fourth step of the spacing scale. Nothing on the desktop reads it yet."
+aliases = ["--sp-4"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.spacing.5"
+kind = "length"
+default = "20px"
+level = "advanced"
+document = "theme"
+label = "5"
+description = "Fifth step of the spacing scale. Nothing on the desktop reads it yet."
+aliases = ["--sp-5"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.spacing.6"
+kind = "length"
+default = "24px"
+level = "advanced"
+document = "theme"
+label = "6"
+description = "Sixth step of the spacing scale. Nothing on the desktop reads it yet."
+aliases = ["--sp-6"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+[[param]]
+id = "shape.spacing.8"
+kind = "length"
+default = "32px"
+level = "advanced"
+document = "theme"
+label = "8"
+description = "Largest step of the spacing scale. Nothing on the desktop reads it yet."
+aliases = ["--sp-8"]
+consumers = []
+status = "orphan"
+unused = "to check (not reached by bar/dock/popup/systray/material; probably consumed by Settings, an Effect or the GPUI shell/host, outside the scope of the first extraction)"
+
+# ── material ──
+[[node]]
+id = "material"
+label = "Material"
+facet = "activation"
+parent = "foundations"
+
+[[param]]
+id = "material.blur"
+reference = true
+effect_kind = "blur"
+kind = "length"
+default = "14px"
+min = 0
+max = 48
+# Bound kept: an Effect parameter may reference this token, and its own bounds must contain the token's.
+step = 1
+level = "simple"
+document = "theme"
+label = "Glow blur"
+description = "Shared softness that glows and shadows can follow, such as those of window counters, indicators and chips. Nothing follows it until a Theme points at it. It does not blur backgrounds: each one has its own Blur radius."
+aliases = ["--blur"]
+consumers = []
+unused = "No registry default points at it: the glows of the Bar and the Dock read it only through a Theme value that points at it (the shipped Themes do, and set it), and Effects may take it as a parameter."
+
+[[param]]
+id = "material.opacity"
+reference = true
+effect_kind = "material_opacity"
+kind = "number"
+default = ".72"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Shared tint opacity"
+description = "How opaque the shared background color of the Bars, Docks and popups is. It does not fade their material."
+aliases = ["--material-opacity"]
+consumers = []
+
+[[param]]
+id = "material.shadow-opacity"
+reference = true
+effect_kind = "shadow_opacity"
+kind = "number"
+default = ".48"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Shadow opacity"
+description = "How dark shadows are by default."
+aliases = ["--material-shadow-opacity"]
+consumers = []
+
+# ── material.border ──
+[[node]]
+id = "material.border"
+label = "Border"
+facet = "content"
+
+[[param]]
+id = "material.border.opacity"
+reference = true
+effect_kind = "border_opacity"
+kind = "number"
+default = ".18"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Border opacity"
+description = "How visible outlines are by default."
+aliases = ["--material-border-opacity"]
+consumers = []
+
+[[param]]
+id = "material.border.width"
+reference = true
+effect_kind = "border_width"
+kind = "length"
+default = "1px"
+min = 0
+max = 6
+# Bound kept: an Effect parameter may reference this token, and its own bounds must contain the token's.
+step = 1
+level = "simple"
+document = "theme"
+label = "Border width"
+description = "Width of outlines by default."
+aliases = ["--material-border-width"]
+consumers = []
+
+# ── material.grain ──
+[[node]]
+id = "material.grain"
+label = "Grain"
+facet = "content"
+
+[[param]]
+id = "material.grain.opacity"
+kind = "number"
+default = ".08"
+min = 0
+max = 1
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Glass grain"
+description = "Strength of the fine grain over the glass of Bars, Docks and popups. The Shell's Grain opacity follows it unless you change it there."
+aliases = ["--glass-grain-opacity"]
+consumers = []
+
+[[param]]
+id = "material.grain.size"
+kind = "length"
+default = "160px"
+min = 8
+max = 320
+step = 8
+level = "advanced"
+document = "theme"
+label = "Grain scale"
+description = "Size of the grain pattern over the glass; a smaller size makes the grain finer. The Shell's Grain size follows it unless you change it there."
+aliases = ["--glass-grain-size"]
+consumers = []
+
+# ── density ──
+# `density` (not `foundations.density`, unlike the dotted `palette`/`shape`/`material` nodes it
+# sits beside): a bare id, matching the sibling top-level Foundations nodes, which are attached to
+# the `foundations` root but are not literally prefixed with it (there is no `[[node]] id =
+# "foundations"`; only `shell` self-anchors that way). The macro in editor.toml keeps the longer id
+# `foundations.density` as its own display identifier — a macro's `id` isn't prefix-checked.
+[[node]]
+id = "density"
+label = "Density"
+facet = "activation"
+parent = "foundations"
+
+[[param]]
+id = "density.preset"
+kind = "enum"
+default = "normal"
+level = "simple"
+document = "theme"
+label = "Density"
+description = "Sets the spacing and icon sizes of Bars and Docks in one go: Compact, Normal or Airy. Changing one of those sizes afterwards keeps this choice as it is; choose a density again to reset them."
+aliases = ["--foundations-density-preset"]
+consumers = []
+status = "orphan"
+unused = "Macro selector only (like shell.background.custom-glass.preset): it drives no CSS itself, only the params that the foundations.density macro writes (editor.toml) do."
+values = ["compact", "normal", "airy"]
+value_labels = { compact = "Compact", normal = "Normal", airy = "Airy" }
+
+# ── icons ──
+# A bare id like `density`, attached to the `foundations` root. `icons.pack` is read through the
+# `modules.<type>.icon.pack` params of `modules.toml`, which inherit it by a pure alias.
+[[node]]
+id = "icons"
+label = "Icons"
+facet = "activation"
+parent = "foundations"
+
+[[param]]
+id = "icons.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "gloof"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "The icon set modules draw their icons from, on Bars, Docks and in their popups: CPU, Memory, Disk, Network, Volume, notifications, Media controls, Weather and the System menu. An icon a set lacks keeps gloof's own. The Start button and Gloofy never change. Each module can choose its own set."
+aliases = ["--icons-pack"]
+consumers = []
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }

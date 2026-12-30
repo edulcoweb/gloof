@@ -1,0 +1,125 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/shaders.hlsl
++++ b/vendor/gpui-0.2.2/src/platform/windows/shaders.hlsl
+@@ -844,6 +844,8 @@
+     Bounds content_mask;
+     Hsla color;
+     TransformationMatrix group;
++    Bounds loof_element;
++    uint loof_outer;
+ };
+ 
+ struct ShadowVertexOutput {
+@@ -911,6 +913,14 @@
+                             corner_radius, half_size) *
+                 gaussian(y, shadow.blur_radius) * step;
+         y += step;
++    }
++
++    // loof: an outer-only shadow (CSS `box-shadow` semantics) leaves the element's own
++    // shape clear, its un-offset and un-spread box with its rounded corners, antialiased like a
++    // quad's edge: a translucent background is not darkened by its own shadow.
++    if (shadow.loof_outer != 0u) {
++        float element_sdf = quad_sdf(fragment_position, shadow.loof_element, shadow.corner_radii);
++        alpha *= saturate(element_sdf + 0.5);
+     }
+ 
+     return input.color * float4(1., 1., 1., alpha);
+--- a/vendor/gpui-0.2.2/src/scene.rs
++++ b/vendor/gpui-0.2.2/src/scene.rs
+@@ -524,6 +524,13 @@
+     pub color: Hsla,
+     /// The loof group transform: identity outside `Window::loof_with_transformation`.
+     pub group: TransformationMatrix,
++    /// loof: the element's own box, un-offset and un-spread. Only read when
++    /// `loof_outer` is set.
++    pub loof_element: Bounds<ScaledPixels>,
++    /// loof: 1 for an outer-only shadow (CSS `box-shadow` semantics): nothing is drawn
++    /// inside `loof_element` and its corners, so a translucent background is not darkened. 0 draws
++    /// GPUI's whole blurred rounded rectangle, as before.
++    pub loof_outer: u32,
+ }
+ 
+ impl From<Shadow> for Primitive {
+--- a/vendor/gpui-0.2.2/src/style.rs
++++ b/vendor/gpui-0.2.2/src/style.rs
+@@ -251,6 +251,10 @@
+     /// Box shadow of the element
+     pub box_shadow: Vec<BoxShadow>,
+ 
++    /// loof: the box shadows are drawn outside the element only (CSS `box-shadow`
++    /// semantics), never inside its bounds and rounded corners.
++    pub loof_outer_shadow: bool,
++
+     /// The text style of this element
+     pub text: TextStyleRefinement,
+ 
+@@ -624,7 +628,12 @@
+             .to_pixels(rem_size)
+             .clamp_radii_for_quad_size(bounds.size);
+ 
+-        window.paint_shadows(bounds, corner_radii, &self.box_shadow);
++        window.loof_paint_shadows(
++            bounds,
++            corner_radii,
++            &self.box_shadow,
++            self.loof_outer_shadow,
++        );
+ 
+         let background_color = self.background.as_ref().and_then(Fill::color);
+         if background_color.is_some_and(|color| !color.is_transparent()) {
+@@ -766,6 +775,7 @@
+             border_style: BorderStyle::default(),
+             corner_radii: Corners::default(),
+             box_shadow: Default::default(),
++            loof_outer_shadow: false,
+             text: TextStyleRefinement::default(),
+             mouse_cursor: None,
+             opacity: None,
+--- a/vendor/gpui-0.2.2/src/styled.rs
++++ b/vendor/gpui-0.2.2/src/styled.rs
+@@ -32,6 +32,14 @@
+     gpui_macros::border_style_methods!();
+     gpui_macros::box_shadow_style_methods!();
+ 
++    /// loof: draws this element's box shadows outside it only (CSS `box-shadow`
++    /// semantics): nothing inside its bounds and rounded corners, so a translucent background is
++    /// not darkened by its own shadow.
++    fn loof_outer_shadow(mut self) -> Self {
++        self.style().loof_outer_shadow = Some(true);
++        self
++    }
++
+     /// Sets the display type of the element to `block`.
+     /// [Docs](https://tailwindcss.com/docs/display)
+     fn block(mut self) -> Self {
+--- a/vendor/gpui-0.2.2/src/window.rs
++++ b/vendor/gpui-0.2.2/src/window.rs
+@@ -2956,6 +2956,19 @@
+         corner_radii: Corners<Pixels>,
+         shadows: &[BoxShadow],
+     ) {
++        self.loof_paint_shadows(bounds, corner_radii, shadows, false);
++    }
++
++    /// loof: [`Window::paint_shadows`], drawn outside the element only when `outer` is
++    /// set (CSS `box-shadow` semantics): nothing inside `bounds` and its rounded corners, so a
++    /// translucent background is not darkened by its own shadow.
++    pub fn loof_paint_shadows(
++        &mut self,
++        bounds: Bounds<Pixels>,
++        corner_radii: Corners<Pixels>,
++        shadows: &[BoxShadow],
++        outer: bool,
++    ) {
+         self.invalidator.debug_assert_paint();
+ 
+         let scale_factor = self.scale_factor();
+@@ -2971,6 +2984,8 @@
+                 corner_radii: corner_radii.scale(scale_factor),
+                 color: shadow.color.opacity(opacity),
+                 group: self.loof_group,
++                loof_element: bounds.scale(scale_factor),
++                loof_outer: u32::from(outer),
+             });
+         }
+     }

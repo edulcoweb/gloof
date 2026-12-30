@@ -1,0 +1,15 @@
+format = 10
+id = "sharp-corners"
+name = "sharp-corners"
+version = "1.0.0"
+kind = "layer"
+author = "gloof"
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[values]
+"shape.radius" = "0px"
+"shape.radius-lg" = "0px"
+"shape.radius-sm" = "0px"

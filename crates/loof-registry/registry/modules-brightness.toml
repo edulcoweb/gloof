@@ -1,0 +1,128 @@
+# The Brightness Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.brightness"
+label = "Brightness"
+facet = "modules"
+description = "Brightness of the screen the Bar is on. Click to adjust every screen that can be dimmed, or to open the night light settings."
+applies_to = "bar"
+
+[[param]]
+id = "modules.brightness.wheel"
+kind = "enum"
+values = ["level", "none"]
+value_labels = { level = "Brightness", none = "Nothing" }
+value_descriptions = { level = "Each notch of the wheel raises or lowers the brightness of this screen by one step", none = "The wheel does nothing over the module" }
+default = "level"
+level = "simple"
+document = "config"
+label = "Wheel"
+description = "What the mouse wheel does over the Brightness module. It changes the screen the Bar is on."
+key = "wheel"
+live = true
+
+[[param]]
+id = "modules.brightness.step"
+kind = "integer"
+unit = "%"
+min = 1
+max = 20
+step = 1
+default = "5"
+level = "simple"
+document = "config"
+label = "Step"
+description = "How much, in percent, one notch of the wheel or one arrow key in the details changes the brightness."
+key = "step"
+live = true
+
+[[param]]
+id = "modules.brightness.value-display"
+kind = "enum"
+widget = "visual"
+values = ["percentage", "vertical_gauge", "radial_gauge", "none"]
+value_labels = { percentage = "Percentage", vertical_gauge = "Vertical gauge", radial_gauge = "Circular gauge", none = "Icon only" }
+value_descriptions = { percentage = "The brightness as a number", vertical_gauge = "A gauge that fills from the bottom", radial_gauge = "A circular gauge", none = "The sun alone, dimmed below 50%" }
+default = "percentage"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the brightness of the screen the Bar is on is shown after the sun. The module hides when that screen's brightness cannot be changed from here."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.brightness.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.brightness.flyout.screen: the part of the Flyout this Module owns ──
+# The generic Flyout vocabulary (the slider, the message, the rule, the action) is not declared here:
+# only the line that names a screen above its slider when the computer has several.
+[[node]]
+id = "modules.brightness.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.brightness.flyout.screen"
+label = "Screen name"
+facet = "content"
+
+[[node]]
+id = "modules.brightness.flyout.screen.padding"
+label = "Padding"
+facet = "frame"
+
+[[param]]
+id = "modules.brightness.flyout.screen.padding.left"
+kind = "length"
+default = "10px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding left"
+description = "Space before the name of a screen above its slider in the Brightness Flyout."
+consumers = ["popup"]
+
+[[param]]
+id = "modules.brightness.flyout.screen.padding.right"
+kind = "length"
+default = "10px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding right"
+description = "Space after the name of a screen above its slider in the Brightness Flyout."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.brightness.flyout.screen.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.brightness.flyout.screen.text.color"
+kind = "color"
+default = "{palette.semantic.text}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the name of a screen above its slider in the Brightness Flyout."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]

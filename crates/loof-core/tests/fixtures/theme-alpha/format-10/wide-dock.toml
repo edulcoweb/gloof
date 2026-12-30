@@ -1,0 +1,14 @@
+format = 10
+id = "wide-dock"
+name = "Wide dock"
+version = "1.0.0"
+kind = "layer"
+author = "gloof"
+description = "Stretches the Dock frame across the whole width of the screen."
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[values]
+"dock.frame.extent" = "fill"

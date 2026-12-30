@@ -1,0 +1,123 @@
+# The Windows Update Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.windows-update"
+label = "Windows Update"
+facet = "modules"
+description = "Pending Windows updates and whether a restart is needed. Click to see them and open Windows Update."
+applies_to = "bar"
+key = "windows_update"
+
+[[param]]
+id = "modules.windows-update.show"
+kind = "enum"
+values = ["restart", "pending"]
+value_labels = { restart = "Restart required", pending = "Restart or updates" }
+value_descriptions = { restart = "Only while Windows waits for a restart", pending = "Also while updates are ready to install, with their number" }
+default = "restart"
+level = "simple"
+document = "config"
+label = "Show"
+description = "When the Windows Update module is visible: only while Windows waits for a restart, or also while updates are ready to install. The second choice asks Windows to count them, at most every six hours."
+key = "show"
+live = true
+
+[[param]]
+id = "modules.windows-update.click"
+kind = "enum"
+values = ["tool", "flyout"]
+value_labels = { tool = "Windows Update", flyout = "Details" }
+value_descriptions = { tool = "Open Windows Update in Windows Settings; a right click shows the details", flyout = "Show the list of updates, the planned restart and a restart button" }
+default = "tool"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Windows Update module does: open Windows Update, or show its details. With Windows Update, a right click shows the details."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.windows-update.label"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+label = "Label"
+description = "Shows Restart required, the planned time or the number of updates next to the icon. Off, the icon is shown alone."
+key = "label"
+live = true
+
+[[param]]
+id = "modules.windows-update.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.windows-update.flyout.confirm ──
+# The inline confirmation of Restart now: a restart closes the open applications, so the
+# button asks first, in place, with the focus on Cancel.
+[[node]]
+id = "modules.windows-update.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.windows-update.flyout.confirm"
+label = "Confirmation"
+facet = "content"
+
+[[param]]
+id = "modules.windows-update.flyout.confirm.padding"
+kind = "length"
+default = "10px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding"
+description = "Space between the border of the restart confirmation and its question, message and buttons."
+aliases = []
+consumers = ["popup"]
+
+[[param]]
+id = "modules.windows-update.flyout.confirm.radius"
+kind = "length"
+default = "{shape.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the restart confirmation."
+aliases = []
+consumers = ["popup"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-lg", "shape.radius-pill"]
+
+[[node]]
+id = "modules.windows-update.flyout.confirm.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.windows-update.flyout.confirm.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.text.default} 8%, transparent)"
+level = "simple"
+document = "theme"
+label = "Color"
+description = "Fill of the restart confirmation. Its transparency is part of the color."
+aliases = []
+consumers = ["popup"]
+references = ["palette.text.default", "palette.text.strong", "palette.primary.500", "palette.plane.raised"]

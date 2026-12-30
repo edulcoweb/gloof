@@ -1,0 +1,15 @@
+format = 23
+id = "separator-appearance-layer"
+name = "Separator appearance"
+version = "2.0.0"
+kind = "layer"
+author = "gloof"
+description = "A focused Theme layer that styles Separator Modules."
+
+[provenance]
+source = "gloof"
+item = "mods/separator-appearance"
+
+[values]
+"modules.separator.border.color" = "color-mix(in srgb, {palette.primary.300} calc({material.border.opacity} * 100%), transparent)"
+"modules.separator.shadow.color" = "color-mix(in srgb, {palette.primary.500} calc({material.shadow-opacity} * 100%), transparent)"

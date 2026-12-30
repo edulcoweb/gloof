@@ -1,0 +1,3759 @@
+# Effects registry: bundled Effects' own parameters, in the same grammar as the
+# Theme/config domains, under `effects.<effect-id>.*`. They are Theme settings: a
+# Theme writes them sparsely and a Theme that says nothing follows these defaults. The render stack
+# is unchanged: registry, Theme, layers, then the Effects' `[values]`.
+
+schema = 1
+domain = "effects"
+
+# ── effects ──
+[[node]]
+id = "effects"
+label = "Effects"
+facet = "activation"
+parent = "effects"
+
+# ── effects.systray-drag ──
+[[node]]
+id = "effects.systray-drag"
+label = "Bar systray drag motion"
+facet = "modules"
+
+[[param]]
+id = "effects.systray-drag.enabled"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Bar systray drag motion"
+description = "Whether the Effect Bar systray drag motion runs. A Theme turns it on or off for every object it reaches; a layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.systray-drag.bar"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Bars"
+description = "Whether Bar systray drag motion runs on the Bars. A layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.systray-drag.dock"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Docks"
+description = "Whether Bar systray drag motion runs on the Docks. A layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.systray-drag.pickup-scale"
+kind = "number"
+default = "1.22"
+min = 1.0
+max = 1.6
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Pickup scale"
+description = "How much a tray icon grows the moment you pick it up to move it."
+aliases = ["--gloof-effect-systray-drag-pickup-scale"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.ghost-background"
+kind = "color"
+default = "var({bar.composed.chip-background}, rgba(255,255,255,.055))"
+level = "advanced"
+document = "theme"
+label = "Ghost background"
+description = "Color of the tile behind a tray icon while you move it. It follows the palette's Elevated tint unless you change it here."
+aliases = ["--gloof-effect-systray-drag-ghost-background"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.ghost-radius"
+kind = "length"
+default = "6px"
+min = 0
+max = 20
+step = 1
+level = "advanced"
+document = "theme"
+label = "Ghost radius"
+description = "How rounded the tile behind a moving tray icon is."
+aliases = ["--gloof-effect-systray-drag-ghost-radius"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.lift-duration-ms"
+kind = "number"
+default = "140"
+min = 0
+max = 600
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Lift duration"
+description = "How long a tray icon takes to grow when you pick it up, in milliseconds."
+aliases = ["--gloof-effect-systray-drag-lift-duration-ms"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.drop-duration-ms"
+kind = "number"
+default = "160"
+min = 0
+max = 600
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Drop duration"
+description = "How long a released tray icon takes to fly to its new place, in milliseconds."
+aliases = ["--gloof-effect-systray-drag-drop-duration-ms"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.drop-arc"
+kind = "length"
+default = "6px"
+min = 0
+max = 32
+step = 1
+level = "advanced"
+document = "theme"
+label = "Drop arc"
+description = "How high a released tray icon arcs on its way to its new place."
+aliases = ["--gloof-effect-systray-drag-drop-arc"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.neighbor-duration-ms"
+kind = "number"
+default = "150"
+min = 0
+max = 600
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Neighbor duration"
+description = "How long the other tray icons take to slide aside and make room, in milliseconds."
+aliases = ["--gloof-effect-systray-drag-neighbor-duration-ms"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.landing-duration-ms"
+kind = "number"
+default = "220"
+min = 0
+max = 800
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Landing duration"
+description = "How long the bounce lasts when a tray icon lands in its new place, in milliseconds."
+aliases = ["--gloof-effect-systray-drag-landing-duration-ms"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.landing-bounce-scale"
+kind = "number"
+default = "1.16"
+min = 1.0
+max = 1.6
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Landing bounce scale"
+description = "How much a tray icon swells as it lands."
+aliases = ["--gloof-effect-systray-drag-landing-bounce-scale"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.landing-glow-color"
+kind = "color"
+default = "var({palette.primary.300}, #c887d3)"
+level = "advanced"
+document = "theme"
+label = "Landing glow color"
+description = "Color of the glow around a tray icon as it lands. It follows the Motion accent unless you change it here."
+aliases = ["--gloof-effect-systray-drag-landing-glow-color"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.landing-glow"
+kind = "length"
+default = "10px"
+min = 0
+max = 30
+step = 1
+level = "advanced"
+document = "theme"
+label = "Landing glow"
+description = "How far the landing glow spreads around the icon."
+aliases = ["--gloof-effect-systray-drag-landing-glow"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.indicator-color"
+kind = "color"
+default = "var({palette.primary.300}, #c887d3)"
+level = "advanced"
+document = "theme"
+label = "Indicator color"
+description = "Color of the bar that shows where a moving tray icon will drop. It follows the Motion accent unless you change it here."
+aliases = ["--gloof-effect-systray-drag-indicator-color"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.indicator-glow"
+kind = "length"
+default = "6px"
+min = 0
+max = 20
+step = 1
+level = "advanced"
+document = "theme"
+label = "Indicator glow"
+description = "How far the glow around that drop bar spreads."
+aliases = ["--gloof-effect-systray-drag-indicator-glow"]
+consumers = ["systray"]
+
+[[param]]
+id = "effects.systray-drag.insertion-duration-ms"
+kind = "number"
+default = "120"
+min = 0
+max = 600
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Insertion duration"
+description = "How long the drop bar takes to glide to its next place while you move an icon, in milliseconds."
+aliases = ["--gloof-effect-systray-drag-insertion-duration-ms"]
+consumers = ["systray"]
+
+# ── effects.dock-app-response ──
+# The GPUI host reads these ids directly, `None` while the Effect is inactive, and a Dock icon then
+# stays still on a launch, a focus taken and a closed window, only fades when it is unpinned or
+# ungrouped, and shows no attention (first shipped as `gloof-dock-launch`, which only
+# answered the launch).
+# Unpin and Ungroup were the Effect `gloof-dock-unpin` until it was merged into this one, Attention was the Effect `gloof-dock-attention` (the glow of an application that
+# asks for attention) until it was merged in too, and Follow was the Effect
+# `gloof-dock-focus-follow` (the glide of the focus indicator) until it was merged in as well: every situation chooses its own animation (any of them may be `none`); the intensity, the colour and the duration are common to all
+# of them but Attention and Follow; `particles` and `spread` belong to Unpin and Ungroup alone;
+# `attention-color` (primary-200, the call), `attention-period` and
+# `attention-glow` belong to Attention alone; the seven `follow-*` settings belong to Follow alone,
+# which the host reads through the generic `dock.motion.focus-*` ids the Effect writes.
+[[node]]
+id = "effects.dock-app-response"
+label = "Dock app response"
+facet = "modules"
+
+[[param]]
+id = "effects.dock-app-response.enabled"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Dock app response"
+description = "Whether the Effect Dock app response runs. A Theme turns it on or off for every object it reaches; a layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.dock-app-response.launch"
+kind = "enum"
+value_type = "launch-animation"
+default = "bounce"
+values = ["bounce", "pulse", "rise", "ripple", "orbit", "none"]
+value_labels = { bounce = "Bounce", pulse = "Pulse", rise = "Rise & settle", ripple = "Ripple", orbit = "Orbit", none = "None" }
+value_descriptions = { bounce = "The icon hops away from the screen edge.", pulse = "The icon swells and a halo breathes around it.", rise = "The icon rises, then breathes while it waits.", ripple = "A thin ring leaves the icon and fades.", orbit = "A thin arc turns around the icon at a constant speed.", none = "The icon does not answer a launch." }
+level = "simple"
+document = "theme"
+label = "Launch"
+description = "How a Dock icon reacts while its app starts, until its window appears. The animation plays at least twice."
+aliases = ["--gloof-effect-dock-app-response-launch"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.focus"
+kind = "enum"
+value_type = "focus-animation"
+default = "press"
+values = ["press", "pulse", "light-up", "lift", "ripple", "none"]
+value_labels = { press = "Press", pulse = "Pulse", light-up = "Light up", lift = "Lift", ripple = "Ripple", none = "None" }
+value_descriptions = { press = "The icon sinks and comes back.", pulse = "The icon swells once, a little, without a halo.", light-up = "The icon lights up a notch; nothing moves.", lift = "The icon taps up and settles.", ripple = "One thin ring leaves the icon and fades.", none = "The icon does not answer a focus." }
+level = "simple"
+document = "theme"
+label = "Focus"
+description = "How a Dock icon reacts when its app comes to the front, however you bring it there: its icon, its window, Alt+Tab or the taskbar. Each reaction is short: at most about a third of a second at the default Duration."
+aliases = ["--gloof-effect-dock-app-response-focus"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.close"
+kind = "enum"
+value_type = "close-animation"
+default = "deflate"
+values = ["deflate", "fade", "shrink-to-dot", "sink", "dissolve", "none"]
+value_labels = { deflate = "Deflate", fade = "Fade", shrink-to-dot = "Shrink to dot", sink = "Sink", dissolve = "Dissolve", none = "None" }
+value_descriptions = { deflate = "The icon shrinks and fades, then comes back.", fade = "The icon dims, then comes back.", shrink-to-dot = "The icon collapses into the dot of its window, then comes back.", sink = "The icon sinks toward the screen edge and dims, then comes back.", dissolve = "The icon dissolves tile by tile, then re-forms.", none = "The icon does not answer a closed window." }
+level = "simple"
+document = "theme"
+label = "Close"
+description = "How a Dock icon reacts when one of its app's windows closes. An app that leaves the Dock with its last window plays its way out, then goes."
+aliases = ["--gloof-effect-dock-app-response-close"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.unpin"
+kind = "enum"
+value_type = "unpin-animation"
+default = "poof"
+values = ["fade", "poof", "burn", "zap", "pop", "swirl", "shatter", "none"]
+value_labels = { fade = "Fade", poof = "Poof", burn = "Burn", zap = "Zap", pop = "Pop", swirl = "Swirl", shatter = "Shatter", none = "None" }
+value_descriptions = { fade = "The icon fades away.", poof = "The icon vanishes in a puff of smoke.", burn = "The icon goes up in flames and embers.", zap = "The icon is struck by sparks and shrinks to a point.", pop = "The icon swells and bursts like a bubble.", swirl = "The icon spins away into the distance.", shatter = "The icon breaks into falling shards.", none = "The icon only fades quickly." }
+level = "simple"
+document = "theme"
+label = "Unpin"
+description = "How an icon vanishes when it is unpinned, whether it is dragged off the Dock or removed from its menu."
+aliases = ["--gloof-effect-dock-app-response-unpin"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.ungroup"
+kind = "enum"
+value_type = "ungroup-animation"
+default = "dislock"
+values = ["dislock", "burst", "fade", "zap", "none"]
+value_labels = { dislock = "Dislock", burst = "Burst", fade = "Fade", zap = "Zap", none = "None" }
+value_descriptions = { dislock = "The group snaps open and its icons spring apart.", burst = "The icons of the group burst outward.", fade = "The group fades away.", zap = "Sparks break the group apart.", none = "The group only fades quickly." }
+level = "simple"
+document = "theme"
+label = "Ungroup"
+description = "How a group comes apart when it is ungrouped, whether it is dragged off the Dock or taken apart from its menu."
+aliases = ["--gloof-effect-dock-app-response-ungroup"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.attention"
+kind = "enum"
+value_type = "attention-animation"
+default = "glow"
+values = ["glow", "pulse", "bounce", "ring", "wiggle", "breathe", "dot", "none"]
+value_labels = { glow = "Glow", pulse = "Pulse", bounce = "Bounce", ring = "Ring", wiggle = "Wiggle", breathe = "Breathe", dot = "Badge dot", none = "None" }
+value_descriptions = { glow = "A halo pulses around the icon.", pulse = "The icon swells softly, again and again.", bounce = "The icon hops twice, rests, and hops again.", ring = "A thin ring leaves the icon at a calm pace.", wiggle = "The icon shakes a little from side to side, then rests.", breathe = "The icon brightens and dims slowly in place.", dot = "A small dot blinks on a corner of the icon.", none = "The icon does not tell that its application asks for attention." }
+level = "simple"
+document = "theme"
+label = "Attention"
+description = "How a Dock icon shows that its app needs you, like a flashing taskbar button, until you switch to it. When Windows animations are off, a steady halo (or a steady dot) shows it instead."
+aliases = ["--gloof-effect-dock-app-response-attention"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.intensity"
+kind = "number"
+default = "1"
+min = 0.5
+max = 2.0
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Intensity"
+description = "How far and how strongly every reaction moves; for Unpin and Ungroup, how far the pieces fly."
+aliases = ["--gloof-effect-dock-app-response-intensity"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.color"
+kind = "color"
+default = "var({palette.primary.300}, #c887d3)"
+level = "advanced"
+document = "theme"
+label = "Color"
+description = "Color of the halo of a Pulse, the ring of a Ripple, the arc of an Orbit, and the smoke, sparks and shards of Unpin and Ungroup. The flames of Burn keep their own colors."
+aliases = ["--gloof-effect-dock-app-response-color"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.duration"
+kind = "number"
+default = "600"
+min = 300.0
+max = 1500.0
+step = 10.0
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long one reaction takes. Every reaction, Unpin and Ungroup included, speeds up or slows down with it."
+aliases = ["--gloof-effect-dock-app-response-duration"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.timeout"
+kind = "number"
+default = "10"
+min = 2.0
+max = 30.0
+step = 1.0
+unit = "s"
+level = "advanced"
+document = "theme"
+label = "Timeout"
+description = "How long the launch animation waits for the app's window, in seconds. After that, it finishes the cycle under way and stops."
+aliases = ["--gloof-effect-dock-app-response-timeout"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.particles"
+kind = "number"
+default = "7"
+min = 3.0
+max = 14.0
+step = 1.0
+level = "advanced"
+document = "theme"
+label = "Particles"
+description = "How many puffs, embers, sparks or shards fly when an icon is unpinned or a group comes apart."
+aliases = ["--gloof-effect-dock-app-response-particles"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.spread"
+kind = "length"
+default = "30px"
+min = 8.0
+max = 96.0
+step = 1.0
+level = "advanced"
+document = "theme"
+label = "Spread"
+description = "How far those pieces fly from the icon. Intensity then makes the distance larger or smaller."
+aliases = ["--gloof-effect-dock-app-response-spread"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.attention-color"
+kind = "color"
+default = "var({palette.primary.200}, #dab9df)"
+level = "advanced"
+document = "theme"
+label = "Color"
+description = "Color of the halo, the ring or the dot that shows an app needs you. It follows the Attention color unless you change it here."
+aliases = ["--gloof-effect-dock-app-response-attention-color"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.attention-period"
+kind = "number"
+default = "1100"
+min = 200.0
+max = 5000.0
+step = 50.0
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Period"
+description = "Time between two beats of the attention animation, in milliseconds. A hop, a shake or a ring ends well before the next one."
+aliases = ["--gloof-effect-dock-app-response-attention-period"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.attention-glow"
+kind = "length"
+default = "13px"
+min = 2.0
+max = 32.0
+step = 1.0
+level = "advanced"
+document = "theme"
+label = "Glow radius"
+description = "How far the halo of the Glow animation spreads around the icon."
+aliases = ["--gloof-effect-dock-app-response-attention-glow"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow"
+kind = "enum"
+value_type = "follow-animation"
+default = "slide"
+values = ["slide", "none"]
+value_labels = { slide = "Slide", none = "None" }
+value_descriptions = { slide = "The focus indicator glides to the app you bring to the front, stretches on the way and lands.", none = "The focus indicator jumps to the app you bring to the front." }
+level = "simple"
+document = "theme"
+label = "Focus follow"
+description = "How the focus indicator moves when you bring another app to the front. It is the only situation that moves the indicator rather than an icon."
+aliases = ["--gloof-effect-dock-app-response-follow"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow-duration-ms"
+kind = "number"
+default = "350"
+min = 80
+max = 1200
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Glide duration"
+description = "How long the focus indicator takes to glide to the app you bring to the front, in milliseconds."
+aliases = ["--gloof-effect-dock-app-response-follow-duration-ms"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow-hide-open-indicator-at-percent"
+kind = "number"
+default = "86"
+min = 0
+max = 100
+level = "advanced"
+document = "theme"
+label = "Hide open indicator at percent"
+description = "When \"Hide when focused\" is on, the open-window mark of the app you bring to the front disappears at this point of the glide, in percent of its duration. 86 hides it as the focus indicator arrives, 0 at once, 100 when the glide ends."
+aliases = ["--gloof-effect-dock-app-response-follow-hide-open-indicator-at-percent"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow-stretch-force"
+kind = "number"
+default = "0.025"
+min = 0.0
+max = 0.06
+step = 0.001
+level = "advanced"
+document = "theme"
+label = "Stretch force"
+description = "How much the focus indicator stretches while it glides, for each pixel it travels. A longer trip stretches it more."
+aliases = ["--gloof-effect-dock-app-response-follow-stretch-force"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow-stretch-limit"
+kind = "number"
+default = "5.5"
+min = 1.0
+max = 8.0
+step = 0.1
+level = "advanced"
+document = "theme"
+label = "Stretch limit"
+description = "The most the focus indicator can stretch, as a multiple of its length."
+aliases = ["--gloof-effect-dock-app-response-follow-stretch-limit"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow-inertia"
+kind = "number"
+default = "0.62"
+min = 0.1
+max = 0.78
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Stretch peak"
+description = "Share of the glide during which the focus indicator keeps stretching before it shrinks back. A higher value holds the stretch longer."
+aliases = ["--gloof-effect-dock-app-response-follow-inertia"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow-arrival-impact"
+kind = "number"
+default = "0.0035"
+min = 0.0
+max = 0.01
+step = 0.0005
+level = "advanced"
+document = "theme"
+label = "Arrival impact"
+description = "How much the focus indicator shortens as it lands, for each pixel it travelled. A longer trip lands harder."
+aliases = ["--gloof-effect-dock-app-response-follow-arrival-impact"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-app-response.follow-minimum-arrival-scale"
+kind = "number"
+default = "0.4"
+min = 0.1
+max = 1.0
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Minimum arrival scale"
+description = "The shortest the focus indicator gets as it lands, as a fraction of its length."
+aliases = ["--gloof-effect-dock-app-response-follow-minimum-arrival-scale"]
+consumers = ["dock"]
+
+# ── effects.liquid ──
+# The Effect Liquid (first shipped as `gloof-dock-liquid`, Docks only). On a Dock its
+# icons float on a liquid: the pointer sweeping the Dock pushes a wave, an icon that arrives
+# splashes, one that leaves hollows the water, a dropped icon splashes in its slot; the `[values]`
+# map writes `dock.motion.liquid.*`, and `bar.motion.liquid.*` for the Bars it is given, from the same parameters. On the popup surfaces (Flyout, Panel, Overlay) the same liquid
+# is the popup's material: Popup motion still opens and closes the popup, and the inertia of that
+# motion sloshes a liquid body inside its outline (`loof_style::popup_body`), its edges and its depth
+# ringing as the Dock's do. The popup slice reads the character, the amount and the four physics
+# settings here, under their own `--` names, and the three last parameters, which the core writes
+# from the assignment's `presentations` (`1` for a Presentation that is liquid, `0` for the others).
+# The character is shown in Settings as a preset: choosing it writes its values into the four physics
+# settings, which can then be edited one by one.
+[[node]]
+id = "effects.liquid"
+label = "Liquid"
+facet = "modules"
+
+[[param]]
+id = "effects.liquid.enabled"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Liquid"
+description = "Whether the Effect Liquid runs. A Theme turns it on or off for every object it reaches; a layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.liquid.bar"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Bars"
+description = "Whether Liquid runs on the Bars. A layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.liquid.dock"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Docks"
+description = "Whether Liquid runs on the Docks. A layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.liquid.character"
+kind = "enum"
+value_type = "dock-liquid"
+default = "water"
+level = "simple"
+document = "theme"
+label = "Preset"
+description = "A ready-made liquid: Water, Honey or Mercury. Choosing one fills in the physics settings below with its own values, which you can then adjust one by one. No preset shows as chosen once you have edited them."
+aliases = ["--gloof-effect-liquid-character"]
+consumers = ["dock", "popup"]
+values = ["water", "honey", "mercury"]
+value_labels = { water = "Water", honey = "Honey", mercury = "Mercury" }
+value_descriptions = { water = "Lively: the surface rings a few times, then calms in about a second.", honey = "Slow and thick: one long swell without ringing.", mercury = "Stiff and fast: tight, quick ripples." }
+
+[[param]]
+id = "effects.liquid.amount"
+kind = "number"
+default = "1"
+min = 0
+max = 8
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Amount"
+description = "How much of the motion of the liquid shows. On a Dock, 1 is the preset's own and above 1 the icons rise and tilt further, up to 8. On a popup, the edges and the depth of its material ripple further as it opens and closes. 0 keeps everything still."
+aliases = ["--gloof-effect-liquid-amount"]
+consumers = ["dock", "popup"]
+
+[[param]]
+id = "effects.liquid.stiffness"
+kind = "number"
+default = "280"
+min = 20
+max = 6000
+step = 10
+level = "advanced"
+document = "theme"
+label = "Stiffness"
+description = "How hard the liquid pulls back to its level: higher, it sloshes faster."
+aliases = ["--gloof-effect-liquid-stiffness"]
+consumers = ["dock", "popup"]
+
+[[param]]
+id = "effects.liquid.wave-speed"
+kind = "number"
+default = "380"
+min = 50
+max = 1200
+step = 10
+unit = "px/s"
+level = "advanced"
+document = "theme"
+label = "Wave speed"
+description = "For the Docks and the Bars: how fast a ripple travels along them, in pixels per second."
+aliases = ["--gloof-effect-liquid-wave-speed"]
+consumers = ["dock", "popup"]
+
+[[param]]
+id = "effects.liquid.damping"
+kind = "number"
+default = "7"
+min = 1
+max = 60
+step = 1
+level = "advanced"
+document = "theme"
+label = "Damping"
+description = "How fast the motion dies out: lower, the liquid rings longer; higher, it creeps back."
+aliases = ["--gloof-effect-liquid-damping"]
+consumers = ["dock", "popup"]
+
+[[param]]
+id = "effects.liquid.viscosity"
+kind = "number"
+default = "300"
+min = 0
+max = 3000
+step = 25
+level = "advanced"
+document = "theme"
+label = "Viscosity"
+description = "For the Docks and the Bars: how quickly the short ripples die out, before the long swells. Higher, the surface is smoother."
+aliases = ["--gloof-effect-liquid-viscosity"]
+consumers = ["dock", "popup"]
+
+[[param]]
+id = "effects.liquid.highlights"
+kind = "number"
+default = "0.4"
+min = 0
+max = 1
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Highlights"
+description = "How much light the slopes of the waves catch. Lower it if the ripples make the content hard to read."
+aliases = ["--gloof-effect-liquid-highlights"]
+consumers = ["dock", "popup"]
+
+[[param]]
+id = "effects.liquid.impact"
+kind = "number"
+default = "1"
+min = 0
+max = 2
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Entrance impact"
+description = "How hard a popup's entrance hits its liquid, a multiplier of what the liquid feels of the motion of the surface as it comes in. 0 none, 1 default, 2 twice as hard. Docks and Bars do not read it."
+aliases = ["--gloof-effect-liquid-impact"]
+consumers = ["popup"]
+
+[[param]]
+id = "effects.liquid.wake-strength"
+kind = "number"
+default = "1"
+min = 0
+max = 3
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Wake strength"
+description = "How hard the pointer pushes the liquid as it sweeps a popup or a Bar: a multiplier of the bow wave ahead of it and the trough behind. 0 leaves no wake, 1 default, 3 three times as hard. Docks do not read it."
+aliases = ["--gloof-effect-liquid-wake-strength"]
+consumers = ["popup"]
+
+[[param]]
+id = "effects.liquid.wake-width"
+kind = "number"
+default = "1"
+min = 0.25
+max = 3
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Wake width"
+description = "How wide the wake of the pointer is on a popup or a Bar: a multiplier of its own width, from a quarter to three times as wide. Docks do not read it."
+aliases = ["--gloof-effect-liquid-wake-width"]
+consumers = ["popup"]
+
+[[param]]
+id = "effects.liquid.flyout"
+kind = "bool"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Flyouts"
+description = "Whether the material of Flyouts is liquid. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-liquid-flyout"]
+consumers = ["popup"]
+
+[[param]]
+id = "effects.liquid.panel"
+kind = "bool"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Panels"
+description = "Whether the material of Panels is liquid. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-liquid-panel"]
+consumers = ["popup"]
+
+[[param]]
+id = "effects.liquid.overlay"
+kind = "bool"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Overlays"
+description = "Whether the material of Overlays is liquid. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-liquid-overlay"]
+consumers = ["popup"]
+
+# ── effects.weather ──
+# The Effect Weather: one sky over the Docks, the Bars and the popups (Flyout, Panel,
+# Overlay), with three parts that may each be off: Wind, Rain and Lightning. It was three Effects,
+# Windy, Rainy and Lightning, until the owner merged them (17 Dec.): they share the surfaces they
+# reach, and the rain follows the wind. A Theme written for Windy migrates through the former ids
+# (`aliases`, Theme format 22).
+# - Wind: one wind for the whole screen, whose gusts come at random from any side, veer, cross the
+#   screen, and act on what each surface is made of: ripples on Custom Glass, frost on Custom Blur,
+#   gusts in the liquid of the Effect Liquid; the icons of a Dock and of a Bar lean with them
+#   (`loof_style::wind`, `loof_style::windy`).
+# - Rain: drops form where they land, grow, then slide and fade, each a small lens that clears the
+#   blur along its trail; the wind pushes them sideways.
+# - Lightning: a bolt drawn at random across the whole desktop, which crosses the surfaces on its
+#   way or not; every surface takes its light, the more the closer it is.
+# A Dock, a Bar and the PopupHost read these ids themselves (`loof_style::windy`,
+# `loof_style::weather`); the core writes `effects.weather.flyout|panel|overlay` from the popups the
+# Effect applies to. Nothing moves when Windows reduces motion.
+[[node]]
+id = "effects.weather"
+label = "Weather"
+facet = "modules"
+
+[[param]]
+id = "effects.weather.enabled"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Weather"
+description = "Whether the Effect Weather runs. A Theme turns it on or off for every object it reaches; a layer turns it on or off for one of them."
+aliases = ["effects.windy.enabled"]
+consumers = ["effects"]
+
+[[param]]
+id = "effects.weather.bar"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Bars"
+description = "Whether the weather reaches the Bars. A layer turns it on or off for one of them."
+aliases = ["effects.windy.bar"]
+consumers = ["effects"]
+
+[[param]]
+id = "effects.weather.dock"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Docks"
+description = "Whether the weather reaches the Docks. A layer turns it on or off for one of them."
+aliases = ["effects.windy.dock"]
+consumers = ["effects"]
+
+[[param]]
+id = "effects.weather.wind"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Wind"
+description = "Whether the wind blows: it leans the icons, ripples Glass, frosts Blur and stirs a liquid."
+aliases = ["--gloof-effect-weather-wind"]
+consumers = ["bar", "dock", "popup"]
+search_terms = ["gust", "breeze", "ripple", "frost", "lean", "tilt", "windy"]
+
+[[param]]
+id = "effects.weather.wind-intensity"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Intensity"
+description = "The power of every effect of the wind: how far the icons lean, how much the Glass ripples, how thick the frost gets on Blur and how hard the gusts stir a liquid."
+aliases = ["--gloof-effect-weather-wind-intensity", "effects.windy.intensity", "--gloof-effect-windy-intensity"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.wind-frequency"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Frequency"
+description = "How often gusts come, at random: about every 40 seconds at 0, every few seconds at 100%."
+aliases = ["--gloof-effect-weather-wind-frequency", "effects.windy.frequency", "--gloof-effect-windy-frequency"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.wind-variability"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Variability"
+description = "How the gusts vary: low values keep mostly a breeze, high values bring mostly strong gusts and gales."
+aliases = ["--gloof-effect-weather-wind-variability", "effects.windy.variability", "--gloof-effect-windy-variability"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.rain"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Rain"
+description = "Whether rain falls: drops form, grow and slide, each a small lens that clears the blur along its trail. The wind pushes them."
+aliases = ["--gloof-effect-weather-rain", "effects.rainy.enabled"]
+consumers = ["bar", "dock", "popup"]
+search_terms = ["drop", "drops", "water", "rainy"]
+
+[[param]]
+id = "effects.weather.rain-intensity"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Intensity"
+description = "How many drops fall: a few at low values, a downpour at 100%."
+aliases = ["--gloof-effect-weather-rain-intensity", "effects.rainy.intensity", "--gloof-effect-rainy-intensity"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.rain-size"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Drop size"
+description = "How big the drops grow."
+aliases = ["--gloof-effect-weather-rain-size", "effects.rainy.size", "--gloof-effect-rainy-size"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.rain-speed"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Speed"
+description = "How fast the drops form and slide: a slow trickle at 0, a streaming window at 100%."
+aliases = ["--gloof-effect-weather-rain-speed", "effects.rainy.speed", "--gloof-effect-rainy-speed"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.rain-impact"
+kind = "number"
+default = "30"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Impact"
+description = "How hard the drops hit the glass: none at 0, a ripple and a spray of droplets around each landing at 100%."
+aliases = ["--gloof-effect-weather-rain-impact"]
+consumers = ["bar", "dock", "popup"]
+search_terms = ["splash", "spray", "hit"]
+
+[[param]]
+id = "effects.weather.lightning"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Lightning"
+description = "Whether lightning strikes: a bolt across the desktop, whose light reaches every surface, the more the closer it is."
+aliases = ["--gloof-effect-weather-lightning", "effects.lightning.enabled"]
+consumers = ["bar", "dock", "popup"]
+search_terms = ["storm", "flash", "thunder", "bolt"]
+
+[[param]]
+id = "effects.weather.lightning-flash"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Flash"
+description = "How bright the light of a strike is on the surfaces."
+aliases = ["--gloof-effect-weather-lightning-flash", "effects.lightning.intensity", "--gloof-effect-lightning-intensity"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.lightning-bolt"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Bolt"
+description = "How bright the bolt itself is where it crosses a surface."
+aliases = ["--gloof-effect-weather-lightning-bolt"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.lightning-frequency"
+kind = "number"
+default = "50"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Frequency"
+description = "How often lightning strikes, at random: about once a minute at 0, every few seconds at 100%."
+aliases = ["--gloof-effect-weather-lightning-frequency", "effects.lightning.frequency", "--gloof-effect-lightning-frequency"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.lightning-tint"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Tint"
+description = "How much the light takes the primary colour of the Theme: white at 0, the primary at 100%."
+aliases = ["--gloof-effect-weather-lightning-tint"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.lightning-color"
+kind = "color"
+default = "var({palette.primary.500}, #b853ca)"
+level = "advanced"
+document = "theme"
+label = "Colour"
+description = "The colour the light takes at full Tint: the primary of the Theme."
+aliases = ["--gloof-effect-weather-lightning-color"]
+consumers = ["bar", "dock", "popup"]
+
+[[param]]
+id = "effects.weather.flyout"
+kind = "bool"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Flyouts"
+description = "Whether the weather reaches Flyouts. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-weather-flyout", "effects.windy.flyout", "--gloof-effect-windy-flyout"]
+consumers = ["popup"]
+
+[[param]]
+id = "effects.weather.panel"
+kind = "bool"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Panels"
+description = "Whether the weather reaches Panels. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-weather-panel", "effects.windy.panel", "--gloof-effect-windy-panel"]
+consumers = ["popup"]
+
+[[param]]
+id = "effects.weather.overlay"
+kind = "bool"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Overlays"
+description = "Whether the weather reaches Overlays. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-weather-overlay", "effects.windy.overlay", "--gloof-effect-windy-overlay"]
+consumers = ["popup"]
+
+# ── effects.dock-organic-motion ──
+# This Effect's `effect.toml` is values-based (no more `css` /
+# `css_variable`) — these params are its own tunables, documented here on the same model as
+# `effects.systray-drag` above; its `[values]` map writes them straight into
+# `dock.motion.wave.*` and `dock.motion.drag.*`, not into a `--gloof-effect-*` var().
+# It was two Effects, Dock magnification (the wave under the pointer) and Dock organic drag (the
+# gesture of reordering), until they were merged: `magnification` and `drag` choose whether each of
+# the two moves the icons (any of them may be `none`), and the host reads them beside the generic
+# hooks the Effect writes (`crates/loof-gpui-host/src/dock_theme.rs`). `magnification-scale` was the
+# `magnification` of Dock magnification.
+[[node]]
+id = "effects.dock-organic-motion"
+label = "Dock organic motion"
+facet = "modules"
+
+[[param]]
+id = "effects.dock-organic-motion.enabled"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Dock organic motion"
+description = "Whether the Effect Dock organic motion runs. A Theme turns it on or off for every object it reaches; a layer turns it on or off for one of them."
+consumers = ["effects"]
+
+[[param]]
+id = "effects.dock-organic-motion.magnification"
+kind = "enum"
+value_type = "magnification-animation"
+default = "wave"
+values = ["wave", "none"]
+value_labels = { wave = "Wave", none = "None" }
+value_descriptions = { wave = "The icons swell in a smooth wave around the pointer.", none = "The icons keep their size under the pointer." }
+level = "simple"
+document = "theme"
+label = "Magnification"
+description = "How the Dock icons answer the pointer passing over them."
+aliases = ["--gloof-effect-dock-organic-motion-magnification"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.magnification-scale"
+kind = "number"
+default = "2.0"
+min = 1.0
+max = 3.0
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Scale"
+description = "How large a Dock icon grows under the pointer, as a multiple of its size."
+aliases = ["--gloof-effect-dock-organic-motion-magnification-scale"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.influence"
+kind = "length"
+default = "100px"
+min = 20.0
+max = 240.0
+step = 5.0
+level = "advanced"
+document = "theme"
+label = "Influence"
+description = "How far from the pointer Dock icons start to grow. Icons further away keep their size."
+aliases = ["--gloof-effect-dock-organic-motion-influence"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.edge-follow"
+kind = "bool"
+default = "1"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Background follows"
+description = "Raises the edge of the Dock background over the magnified icons, so that they stay inside it instead of standing out of it."
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.edge-margin"
+kind = "length"
+default = "8px"
+min = 0
+max = 24
+step = 1
+level = "simple"
+document = "theme"
+label = "Margin"
+description = "How far the raised edge of the Dock background stays above the magnified icons. It only applies when the background follows the icons."
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.edge-smoothness"
+kind = "number"
+default = "0.9"
+min = 0.3
+max = 2
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Smoothness"
+description = "How round the raised edge of the Dock background is, as a width counted in icon spacings: wider, the steps between icons magnified by different amounts melt into one slope. It only applies when the background follows the icons."
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.drag"
+kind = "enum"
+value_type = "drag-animation"
+default = "organic"
+values = ["organic", "none"]
+value_labels = { organic = "Organic", none = "None" }
+value_descriptions = { organic = "A dragged icon gains weight, lifts, leans and springs between the slots.", none = "A dragged icon follows the pointer directly." }
+level = "simple"
+document = "theme"
+label = "Drag"
+description = "How a Dock icon moves while you drag it to reorder or group the icons."
+aliases = ["--gloof-effect-dock-organic-motion-drag"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.pickup-scale"
+kind = "number"
+default = "2.0"
+min = 1.0
+max = 3.0
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Pickup scale"
+description = "How much a Dock icon grows the moment you pick it up to move it."
+aliases = ["--gloof-effect-dock-organic-motion-pickup-scale"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.rise"
+kind = "length"
+default = "12px"
+min = 0.0
+max = 40.0
+step = 1.0
+level = "advanced"
+document = "theme"
+label = "Rise"
+description = "How high a Dock icon lifts when you pick it up."
+aliases = ["--gloof-effect-dock-organic-motion-rise"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.spring"
+kind = "number"
+default = "0.18"
+min = 0.05
+max = 0.5
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Spring"
+description = "How tightly a moving Dock icon follows the pointer. A higher value catches up faster."
+aliases = ["--gloof-effect-dock-organic-motion-spring"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.momentum"
+kind = "number"
+default = "0.8"
+min = 0.3
+max = 0.95
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Momentum"
+description = "How much a moving Dock icon keeps its speed. A higher value makes it drift and sway more before it settles."
+aliases = ["--gloof-effect-dock-organic-motion-momentum"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.tilt"
+kind = "number"
+default = "0.7"
+min = 0.0
+max = 2.0
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Tilt"
+description = "How much a moving Dock icon leans with its speed."
+aliases = ["--gloof-effect-dock-organic-motion-tilt"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.tilt-limit"
+kind = "number"
+default = "20.0"
+min = 0.0
+max = 45.0
+step = 1.0
+unit = "deg"
+level = "advanced"
+document = "theme"
+label = "Tilt limit"
+description = "The furthest a moving Dock icon can lean, in degrees."
+aliases = ["--gloof-effect-dock-organic-motion-tilt-limit"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.relax-duration-ms"
+kind = "number"
+default = "160"
+min = 0
+max = 500
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Relax duration"
+description = "How long the magnified icons take to settle back to their size when you pick up an icon, in milliseconds."
+aliases = ["--gloof-effect-dock-organic-motion-relax-duration-ms"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.neighbor-pop-duration-ms"
+kind = "number"
+default = "340"
+min = 0
+max = 800
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Neighbor pop duration"
+description = "How long the other Dock icons take to move aside and make room, in milliseconds."
+aliases = ["--gloof-effect-dock-organic-motion-neighbor-pop-duration-ms"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.group-dwell-ms"
+kind = "number"
+default = "350"
+min = 100
+max = 1500
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Group dwell"
+description = "How long a moving icon must rest over the middle of another before moving turns into grouping, in milliseconds."
+aliases = ["--gloof-effect-dock-organic-motion-group-dwell-ms"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.group-container-scale"
+kind = "number"
+default = "1.15"
+min = 1.0
+max = 1.6
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Group container scale"
+description = "Size of the frame that grows around the target icon while you group, relative to a Dock icon."
+aliases = ["--gloof-effect-dock-organic-motion-group-container-scale"]
+consumers = ["dock"]
+
+[[param]]
+id = "effects.dock-organic-motion.group-duration-ms"
+kind = "number"
+default = "260"
+min = 0
+max = 800
+step = 10
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Group animation duration"
+description = "How long the grouping animation takes, in milliseconds: the target shrinks into the frame and the moving icon joins it. It plays backward when you move away."
+aliases = ["--gloof-effect-dock-organic-motion-group-duration-ms"]
+consumers = ["dock"]
+
+# ── effects.surface-motion ──
+# How the popup surfaces (Flyout, Panel and Overlay) enter and leave, the same for the three: until then the Theme carried 40 `surfaces.*.animation.*` parameters. The entrance is
+# made of components (zoom, slide, fade, bounce, funnel, rotation, tilt, waves, folds), each on its
+# own range of the time and its own curve (version 3.0.0); the exit mirrors the entrance or has
+# components of its own. The GPUI host reads these ids directly,
+# `None` while the Effect is inactive, and a popup then appears and disappears at once. The three last
+# parameters are not the Effect's own: the core writes them from the assignment's `presentations`
+# scope (`1` for a Presentation the Effect applies to, `0` for the others), so that the host knows
+# which of the three to animate. The host plays them through `loof_style::popup_score::Score`.
+[[node]]
+id = "effects.surface-motion"
+label = "Popup motion"
+facet = "modules"
+
+[[param]]
+id = "effects.surface-motion.enabled"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Popup motion"
+description = "Whether the Effect Popup motion runs. A Theme turns it on or off for every object it reaches; a layer turns it on or off for one of them."
+consumers = ["effects"]
+
+
+[[param]]
+id = "effects.surface-motion.origin"
+kind = "enum"
+value_type = "popup-origin"
+default = "center"
+values = ["trigger", "cursor", "top-left", "top", "top-right", "left", "center", "right", "bottom-left", "bottom", "bottom-right"]
+value_labels = { trigger = "Trigger", cursor = "Cursor", top-left = "Top left", top = "Top", top-right = "Top right", left = "Left", center = "Center", right = "Right", bottom-left = "Bottom left", bottom = "Bottom", bottom-right = "Bottom right" }
+value_descriptions = { trigger = "From the control that opened the popup, or from its center when nothing did.", cursor = "From the mouse pointer.", top-left = "From the top left corner of the popup.", top = "From the middle of the top edge of the popup.", top-right = "From the top right corner of the popup.", left = "From the middle of the left edge of the popup.", center = "From the center of the popup.", right = "From the middle of the right edge of the popup.", bottom-left = "From the bottom left corner of the popup.", bottom = "From the middle of the bottom edge of the popup.", bottom-right = "From the bottom right corner of the popup." }
+level = "simple"
+document = "theme"
+label = "Origin"
+description = "Where the motion starts from: what the zoom, the rotation and the tilt are about, the side the slide comes from and where the funnel pours out of."
+aliases = ["--gloof-effect-surface-motion-origin"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.enter-duration"
+kind = "number"
+default = "180"
+min = 0
+max = 1200
+step = 10
+unit = "ms"
+level = "simple"
+document = "theme"
+label = "Entrance duration"
+description = "How long the entrance takes, in milliseconds."
+aliases = ["--gloof-effect-surface-motion-enter-duration"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-duration"
+kind = "number"
+default = "140"
+min = 0
+max = 1200
+step = 10
+unit = "ms"
+level = "simple"
+document = "theme"
+label = "Exit duration"
+description = "How long the exit takes, in milliseconds."
+aliases = ["--gloof-effect-surface-motion-exit-duration"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-mirror"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Mirror the entrance"
+description = "The exit plays the entrance backwards. Off, the exit has components of its own."
+aliases = ["--gloof-effect-surface-motion-exit-mirror"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Entrance zoom"
+description = "Whether the popup grows from its starting size to its own during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-zoom"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance zoom start"
+description = "When the zoom starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-zoom-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance zoom end"
+description = "When the zoom ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-zoom-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance zoom curve x1"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-zoom-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance zoom curve y1"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-zoom-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance zoom curve x2"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-zoom-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance zoom curve y2"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-zoom-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Entrance slide"
+description = "Whether the popup slides in from the side of its origin during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-slide"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance slide start"
+description = "When the slide starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-slide-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance slide end"
+description = "When the slide ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-slide-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance slide curve x1"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-slide-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance slide curve y1"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-slide-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance slide curve x2"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-slide-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance slide curve y2"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-slide-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.fade"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Entrance fade"
+description = "Whether the popup fades in during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-fade"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.fade-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance fade start"
+description = "When the fade starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-fade-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.fade-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance fade end"
+description = "When the fade ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-fade-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.fade-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance fade curve x1"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-fade-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.fade-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance fade curve y1"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-fade-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.fade-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance fade curve x2"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-fade-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.fade-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance fade curve y2"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-fade-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.bounce"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Entrance bounce"
+description = "Whether the popup overshoots its size, comes back under it and settles during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-bounce"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.bounce-start"
+kind = "number"
+default = ".6"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance bounce start"
+description = "When the bounce starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-bounce-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.bounce-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance bounce end"
+description = "When the bounce ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-bounce-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Entrance funnel"
+description = "Whether the popup pours out of its origin through a funnel during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-funnel"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance funnel start"
+description = "When the funnel starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-funnel-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance funnel end"
+description = "When the funnel ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-funnel-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance funnel curve x1"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-funnel-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance funnel curve y1"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-funnel-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance funnel curve x2"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-funnel-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance funnel curve y2"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-funnel-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Entrance rotation"
+description = "Whether the popup turns into place about its origin during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-rotation"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance rotation start"
+description = "When the rotation starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-rotation-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance rotation end"
+description = "When the rotation ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-rotation-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance rotation curve x1"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-rotation-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance rotation curve y1"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-rotation-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance rotation curve x2"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-rotation-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance rotation curve y2"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-rotation-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Entrance tilt"
+description = "Whether the popup tilts into place, in perspective during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-tilt"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance tilt start"
+description = "When the tilt starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-tilt-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance tilt end"
+description = "When the tilt ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-tilt-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance tilt curve x1"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-tilt-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance tilt curve y1"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-tilt-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance tilt curve x2"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-tilt-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance tilt curve y2"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-tilt-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.waves"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Entrance waves"
+description = "Whether the popup ripples into place during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-waves"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.waves-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance waves start"
+description = "When the waves starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-waves-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.waves-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance waves end"
+description = "When the waves ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-waves-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Entrance folds"
+description = "Whether the popup unfolds like a paper fan during its entrance. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-folds"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance folds start"
+description = "When the folds starts, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-folds-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance folds end"
+description = "When the folds ends, a share of the entrance's time."
+aliases = ["--gloof-effect-surface-motion-folds-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance folds curve x1"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-folds-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance folds curve y1"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-folds-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance folds curve x2"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-folds-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Entrance folds curve y2"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-folds-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.zoom-from"
+kind = "number"
+default = ".92"
+min = 0
+max = 1
+step = 0.01
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Starting size"
+description = "The size the zoom starts from, a share of the popup's own: 1 is no zoom, 0 a point."
+aliases = ["--gloof-effect-surface-motion-zoom-from"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.slide-distance"
+kind = "length"
+default = "32px"
+min = 0
+max = 240
+step = 2
+level = "simple"
+document = "theme"
+label = "Distance"
+description = "How far the slide comes from, toward the popup's place, from the side of its origin."
+aliases = ["--gloof-effect-surface-motion-slide-distance"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.bounce-overshoot"
+kind = "number"
+default = "3.5"
+min = 0
+max = 10
+step = 0.5
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Overshoot"
+description = "How far the bounce overshoots the popup's size, in percent, before it settles."
+aliases = ["--gloof-effect-surface-motion-bounce-overshoot"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-neck"
+kind = "number"
+default = "8"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Neck width"
+description = "How wide the popup is where it comes out of its origin, in percent of its own width. 100 does not bend it, 0 is a point."
+aliases = ["--gloof-effect-surface-motion-funnel-neck"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-travel"
+kind = "number"
+default = "100"
+min = 0
+max = 100
+step = 5
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Travel"
+description = "How far the popup travels into its origin, in percent of the way."
+aliases = ["--gloof-effect-surface-motion-funnel-travel"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-sides-x1"
+kind = "number"
+default = ".45"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Sides x1"
+description = "The first handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-funnel-sides-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-sides-y1"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Sides y1"
+description = "The first handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-funnel-sides-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-sides-x2"
+kind = "number"
+default = ".55"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Sides x2"
+description = "The second handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-funnel-sides-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-sides-y2"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Sides y2"
+description = "The second handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-funnel-sides-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-bend-end"
+kind = "number"
+default = ".5"
+min = 0.05
+max = 1
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Sides bent"
+description = "The share of the funnel's time at which its sides are fully bent."
+aliases = ["--gloof-effect-surface-motion-funnel-bend-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.funnel-slide-start"
+kind = "number"
+default = ".4"
+min = 0
+max = 0.95
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Travel starts"
+description = "The share of the funnel's time at which the popup starts to travel."
+aliases = ["--gloof-effect-surface-motion-funnel-slide-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-angle"
+kind = "number"
+default = "90"
+min = -180
+max = 180
+step = 5
+unit = "°"
+level = "simple"
+document = "theme"
+label = "Angle"
+description = "The angle the popup is turned by at the start, in degrees."
+aliases = ["--gloof-effect-surface-motion-rotation-angle"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.rotation-turns"
+kind = "number"
+default = "0"
+min = -3
+max = 3
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Turns"
+description = "Whole turns added to the angle: a spin."
+aliases = ["--gloof-effect-surface-motion-rotation-turns"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-x"
+kind = "number"
+default = "45"
+min = -90
+max = 90
+step = 5
+unit = "°"
+level = "simple"
+document = "theme"
+label = "Tilt about the horizontal axis"
+description = "The angle the popup is tilted by about its horizontal axis at the start, in degrees."
+aliases = ["--gloof-effect-surface-motion-tilt-x"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-y"
+kind = "number"
+default = "0"
+min = -90
+max = 90
+step = 5
+unit = "°"
+level = "simple"
+document = "theme"
+label = "Tilt about the vertical axis"
+description = "The angle the popup is tilted by about its vertical axis at the start, in degrees."
+aliases = ["--gloof-effect-surface-motion-tilt-y"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.tilt-perspective"
+kind = "length"
+default = "800px"
+min = 200
+max = 2000
+step = 50
+level = "simple"
+document = "theme"
+label = "Perspective"
+description = "How far the eye is from the popup: the nearer, the stronger the perspective of the tilt."
+aliases = ["--gloof-effect-surface-motion-tilt-perspective"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.waves-amplitude"
+kind = "length"
+default = "12px"
+min = 0
+max = 60
+step = 1
+level = "simple"
+document = "theme"
+label = "Amplitude"
+description = "How far the waves push the popup sideways at the start."
+aliases = ["--gloof-effect-surface-motion-waves-amplitude"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.waves-count"
+kind = "number"
+default = "2"
+min = 0
+max = 6
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Waves"
+description = "How many waves stand along the popup."
+aliases = ["--gloof-effect-surface-motion-waves-count"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.waves-speed"
+kind = "number"
+default = "1"
+min = 0
+max = 4
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Speed"
+description = "How many waves pass during the movement."
+aliases = ["--gloof-effect-surface-motion-waves-speed"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-count"
+kind = "number"
+default = "4"
+min = 0
+max = 12
+step = 1
+level = "simple"
+document = "theme"
+label = "Folds"
+description = "How many folds the popup has: below 1 it does not fold."
+aliases = ["--gloof-effect-surface-motion-folds-count"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.folds-depth"
+kind = "number"
+default = ".3"
+min = 0
+max = 1
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Depth"
+description = "How much a fold comes forward, a share of the width."
+aliases = ["--gloof-effect-surface-motion-folds-depth"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Exit zoom"
+description = "Whether the popup grows from its starting size to its own during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-zoom"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit zoom start"
+description = "When the zoom starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-zoom-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit zoom end"
+description = "When the zoom ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-zoom-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit zoom curve x1"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-zoom-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit zoom curve y1"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-zoom-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit zoom curve x2"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-zoom-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit zoom curve y2"
+description = "A handle of the timing curve of the zoom over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-zoom-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Exit slide"
+description = "Whether the popup slides in from the side of its origin during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-slide"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit slide start"
+description = "When the slide starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-slide-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit slide end"
+description = "When the slide ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-slide-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit slide curve x1"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-slide-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit slide curve y1"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-slide-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit slide curve x2"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-slide-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit slide curve y2"
+description = "A handle of the timing curve of the slide over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-slide-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-fade"
+kind = "bool"
+default = "1"
+level = "simple"
+document = "theme"
+label = "Exit fade"
+description = "Whether the popup fades in during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-fade"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-fade-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit fade start"
+description = "When the fade starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-fade-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-fade-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit fade end"
+description = "When the fade ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-fade-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-fade-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit fade curve x1"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-fade-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-fade-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit fade curve y1"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-fade-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-fade-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit fade curve x2"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-fade-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-fade-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit fade curve y2"
+description = "A handle of the timing curve of the fade over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-fade-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-bounce"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Exit bounce"
+description = "Whether the popup overshoots its size, comes back under it and settles during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-bounce"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-bounce-start"
+kind = "number"
+default = ".6"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit bounce start"
+description = "When the bounce starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-bounce-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-bounce-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit bounce end"
+description = "When the bounce ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-bounce-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Exit funnel"
+description = "Whether the popup pours out of its origin through a funnel during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-funnel"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit funnel start"
+description = "When the funnel starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit funnel end"
+description = "When the funnel ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit funnel curve x1"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit funnel curve y1"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit funnel curve x2"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit funnel curve y2"
+description = "A handle of the timing curve of the funnel over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Exit rotation"
+description = "Whether the popup turns into place about its origin during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-rotation"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit rotation start"
+description = "When the rotation starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit rotation end"
+description = "When the rotation ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit rotation curve x1"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit rotation curve y1"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit rotation curve x2"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit rotation curve y2"
+description = "A handle of the timing curve of the rotation over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Exit tilt"
+description = "Whether the popup tilts into place, in perspective during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-tilt"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit tilt start"
+description = "When the tilt starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit tilt end"
+description = "When the tilt ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit tilt curve x1"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit tilt curve y1"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit tilt curve x2"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit tilt curve y2"
+description = "A handle of the timing curve of the tilt over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-waves"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Exit waves"
+description = "Whether the popup ripples into place during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-waves"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-waves-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit waves start"
+description = "When the waves starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-waves-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-waves-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit waves end"
+description = "When the waves ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-waves-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds"
+kind = "bool"
+default = "0"
+level = "simple"
+document = "theme"
+label = "Exit folds"
+description = "Whether the popup unfolds like a paper fan during its exit. Off, it keeps its values."
+aliases = ["--gloof-effect-surface-motion-exit-folds"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-start"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit folds start"
+description = "When the folds starts, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-folds-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-end"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit folds end"
+description = "When the folds ends, a share of the exit's time."
+aliases = ["--gloof-effect-surface-motion-exit-folds-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-curve-x1"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit folds curve x1"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-folds-curve-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-curve-y1"
+kind = "number"
+default = ".8"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit folds curve y1"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-folds-curve-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-curve-x2"
+kind = "number"
+default = ".2"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit folds curve x2"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-folds-curve-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-curve-y2"
+kind = "number"
+default = "1"
+min = -1
+max = 2
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit folds curve y2"
+description = "A handle of the timing curve of the folds over its range: x across it from 0 to 1, y how far along."
+aliases = ["--gloof-effect-surface-motion-exit-folds-curve-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-zoom-from"
+kind = "number"
+default = ".92"
+min = 0
+max = 1
+step = 0.01
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Exit starting size"
+description = "The size the zoom starts from, a share of the popup's own: 1 is no zoom, 0 a point."
+aliases = ["--gloof-effect-surface-motion-exit-zoom-from"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-slide-distance"
+kind = "length"
+default = "32px"
+min = 0
+max = 240
+step = 2
+level = "simple"
+document = "theme"
+label = "Exit distance"
+description = "How far the slide comes from, toward the popup's place, from the side of its origin."
+aliases = ["--gloof-effect-surface-motion-exit-slide-distance"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-bounce-overshoot"
+kind = "number"
+default = "3.5"
+min = 0
+max = 10
+step = 0.5
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Exit overshoot"
+description = "How far the bounce overshoots the popup's size, in percent, before it settles."
+aliases = ["--gloof-effect-surface-motion-exit-bounce-overshoot"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-neck"
+kind = "number"
+default = "8"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Exit neck width"
+description = "How wide the popup is where it comes out of its origin, in percent of its own width. 100 does not bend it, 0 is a point."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-neck"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-travel"
+kind = "number"
+default = "100"
+min = 0
+max = 100
+step = 5
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Exit travel"
+description = "How far the popup travels into its origin, in percent of the way."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-travel"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-sides-x1"
+kind = "number"
+default = ".45"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit sides x1"
+description = "The first handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-sides-x1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-sides-y1"
+kind = "number"
+default = "0"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit sides y1"
+description = "The first handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-sides-y1"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-sides-x2"
+kind = "number"
+default = ".55"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit sides x2"
+description = "The second handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-sides-x2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-sides-y2"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Exit sides y2"
+description = "The second handle of the shape of the sides, from the neck to the full width."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-sides-y2"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-bend-end"
+kind = "number"
+default = ".5"
+min = 0.05
+max = 1
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Exit sides bent"
+description = "The share of the funnel's time at which its sides are fully bent."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-bend-end"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-funnel-slide-start"
+kind = "number"
+default = ".4"
+min = 0
+max = 0.95
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Exit travel starts"
+description = "The share of the funnel's time at which the popup starts to travel."
+aliases = ["--gloof-effect-surface-motion-exit-funnel-slide-start"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-angle"
+kind = "number"
+default = "90"
+min = -180
+max = 180
+step = 5
+unit = "°"
+level = "simple"
+document = "theme"
+label = "Exit angle"
+description = "The angle the popup is turned by at the start, in degrees."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-angle"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-rotation-turns"
+kind = "number"
+default = "0"
+min = -3
+max = 3
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Exit turns"
+description = "Whole turns added to the angle: a spin."
+aliases = ["--gloof-effect-surface-motion-exit-rotation-turns"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-x"
+kind = "number"
+default = "45"
+min = -90
+max = 90
+step = 5
+unit = "°"
+level = "simple"
+document = "theme"
+label = "Exit tilt about the horizontal axis"
+description = "The angle the popup is tilted by about its horizontal axis at the start, in degrees."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-x"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-y"
+kind = "number"
+default = "0"
+min = -90
+max = 90
+step = 5
+unit = "°"
+level = "simple"
+document = "theme"
+label = "Exit tilt about the vertical axis"
+description = "The angle the popup is tilted by about its vertical axis at the start, in degrees."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-y"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-tilt-perspective"
+kind = "length"
+default = "800px"
+min = 200
+max = 2000
+step = 50
+level = "simple"
+document = "theme"
+label = "Exit perspective"
+description = "How far the eye is from the popup: the nearer, the stronger the perspective of the tilt."
+aliases = ["--gloof-effect-surface-motion-exit-tilt-perspective"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-waves-amplitude"
+kind = "length"
+default = "12px"
+min = 0
+max = 60
+step = 1
+level = "simple"
+document = "theme"
+label = "Exit amplitude"
+description = "How far the waves push the popup sideways at the start."
+aliases = ["--gloof-effect-surface-motion-exit-waves-amplitude"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-waves-count"
+kind = "number"
+default = "2"
+min = 0
+max = 6
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Exit waves"
+description = "How many waves stand along the popup."
+aliases = ["--gloof-effect-surface-motion-exit-waves-count"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-waves-speed"
+kind = "number"
+default = "1"
+min = 0
+max = 4
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Exit speed"
+description = "How many waves pass during the movement."
+aliases = ["--gloof-effect-surface-motion-exit-waves-speed"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-count"
+kind = "number"
+default = "4"
+min = 0
+max = 12
+step = 1
+level = "simple"
+document = "theme"
+label = "Exit folds"
+description = "How many folds the popup has: below 1 it does not fold."
+aliases = ["--gloof-effect-surface-motion-exit-folds-count"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.exit-folds-depth"
+kind = "number"
+default = ".3"
+min = 0
+max = 1
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Exit depth"
+description = "How much a fold comes forward, a share of the width."
+aliases = ["--gloof-effect-surface-motion-exit-folds-depth"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.flyout"
+kind = "bool"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Flyouts"
+description = "Whether the Popup motion Effect animates Flyouts. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-surface-motion-flyout"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.panel"
+kind = "bool"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Panels"
+description = "Whether the Popup motion Effect animates Panels. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-surface-motion-panel"]
+consumers = ["popup"]
+
+
+[[param]]
+id = "effects.surface-motion.overlay"
+kind = "bool"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Overlays"
+description = "Whether the Popup motion Effect animates Overlays. gloof sets it from the popups you chose for the Effect; you do not change it here."
+aliases = ["--gloof-effect-surface-motion-overlay"]
+consumers = ["popup"]

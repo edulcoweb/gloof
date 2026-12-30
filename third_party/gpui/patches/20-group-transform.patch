@@ -1,0 +1,411 @@
+--- a/vendor/gpui-0.2.2/src/scene.rs
++++ b/vendor/gpui-0.2.2/src/scene.rs
+@@ -82,6 +82,12 @@ impl Scene {
+         if clipped_bounds.is_empty() {
+             return;
+         }
++        // loof: the mask is evaluated in the group's local space; the drawing
++        // order follows the transformed bounding box, where the primitive shows.
++        let clipped_bounds = match primitive.loof_group() {
++            Some(group) if *group != TransformationMatrix::unit() => group.loof_bounds(clipped_bounds),
++            _ => clipped_bounds,
++        };
+ 
+         let order = self
+             .layer_stack
+@@ -228,6 +234,17 @@ impl Primitive {
+         }
+     }
+ 
++    /// The loof group transform, for the primitives that carry it.
++    pub fn loof_group(&self) -> Option<&TransformationMatrix> {
++        match self {
++            Primitive::Shadow(shadow) => Some(&shadow.group),
++            Primitive::Quad(quad) => Some(&quad.group),
++            Primitive::MonochromeSprite(sprite) => Some(&sprite.group),
++            Primitive::PolychromeSprite(sprite) => Some(&sprite.group),
++            Primitive::Path(_) | Primitive::Underline(_) | Primitive::Surface(_) => None,
++        }
++    }
++
+     pub fn content_mask(&self) -> &ContentMask<ScaledPixels> {
+         match self {
+             Primitive::Shadow(shadow) => &shadow.content_mask,
+@@ -468,6 +485,8 @@ pub(crate) struct Quad {
+     pub border_color: Hsla,
+     pub corner_radii: Corners<ScaledPixels>,
+     pub border_widths: Edges<ScaledPixels>,
++    /// The loof group transform: identity outside `Window::loof_with_transformation`.
++    pub group: TransformationMatrix,
+ }
+ 
+ impl From<Quad> for Primitive {
+@@ -503,6 +522,8 @@ pub(crate) struct Shadow {
+     pub corner_radii: Corners<ScaledPixels>,
+     pub content_mask: ContentMask<ScaledPixels>,
+     pub color: Hsla,
++    /// The loof group transform: identity outside `Window::loof_with_transformation`.
++    pub group: TransformationMatrix,
+ }
+ 
+ impl From<Shadow> for Primitive {
+@@ -606,6 +627,35 @@ impl TransformationMatrix {
+         }
+     }
+ 
++    /// Axis-aligned bounding box of the four transformed corners (loof).
++    pub fn loof_bounds(&self, bounds: Bounds<ScaledPixels>) -> Bounds<ScaledPixels> {
++        let corners = [
++            bounds.origin,
++            bounds.top_right(),
++            bounds.bottom_left(),
++            bounds.bottom_right(),
++        ]
++        .map(|corner| {
++            let [x, y] = [corner.x.0, corner.y.0];
++            [
++                self.rotation_scale[0][0] * x + self.rotation_scale[0][1] * y + self.translation[0],
++                self.rotation_scale[1][0] * x + self.rotation_scale[1][1] * y + self.translation[1],
++            ]
++        });
++        let (mut min, mut max) = ([f32::INFINITY; 2], [f32::NEG_INFINITY; 2]);
++        for [x, y] in corners {
++            min = [min[0].min(x), min[1].min(y)];
++            max = [max[0].max(x), max[1].max(y)];
++        }
++        Bounds {
++            origin: point(ScaledPixels(min[0]), ScaledPixels(min[1])),
++            size: Size {
++                width: ScaledPixels(max[0] - min[0]),
++                height: ScaledPixels(max[1] - min[1]),
++            },
++        }
++    }
++
+     /// Apply transformation to a point, mainly useful for debugging
+     pub fn apply(&self, point: Point<Pixels>) -> Point<Pixels> {
+         let input = [point.x.0, point.y.0];
+@@ -635,6 +685,8 @@ pub(crate) struct MonochromeSprite {
+     pub color: Hsla,
+     pub tile: AtlasTile,
+     pub transformation: TransformationMatrix,
++    /// The loof group transform: identity outside `Window::loof_with_transformation`.
++    pub group: TransformationMatrix,
+ }
+ 
+ impl From<MonochromeSprite> for Primitive {
+@@ -654,6 +706,8 @@ pub(crate) struct PolychromeSprite {
+     pub content_mask: ContentMask<ScaledPixels>,
+     pub corner_radii: Corners<ScaledPixels>,
+     pub tile: AtlasTile,
++    /// The loof group transform: identity outside `Window::loof_with_transformation`.
++    pub group: TransformationMatrix,
+ }
+ 
+ impl From<PolychromeSprite> for Primitive {
+--- a/vendor/gpui-0.2.2/src/window.rs
++++ b/vendor/gpui-0.2.2/src/window.rs
+@@ -876,6 +876,8 @@ pub struct Window {
+     pub(crate) rendered_entity_stack: Vec<EntityId>,
+     pub(crate) element_offset_stack: Vec<Point<Pixels>>,
+     pub(crate) element_opacity: f32,
++    /// The current loof group transform, in scaled pixels.
++    pub(crate) loof_group: TransformationMatrix,
+     pub(crate) content_mask_stack: Vec<ContentMask<Pixels>>,
+     pub(crate) requested_autoscroll: Option<Bounds<Pixels>>,
+     pub(crate) image_cache_stack: Vec<AnyImageCache>,
+@@ -1261,6 +1263,7 @@ impl Window {
+             element_offset_stack: Vec::new(),
+             content_mask_stack: Vec::new(),
+             element_opacity: 1.0,
++            loof_group: TransformationMatrix::unit(),
+             requested_autoscroll: None,
+             rendered_frame: Frame::new(DispatchTree::new(cx.keymap.clone(), cx.actions.clone())),
+             next_frame: Frame::new(DispatchTree::new(cx.keymap.clone(), cx.actions.clone())),
+@@ -2605,6 +2608,29 @@ impl Window {
+         self.element_opacity
+     }
+ 
++    /// loof: paints `f` under a group transform composed with the current
++    /// one. `transformation` is expressed in logical pixels: its
++    /// translation, pivot included, is scaled here. Quads, shadows,
++    /// images and glyphs carry it; content masks and input areas
++    /// stay in the local, untransformed space.
++    pub fn loof_with_transformation<R>(
++        &mut self,
++        transformation: TransformationMatrix,
++        f: impl FnOnce(&mut Self) -> R,
++    ) -> R {
++        self.invalidator.debug_assert_paint();
++        let scale_factor = self.scale_factor();
++        let scaled = TransformationMatrix {
++            rotation_scale: transformation.rotation_scale,
++            translation: transformation.translation.map(|value| value * scale_factor),
++        };
++        let previous = self.loof_group;
++        self.loof_group = previous.compose(scaled);
++        let result = f(self);
++        self.loof_group = previous;
++        result
++    }
++
+     /// Obtain the current content mask. This method should only be called during element drawing.
+     pub fn content_mask(&self) -> ContentMask<Pixels> {
+         self.invalidator.debug_assert_paint_or_prepaint();
+@@ -2881,6 +2907,7 @@ impl Window {
+                 content_mask: content_mask.scale(scale_factor),
+                 corner_radii: corner_radii.scale(scale_factor),
+                 color: shadow.color.opacity(opacity),
++                group: self.loof_group,
+             });
+         }
+     }
+@@ -2909,6 +2936,7 @@ impl Window {
+             corner_radii: quad.corner_radii.scale(scale_factor),
+             border_widths: quad.border_widths.scale(scale_factor),
+             border_style: quad.border_style,
++            group: self.loof_group,
+         });
+     }
+ 
+@@ -3052,6 +3080,7 @@ impl Window {
+                 color: color.opacity(element_opacity),
+                 tile,
+                 transformation: TransformationMatrix::unit(),
++                group: self.loof_group,
+             });
+         }
+         Ok(())
+@@ -3112,6 +3141,7 @@ impl Window {
+                 content_mask,
+                 tile,
+                 opacity,
++                group: self.loof_group,
+             });
+         }
+         Ok(())
+@@ -3175,6 +3205,7 @@ impl Window {
+             color: color.opacity(element_opacity),
+             tile,
+             transformation,
++            group: self.loof_group,
+         });
+ 
+         Ok(())
+@@ -3228,6 +3259,7 @@ impl Window {
+             corner_radii,
+             tile,
+             opacity,
++            group: self.loof_group,
+         });
+         Ok(())
+     }
+--- a/vendor/gpui-0.2.2/src/platform/windows/shaders.hlsl
++++ b/vendor/gpui-0.2.2/src/platform/windows/shaders.hlsl
+@@ -107,6 +107,23 @@ float4 distance_from_clip_rect(float2 unit_vertex, Bounds bounds, Bounds clip_bo
+     return distance_from_clip_rect_impl(position, clip_bounds);
+ }
+ 
++// loof: group transform. The mask and the SDFs are still
++// evaluated in the local space; only the screen position is transformed. An
++// identity matrix keeps exactly the original path.
++bool loof_is_unit(TransformationMatrix group) {
++    return group.rotation_scale[0][0] == 1. && group.rotation_scale[0][1] == 0.
++        && group.rotation_scale[1][0] == 0. && group.rotation_scale[1][1] == 1.
++        && group.translation.x == 0. && group.translation.y == 0.;
++}
++
++float2 loof_apply(float2 position, TransformationMatrix group) {
++    return mul(position, group.rotation_scale) + group.translation;
++}
++
++float4 loof_device_position(float2 position, TransformationMatrix group) {
++    return to_device_position_impl(loof_is_unit(group) ? position : loof_apply(position, group));
++}
++
+ float4 distance_from_clip_rect_transformed(float2 unit_vertex, Bounds bounds, Bounds clip_bounds, TransformationMatrix transformation) {
+     float2 position = unit_vertex * bounds.size + bounds.origin;
+     float2 transformed = mul(position, transformation.rotation_scale) + transformation.translation;
+@@ -468,6 +485,7 @@ struct Quad {
+     Hsla border_color;
+     Corners corner_radii;
+     Edges border_widths;
++    TransformationMatrix group;
+ };
+ 
+ struct QuadVertexOutput {
+@@ -477,6 +495,7 @@ struct QuadVertexOutput {
+     nointerpolation float4 background_solid: COLOR1;
+     nointerpolation float4 background_color0: COLOR2;
+     nointerpolation float4 background_color1: COLOR3;
++    float2 local_position: TEXCOORD1;
+     float4 clip_distance: SV_ClipDistance;
+ };
+ 
+@@ -487,6 +506,7 @@ struct QuadFragmentInput {
+     nointerpolation float4 background_solid: COLOR1;
+     nointerpolation float4 background_color0: COLOR2;
+     nointerpolation float4 background_color1: COLOR3;
++    float2 local_position: TEXCOORD1;
+ };
+ 
+ StructuredBuffer<Quad> quads: register(t1);
+@@ -494,7 +514,8 @@ StructuredBuffer<Quad> quads: register(t1);
+ QuadVertexOutput quad_vertex(uint vertex_id: SV_VertexID, uint quad_id: SV_InstanceID) {
+     float2 unit_vertex = float2(float(vertex_id & 1u), 0.5 * float(vertex_id & 2u));
+     Quad quad = quads[quad_id];
+-    float4 device_position = to_device_position(unit_vertex, quad.bounds);
++    float2 local_position = unit_vertex * quad.bounds.size + quad.bounds.origin;
++    float4 device_position = loof_device_position(local_position, quad.group);
+ 
+     GradientColor gradient = prepare_gradient_color(
+         quad.background.tag,
+@@ -512,13 +533,15 @@ QuadVertexOutput quad_vertex(uint vertex_id: SV_VertexID, uint quad_id: SV_Insta
+     output.background_solid = gradient.solid;
+     output.background_color0 = gradient.color0;
+     output.background_color1 = gradient.color1;
++    output.local_position = local_position;
+     output.clip_distance = clip_distance;
+     return output;
+ }
+ 
+ float4 quad_fragment(QuadFragmentInput input): SV_Target {
+     Quad quad = quads[input.quad_id];
+-    float4 background_color = gradient_color(quad.background, input.position.xy, quad.bounds,
++    float2 fragment_position = loof_is_unit(quad.group) ? input.position.xy : input.local_position;
++    float4 background_color = gradient_color(quad.background, fragment_position, quad.bounds,
+     input.background_solid, input.background_color0, input.background_color1);
+ 
+     bool unrounded = quad.corner_radii.top_left == 0.0 &&
+@@ -537,7 +560,7 @@ float4 quad_fragment(QuadFragmentInput input): SV_Target {
+ 
+     float2 size = quad.bounds.size;
+     float2 half_size = size / 2.;
+-    float2 the_point = input.position.xy - quad.bounds.origin;
++    float2 the_point = fragment_position - quad.bounds.origin;
+     float2 center_to_point = the_point - half_size;
+ 
+     // Signed distance field threshold for inclusion of pixels. 0.5 is the
+@@ -820,12 +843,14 @@ struct Shadow {
+     Corners corner_radii;
+     Bounds content_mask;
+     Hsla color;
++    TransformationMatrix group;
+ };
+ 
+ struct ShadowVertexOutput {
+     nointerpolation uint shadow_id: TEXCOORD0;
+     float4 position: SV_Position;
+     nointerpolation float4 color: COLOR;
++    float2 local_position: TEXCOORD1;
+     float4 clip_distance: SV_ClipDistance;
+ };
+ 
+@@ -833,6 +858,7 @@ struct ShadowFragmentInput {
+   nointerpolation uint shadow_id: TEXCOORD0;
+   float4 position: SV_Position;
+   nointerpolation float4 color: COLOR;
++  float2 local_position: TEXCOORD1;
+ };
+ 
+ StructuredBuffer<Shadow> shadows: register(t1);
+@@ -846,7 +872,8 @@ ShadowVertexOutput shadow_vertex(uint vertex_id: SV_VertexID, uint shadow_id: SV
+     bounds.origin -= margin;
+     bounds.size += 2.0 * margin;
+ 
+-    float4 device_position = to_device_position(unit_vertex, bounds);
++    float2 local_position = unit_vertex * bounds.size + bounds.origin;
++    float4 device_position = loof_device_position(local_position, shadow.group);
+     float4 clip_distance = distance_from_clip_rect(unit_vertex, bounds, shadow.content_mask);
+     float4 color = hsla_to_rgba(shadow.color);
+ 
+@@ -854,6 +881,7 @@ ShadowVertexOutput shadow_vertex(uint vertex_id: SV_VertexID, uint shadow_id: SV
+     output.position = device_position;
+     output.color = color;
+     output.shadow_id = shadow_id;
++    output.local_position = local_position;
+     output.clip_distance = clip_distance;
+ 
+     return output;
+@@ -864,7 +892,8 @@ float4 shadow_fragment(ShadowFragmentInput input): SV_TARGET {
+ 
+     float2 half_size = shadow.bounds.size / 2.;
+     float2 center = shadow.bounds.origin + half_size;
+-    float2 point0 = input.position.xy - center;
++    float2 fragment_position = loof_is_unit(shadow.group) ? input.position.xy : input.local_position;
++    float2 point0 = fragment_position - center;
+     float corner_radius = pick_corner_radius(point0, shadow.corner_radii);
+ 
+     // The signal is only non-zero in a limited range, so don't waste samples
+@@ -1078,6 +1107,7 @@ struct MonochromeSprite {
+     Hsla color;
+     AtlasTile tile;
+     TransformationMatrix transformation;
++    TransformationMatrix group;
+ };
+ 
+ struct MonochromeSpriteVertexOutput {
+@@ -1099,8 +1129,10 @@ StructuredBuffer<MonochromeSprite> mono_sprites: register(t1);
+ MonochromeSpriteVertexOutput monochrome_sprite_vertex(uint vertex_id: SV_VertexID, uint sprite_id: SV_InstanceID) {
+     float2 unit_vertex = float2(float(vertex_id & 1u), 0.5 * float(vertex_id & 2u));
+     MonochromeSprite sprite = mono_sprites[sprite_id];
+-    float4 device_position =
+-        to_device_position_transformed(unit_vertex, sprite.bounds, sprite.transformation);
++    // The element's own transform (SVG), then the loof group's.
++    float4 device_position = loof_is_unit(sprite.group)
++        ? to_device_position_transformed(unit_vertex, sprite.bounds, sprite.transformation)
++        : loof_device_position(loof_apply(unit_vertex * sprite.bounds.size + sprite.bounds.origin, sprite.transformation), sprite.group);
+     float4 clip_distance = distance_from_clip_rect_transformed(unit_vertex, sprite.bounds, sprite.content_mask, sprite.transformation);
+     float2 tile_position = to_tile_position(unit_vertex, sprite.tile);
+     float4 color = hsla_to_rgba(sprite.color);
+@@ -1134,12 +1166,14 @@ struct PolychromeSprite {
+     Bounds content_mask;
+     Corners corner_radii;
+     AtlasTile tile;
++    TransformationMatrix group;
+ };
+ 
+ struct PolychromeSpriteVertexOutput {
+     nointerpolation uint sprite_id: TEXCOORD0;
+     float4 position: SV_Position;
+     float2 tile_position: POSITION;
++    float2 local_position: TEXCOORD1;
+     float4 clip_distance: SV_ClipDistance;
+ };
+ 
+@@ -1147,6 +1181,7 @@ struct PolychromeSpriteFragmentInput {
+     nointerpolation uint sprite_id: TEXCOORD0;
+     float4 position: SV_Position;
+     float2 tile_position: POSITION;
++    float2 local_position: TEXCOORD1;
+ };
+ 
+ StructuredBuffer<PolychromeSprite> poly_sprites: register(t1);
+@@ -1154,7 +1189,8 @@ StructuredBuffer<PolychromeSprite> poly_sprites: register(t1);
+ PolychromeSpriteVertexOutput polychrome_sprite_vertex(uint vertex_id: SV_VertexID, uint sprite_id: SV_InstanceID) {
+     float2 unit_vertex = float2(float(vertex_id & 1u), 0.5 * float(vertex_id & 2u));
+     PolychromeSprite sprite = poly_sprites[sprite_id];
+-    float4 device_position = to_device_position(unit_vertex, sprite.bounds);
++    float2 local_position = unit_vertex * sprite.bounds.size + sprite.bounds.origin;
++    float4 device_position = loof_device_position(local_position, sprite.group);
+     float4 clip_distance = distance_from_clip_rect(unit_vertex, sprite.bounds,
+                                                     sprite.content_mask);
+     float2 tile_position = to_tile_position(unit_vertex, sprite.tile);
+@@ -1163,6 +1199,7 @@ PolychromeSpriteVertexOutput polychrome_sprite_vertex(uint vertex_id: SV_VertexI
+     output.position = device_position;
+     output.tile_position = tile_position;
+     output.sprite_id = sprite_id;
++    output.local_position = local_position;
+     output.clip_distance = clip_distance;
+     return output;
+ }
+@@ -1170,7 +1207,8 @@ PolychromeSpriteVertexOutput polychrome_sprite_vertex(uint vertex_id: SV_VertexI
+ float4 polychrome_sprite_fragment(PolychromeSpriteFragmentInput input): SV_Target {
+     PolychromeSprite sprite = poly_sprites[input.sprite_id];
+     float4 sample = t_sprite.Sample(s_sprite, input.tile_position);
+-    float distance = quad_sdf(input.position.xy, sprite.bounds, sprite.corner_radii);
++    float2 fragment_position = loof_is_unit(sprite.group) ? input.position.xy : input.local_position;
++    float distance = quad_sdf(fragment_position, sprite.bounds, sprite.corner_radii);
+ 
+     float4 color = sample;
+     if ((sprite.grayscale & 0xFFu) != 0u) {

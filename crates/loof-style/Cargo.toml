@@ -1,0 +1,19 @@
+[package]
+name = "loof-style"
+publish = false
+version.workspace = true
+edition = "2024"
+
+# Typed style registry, shared by the core and the GPUI host: typed values, tokens
+# declared once, layered resolution. No CSS engine: only the tokens' value expressions
+# are evaluated.
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# Canonical registry: the slices and the base layer are no longer
+# hand-written lists, they are derived from `consumers`/`kind`/`value_type`.
+loof-registry = { path = "../loof-registry" }
+# Gloofy's poses (`gloofy`), read from the shared data of its expressions.
+serde_json = "1"
+# The free icon of a module (`modules.<type>.icon = "<pack>:<name>"`) is checked against the
+# catalogues when the style resolves; they are inflated only when a Theme sets one.
+loof-icons = { path = "../loof-icons" }

@@ -1,0 +1,58 @@
+{
+  "catppuccin-latte": {
+    "fingerprint": "sha256:827810a99312310bcbd0ee90f0063cf45050f6978f3adca2f70e32c2be91e04b",
+    "gloof": "0.2.0"
+  },
+  "catppuccin-mocha": {
+    "fingerprint": "sha256:ee81bc3d3bbf7d429d6495c6826534eda6a794408bb6dac258c541f39a5c3892",
+    "gloof": "0.2.0"
+  },
+  "compact-dock": {
+    "fingerprint": "sha256:298caa7582d68e4f8181183252c7198c6abd2e48fe2c452b4c8b53d6ff890bdc",
+    "gloof": "0.2.0"
+  },
+  "dark-11-unglassy": {
+    "fingerprint": "sha256:65e6af4872a84685f01167e2889531eb50731009def465ecc44bc8b44fe6da79",
+    "gloof": "0.2.0"
+  },
+  "daylight": {
+    "fingerprint": "sha256:b07732e47c16514a3606c17fe3400918d63f7fb6c693037f631bf7a1513e978e",
+    "gloof": "0.2.0"
+  },
+  "everforest": {
+    "fingerprint": "sha256:ee90d4ac4ed02c9bc1f4f581f54821ff40ab39e9322af304d3a537f5fd42dd78",
+    "gloof": "0.2.0"
+  },
+  "frosted-dock": {
+    "fingerprint": "sha256:0a876f1c07f0a659b2d6b14ab1deeb1a1148e5bc665ae9bdc464ac3033cbed45",
+    "gloof": "0.2.0"
+  },
+  "gloof": {
+    "fingerprint": "sha256:dddbd8bf0c11a8f5a729c049e44f9e7bae52931056b3ff8a5553b86f42248311",
+    "gloof": "0.2.0"
+  },
+  "nord": {
+    "fingerprint": "sha256:5dbe000e22d49fcd3e57b0565cc5d0a261ea7994122d84a07c3e754aab066fe7",
+    "gloof": "0.2.0"
+  },
+  "red": {
+    "fingerprint": "sha256:0383345cdb99b6c9e807a7d1082ca33ac911ad175e4b9b6e2edd54194561af29",
+    "gloof": "0.2.0"
+  },
+  "vivid-neon": {
+    "fingerprint": "sha256:671bfc4337a6833f9761259b42a75885d0abec1741d654cfacc51f9c79e2d980",
+    "gloof": "0.2.0"
+  },
+  "wide-dock": {
+    "fingerprint": "sha256:ef52340b824e6f75b9ea657ef2d892a77a569835a4c356095cc72741cad80064",
+    "gloof": "0.2.0"
+  },
+  "windows-11-dark": {
+    "fingerprint": "sha256:af9d89e80f4f5563308b2696435e9b52be95f987fc1aaedd708f33dd606f9029",
+    "gloof": "0.2.0"
+  },
+  "windy-glass": {
+    "fingerprint": "sha256:ca68f9edf0da4186a32856fd3dd8da6efaddf433be34a870d936accc9b8e3ccf",
+    "gloof": "0.2.0"
+  }
+}

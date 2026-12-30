@@ -1,0 +1,3735 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "moduleEntry": {
+      "anyOf": [
+        {
+          "enum": [
+            "cpu",
+            "ram",
+            "disk",
+            "net",
+            "bat",
+            "vol",
+            "active_window",
+            "notifications",
+            "start",
+            "system_menu",
+            "datetime",
+            "brand",
+            "label",
+            "spacer",
+            "bluetooth",
+            "brightness",
+            "gpu",
+            "language",
+            "media",
+            "mic",
+            "privacy",
+            "weather",
+            "windows_update",
+            "applications",
+            "separator",
+            "systray"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/moduleObject"
+        }
+      ],
+      "description": "A Module of a zone: its type name (`\"datetime\"`), or an inline table with its options (`{ type = \"datetime\", blocks = [\"hour_24\"] }`).",
+      "title": "Module"
+    },
+    "moduleList": {
+      "items": {
+        "$ref": "#/definitions/moduleEntry"
+      },
+      "type": "array"
+    },
+    "moduleObject": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "cpu"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_cpu"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ram"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_ram"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "disk"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_disk"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "net"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_net"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bat"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_bat"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "vol"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_vol"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "active_window"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_active_window"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "notifications"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_notifications"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "start"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_start"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "system_menu"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_system_menu"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "datetime"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_datetime"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "brand"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_brand"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "label"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_label"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "spacer"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_spacer"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bluetooth"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_bluetooth"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "brightness"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_brightness"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "gpu"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_gpu"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "language"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_language"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "media"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_media"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "mic"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_mic"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "privacy"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_privacy"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "weather"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_weather"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "windows_update"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_windows_update"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "applications"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_applications"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "separator"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_separator"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "systray"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/moduleOptions_systray"
+          }
+        }
+      ],
+      "properties": {
+        "enabled": {
+          "default": true,
+          "description": "`false` puts the Module in standby: it stays declared, at its rank, but is not shown. Every Module has it.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "type": {
+          "description": "Type of the Module.",
+          "enum": [
+            "cpu",
+            "ram",
+            "disk",
+            "net",
+            "bat",
+            "vol",
+            "active_window",
+            "notifications",
+            "start",
+            "system_menu",
+            "datetime",
+            "brand",
+            "label",
+            "spacer",
+            "bluetooth",
+            "brightness",
+            "gpu",
+            "language",
+            "media",
+            "mic",
+            "privacy",
+            "weather",
+            "windows_update",
+            "applications",
+            "separator",
+            "systray"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "moduleOptions_active_window": {
+      "description": "Icon and title of the active window. Optionally integrates ordered minimize, maximize/restore and close controls. A Bar can contain it at most once. Available on: bar.",
+      "properties": {
+        "controls": {
+          "default": [],
+          "description": "Window buttons shown after the title, in order. Maximize turns into Restore while the window is maximized.",
+          "items": {
+            "enum": [
+              "minimize",
+              "maximize",
+              "close"
+            ],
+            "type": "string",
+            "x-taplo": {
+              "docs": {
+                "enumValues": [
+                  "Minimize the window you are using.",
+                  "Maximize the window, or restore it when it is already maximized.",
+                  "Close the window; the app may still ask you to save your work."
+                ]
+              }
+            }
+          },
+          "title": "Window controls",
+          "type": "array"
+        },
+        "ellipsis": {
+          "default": "…",
+          "description": "What is added at the end of a title that was cut, up to 8 characters.",
+          "maxLength": 8,
+          "title": "Ellipsis",
+          "type": "string"
+        },
+        "max_length": {
+          "default": 80,
+          "description": "How many characters of the window title are kept before the ellipsis.",
+          "maximum": 256,
+          "minimum": 8,
+          "title": "Maximum title length",
+          "type": "integer"
+        },
+        "monitor_exclusive": {
+          "default": true,
+          "description": "Shows a title only while the window you are using is on this Bar's screen. Off, the title follows the window you are using on every screen.",
+          "title": "This screen only",
+          "type": "boolean"
+        },
+        "show_icon": {
+          "default": true,
+          "description": "Shows the icon of the app you are using before its window title.",
+          "title": "Window icon",
+          "type": "boolean"
+        }
+      },
+      "title": "Active window",
+      "type": "object"
+    },
+    "moduleOptions_applications": {
+      "description": "Grouped open applications in a Bar, or running and pinned applications in a Dock. Bars may contain several independent occurrences; a Dock can contain it at most once. Available on: bar, dock.",
+      "properties": {
+        "group_pinned": {
+          "default": "start",
+          "description": "Where pinned apps sit among running apps: together at the start, together at the end, or in the order you dragged them into. Applies to the dock only.",
+          "enum": [
+            "start",
+            "end",
+            "ungrouped"
+          ],
+          "title": "Pinned apps",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Keep pinned apps together at the start.",
+                "Keep pinned apps together at the end.",
+                "Keep pinned and running apps in the order you dragged them into."
+              ]
+            }
+          }
+        },
+        "hide_open_indicator_when_focused": {
+          "default": true,
+          "description": "Hides that mark on the app you are using, so it does not overlap the focus indicator.",
+          "title": "Hide when focused",
+          "type": "boolean"
+        },
+        "max_visible": {
+          "default": 0,
+          "description": "How many apps the Bar shows before the others go into an overflow popup. 0 shows as many as fit: pinned apps stay, and the apps you used least recently go first. Applies to the bar only.",
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Visible applications",
+          "type": "integer"
+        },
+        "preview": {
+          "default": true,
+          "description": "Shows the windows of a running app when the pointer rests on its icon, as a list of titles or as thumbnails.",
+          "title": "Window list on hover",
+          "type": "boolean"
+        },
+        "preview_layout": {
+          "default": "list",
+          "description": "How the windows of an app are shown when the pointer rests on its icon: a list, or thumbnails in a row, a column or a grid.",
+          "enum": [
+            "list",
+            "row",
+            "column",
+            "grid"
+          ],
+          "title": "Layout",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "One line per window, with its icon and title, led by a small thumbnail when Thumbnails is on",
+                "Thumbnails side by side",
+                "Thumbnails stacked",
+                "Thumbnails in a roughly square grid"
+              ]
+            }
+          }
+        },
+        "preview_thumbnails": {
+          "default": false,
+          "description": "Adds a small live thumbnail at the start of each line of the List layout. Row, Column and Grid always show thumbnails.",
+          "title": "Thumbnails",
+          "type": "boolean"
+        },
+        "separator": {
+          "default": true,
+          "description": "Draws a separator between the pinned apps and the running apps that are not pinned, when there are both. Applies to the dock only.",
+          "title": "Separator",
+          "type": "boolean"
+        },
+        "show": {
+          "default": "all",
+          "description": "Which apps the list shows: pinned and running apps, pinned apps only (a launcher), or running apps only. On a Bar, pinned apps come first, in the order they were pinned.",
+          "enum": [
+            "all",
+            "pinned",
+            "running"
+          ],
+          "title": "Listed applications",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "List pinned apps and every running app.",
+                "List pinned apps only: the module works as a launcher.",
+                "List running apps only, pinned or not."
+              ]
+            }
+          }
+        },
+        "show_open_indicator": {
+          "default": false,
+          "description": "Shows a small mark on the icon of every app that has a window open. Applies to the dock only.",
+          "title": "Open window",
+          "type": "boolean"
+        },
+        "show_window_counter": {
+          "default": true,
+          "description": "Shows how many windows an app has open, on its icon. Off, no app shows a number or dots. Applies to the dock only.",
+          "title": "Counter",
+          "type": "boolean"
+        },
+        "unpin_delay": {
+          "default": 60,
+          "description": "How long an icon dragged off the Dock waits before letting go unpins it, so that a quick swing past the edge unpins nothing. 0 makes it immediate. Applies to the dock only.",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Unpin delay",
+          "type": "integer"
+        },
+        "unpin_distance": {
+          "default": 64,
+          "description": "How far you drag an icon away from the Dock to unpin it when you let go. A running app stays among the open windows; a group dragged out is taken apart and its apps stay pinned. 0 turns the gesture off. Applies to the dock only.",
+          "maximum": 400,
+          "minimum": 0,
+          "title": "Drag out to unpin",
+          "type": "integer"
+        },
+        "window_counter": {
+          "default": "dots",
+          "description": "How the number of windows of an app is shown: a number, or one dot per window. It appears from two windows, or from one with Counter from one window. Applies to the dock only.",
+          "enum": [
+            "number",
+            "dots"
+          ],
+          "title": "Window counter",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Show the number of windows of the app.",
+                "Show one dot for each window of the app."
+              ]
+            }
+          }
+        },
+        "window_counter_from_one": {
+          "default": true,
+          "description": "Shows the window counter as soon as an app has one window, instead of from two. Applies to the dock only.",
+          "title": "Counter from one window",
+          "type": "boolean"
+        },
+        "windows": {
+          "default": "all",
+          "description": "Whose windows the list shows: those on every screen, or only those on the screen of this Bar or Dock. Unless you choose, a Dock shows every screen and a Bar only its own.",
+          "enum": [
+            "all",
+            "this_monitor"
+          ],
+          "title": "Window scope",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Show windows from every screen.",
+                "Show only windows on the screen of this Bar or Dock."
+              ]
+            }
+          }
+        }
+      },
+      "title": "Applications",
+      "type": "object"
+    },
+    "moduleOptions_bat": {
+      "description": "Battery charge and power state when a battery is present. Available on: bar.",
+      "properties": {},
+      "title": "Battery",
+      "type": "object"
+    },
+    "moduleOptions_bluetooth": {
+      "description": "Bluetooth state and connected devices. Click to switch Bluetooth on or off and to see the paired devices with their battery. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "battery": {
+          "default": true,
+          "description": "Shows the lowest battery among the connected devices that report one. It turns to the warning color at 20% or less.",
+          "title": "Battery",
+          "type": "boolean"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the Bluetooth module opens: its details, or the Windows Bluetooth & devices settings. With the settings, a right click opens the details.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Show the on/off switch, the paired devices with their battery, and a link to the Windows settings",
+                "Open the Windows Bluetooth & devices settings"
+              ]
+            }
+          }
+        },
+        "show": {
+          "default": "always",
+          "description": "When the module is visible. A computer without Bluetooth never shows it.",
+          "enum": [
+            "always",
+            "connected"
+          ],
+          "title": "Show",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Whenever the computer has Bluetooth: off, on or connected",
+                "Only while a device is connected"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Bluetooth",
+      "type": "object"
+    },
+    "moduleOptions_brand": {
+      "description": "Compact Gloofy eyes: without capsule or border in a Bar, on an item tile in a Dock. Reactive mode wakes on connection and winks on pointer entry. Playful mode adds occasional non-repeating expressions. Reduced-motion wins unless the user explicitly forces this module's animations. An optional short label may sit beside the eyes in a Bar. Available on: bar, dock.",
+      "properties": {
+        "expressions": {
+          "default": [
+            "wink",
+            "double_blink",
+            "look_left",
+            "look_right",
+            "surprised",
+            "squint",
+            "bounce",
+            "sleepy"
+          ],
+          "description": "The expressions Gloofy may play in Playful mode, at random and never the same twice in a row. An empty list keeps Gloofy reactive only; the wink at the pointer stays.",
+          "items": {
+            "enum": [
+              "wink",
+              "double_blink",
+              "look_left",
+              "look_right",
+              "surprised",
+              "squint",
+              "bounce",
+              "sleepy"
+            ],
+            "type": "string",
+            "x-taplo": {
+              "docs": {
+                "enumValues": [
+                  "The ring eye eases shut to a line, then pops back",
+                  "Both eyes blink twice",
+                  "Gloofy turns left",
+                  "Gloofy turns right",
+                  "Eyes shrink and dip, then pop wide under a raised brow",
+                  "Eyes narrow under a lowered brow",
+                  "Gloofy crouches, hops and lands softly",
+                  "Eyes flatten to solid bars under a flat brow, with a slow nod"
+                ]
+              }
+            }
+          },
+          "title": "Expressions",
+          "type": "array"
+        },
+        "force_animations": {
+          "default": false,
+          "description": "Plays Gloofy's animations even when Windows asks apps to reduce motion. Other gloof animations still follow Windows.",
+          "title": "Force animations",
+          "type": "boolean"
+        },
+        "frequency": {
+          "default": "lively",
+          "description": "About how often Gloofy plays an expression. The exact moment stays random.",
+          "enum": [
+            "calm",
+            "normal",
+            "lively"
+          ],
+          "title": "Expression frequency",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "About every 1.5 to 3 minutes",
+                "About every 45 to 90 seconds",
+                "About every 20 to 45 seconds"
+              ]
+            }
+          }
+        },
+        "left_click": {
+          "default": "settings",
+          "description": "What a left click on Gloofy, the gloof mascot, opens. The Launcher must be turned on to open it.",
+          "enum": [
+            "none",
+            "settings",
+            "carve",
+            "start_menu",
+            "launcher"
+          ],
+          "title": "Left click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Gloofy only winks",
+                "Open gloof Settings",
+                "Open Customize to change your desktop",
+                "Open the Windows Start menu",
+                "Open the gloof Launcher, which must be turned on"
+              ]
+            }
+          }
+        },
+        "motion": {
+          "default": "playful",
+          "description": "How Gloofy, the gloof mascot, moves. Playful adds short expressions now and then, only while its Bar or Dock is on screen.",
+          "enum": [
+            "still",
+            "reactive",
+            "playful"
+          ],
+          "title": "Motion",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "No animation",
+                "Wakes up when it appears and winks at the pointer",
+                "Reactive, plus an expression now and then"
+              ]
+            }
+          }
+        },
+        "right_click": {
+          "default": "none",
+          "description": "What a right click on Gloofy, the gloof mascot, opens. Holding the customize key while you right-click still opens the customization menu.",
+          "enum": [
+            "none",
+            "settings",
+            "carve",
+            "start_menu",
+            "launcher"
+          ],
+          "title": "Right click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Do nothing",
+                "Open gloof Settings",
+                "Open Customize to change your desktop",
+                "Open the Windows Start menu",
+                "Open the gloof Launcher, which must be turned on"
+              ]
+            }
+          }
+        },
+        "text": {
+          "description": "A short text shown next to Gloofy, the gloof mascot, on a Bar. Empty by default. Applies to the bar only.",
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "title": "Gloofy",
+      "type": "object"
+    },
+    "moduleOptions_brightness": {
+      "description": "Brightness of the screen the Bar is on. Click to adjust every screen that can be dimmed, or to open the night light settings. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "step": {
+          "default": 5,
+          "description": "How much, in percent, one notch of the wheel or one arrow key in the details changes the brightness.",
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Step",
+          "type": "integer"
+        },
+        "value_display": {
+          "default": "percentage",
+          "description": "How the brightness of the screen the Bar is on is shown after the sun. The module hides when that screen's brightness cannot be changed from here.",
+          "enum": [
+            "percentage",
+            "vertical_gauge",
+            "radial_gauge",
+            "none"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The brightness as a number",
+                "A gauge that fills from the bottom",
+                "A circular gauge",
+                "The sun alone, dimmed below 50%"
+              ]
+            }
+          }
+        },
+        "wheel": {
+          "default": "level",
+          "description": "What the mouse wheel does over the Brightness module. It changes the screen the Bar is on.",
+          "enum": [
+            "level",
+            "none"
+          ],
+          "title": "Wheel",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Each notch of the wheel raises or lowers the brightness of this screen by one step",
+                "The wheel does nothing over the module"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Brightness",
+      "type": "object"
+    },
+    "moduleOptions_cpu": {
+      "description": "Current processor usage. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the CPU module opens: its details, or a Windows tool.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A popup with the processor load, the three busiest apps and a 90-second curve",
+                "The Windows tool chosen below"
+              ]
+            }
+          }
+        },
+        "leading": {
+          "default": "icon",
+          "description": "What the module shows before the processor usage. A click works the same either way.",
+          "enum": [
+            "label",
+            "icon"
+          ],
+          "title": "Leading",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The CPU text",
+                "A processor icon"
+              ]
+            }
+          }
+        },
+        "manager": {
+          "default": "task_manager",
+          "description": "The Windows tool a click opens, directly or from the bottom of the details.",
+          "enum": [
+            "task_manager",
+            "resource_monitor"
+          ],
+          "title": "Windows tool",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Open Windows Task Manager",
+                "Open Windows Resource Monitor"
+              ]
+            }
+          }
+        },
+        "value_display": {
+          "default": "radial_gauge",
+          "description": "How the processor usage is shown.",
+          "enum": [
+            "percentage",
+            "radial_gauge",
+            "vertical_gauge",
+            "graph"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The usage as a number",
+                "A circular gauge",
+                "A gauge that fills from the bottom",
+                "A curve of the last 90 seconds"
+              ]
+            }
+          }
+        }
+      },
+      "title": "CPU",
+      "type": "object"
+    },
+    "moduleOptions_datetime": {
+      "description": "Local date and time composed from ordered, reusable blocks, in a Bar or a Dock. Available on: bar, dock.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "blocks": {
+          "default": [
+            "day_2",
+            "separator_slash",
+            "month_2",
+            "separator_slash",
+            "year_4",
+            "space",
+            "space",
+            "hour_24",
+            "separator_colon",
+            "minute_2"
+          ],
+          "description": "The pieces the date and time are made of, in order, such as the weekday, the day, the month, the hours and the minutes. From 1 to 32 pieces; a piece can repeat. With seconds, the clock refreshes every second.",
+          "items": {
+            "enum": [
+              "weekday_short",
+              "weekday_long",
+              "day_2",
+              "month_2",
+              "month_short",
+              "month_long",
+              "year_2",
+              "year_4",
+              "hour_24",
+              "hour_12",
+              "minute_2",
+              "second_2",
+              "period",
+              "space",
+              "separator_colon",
+              "separator_slash",
+              "separator_dash",
+              "separator_comma",
+              "separator_dot"
+            ],
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Blocks",
+          "type": "array"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the Date & time module opens: a calendar, the Windows date and time settings, or nothing.",
+          "enum": [
+            "flyout",
+            "tool",
+            "none"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Show a month calendar, which also leads to the Windows date and time settings",
+                "Open the Windows date and time settings",
+                "A click does nothing"
+              ]
+            }
+          }
+        },
+        "first_day": {
+          "default": "auto",
+          "description": "The day the weeks of the calendar start on: the one set in Windows, or a fixed day.",
+          "enum": [
+            "auto",
+            "monday",
+            "sunday",
+            "saturday"
+          ],
+          "title": "First day of the week",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Start the weeks on the first day set in Windows",
+                "Start the weeks on Monday",
+                "Start the weeks on Sunday",
+                "Start the weeks on Saturday"
+              ]
+            }
+          }
+        },
+        "pomodoro_break": {
+          "default": 5,
+          "description": "Length of the break between two focus stretches, in minutes. The last focus stretch has no break.",
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Break",
+          "type": "integer"
+        },
+        "pomodoro_focus": {
+          "default": 25,
+          "description": "Length of a Pomodoro focus stretch, in minutes.",
+          "maximum": 90,
+          "minimum": 5,
+          "title": "Focus",
+          "type": "integer"
+        },
+        "pomodoro_rounds": {
+          "default": 4,
+          "description": "How many focus stretches a Pomodoro has before it ends.",
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Rounds",
+          "type": "integer"
+        },
+        "timer_chip": {
+          "default": "remaining",
+          "description": "What the clock adds while a timer, a Pomodoro or a stopwatch runs.",
+          "enum": [
+            "remaining",
+            "ring",
+            "none"
+          ],
+          "title": "Chip while counting",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A ring and the time left, after the clock",
+                "The ring alone, after the clock",
+                "Only the clock: the calendar shows what is running"
+              ]
+            }
+          }
+        },
+        "timer_presets": {
+          "default": [
+            "1",
+            "5",
+            "10",
+            "15",
+            "25",
+            "45"
+          ],
+          "description": "The durations, in minutes, that start a timer in one click from the Timer tab of the calendar. From 1 to 6, shown in the order given.",
+          "items": {
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "5",
+              "10",
+              "15",
+              "20",
+              "25",
+              "30",
+              "40",
+              "45",
+              "60",
+              "90",
+              "120",
+              "180",
+              "240",
+              "480",
+              "720"
+            ],
+            "type": "string",
+            "x-taplo": {
+              "docs": {
+                "enumValues": [
+                  "1 min",
+                  "2 min",
+                  "3 min",
+                  "5 min",
+                  "10 min",
+                  "15 min",
+                  "20 min",
+                  "25 min",
+                  "30 min",
+                  "40 min",
+                  "45 min",
+                  "1 hour",
+                  "1.5 hours",
+                  "2 hours",
+                  "3 hours",
+                  "4 hours",
+                  "8 hours",
+                  "12 hours"
+                ]
+              }
+            }
+          },
+          "maxItems": 6,
+          "title": "Quick durations",
+          "type": "array"
+        },
+        "timer_sound": {
+          "default": true,
+          "description": "Plays the Windows reminder sound when a timer, a Pomodoro stretch or an alarm ends. Your Windows notification and focus settings still apply.",
+          "title": "Sound",
+          "type": "boolean"
+        },
+        "week_numbers": {
+          "default": false,
+          "description": "Shows the week numbers in a column before the days of the calendar, counted the way Windows counts them.",
+          "title": "Week numbers",
+          "type": "boolean"
+        }
+      },
+      "title": "Date & time",
+      "type": "object"
+    },
+    "moduleOptions_disk": {
+      "description": "Used space on the Windows system drive. Click to see every local volume. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the Disk module opens: its details, or the Windows storage settings.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A popup with every drive, each one opening in File Explorer",
+                "The Windows storage settings"
+              ]
+            }
+          }
+        },
+        "leading": {
+          "default": "icon",
+          "description": "What the module shows before the space used on the Windows drive. A click works the same either way.",
+          "enum": [
+            "label",
+            "icon"
+          ],
+          "title": "Leading",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The DISK text",
+                "A drive icon"
+              ]
+            }
+          }
+        },
+        "value_display": {
+          "default": "radial_gauge",
+          "description": "How the space used on the Windows drive is shown.",
+          "enum": [
+            "percentage",
+            "radial_gauge",
+            "vertical_gauge"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The used space as a number",
+                "A circular gauge",
+                "A gauge that fills from the bottom"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Disk",
+      "type": "object"
+    },
+    "moduleOptions_gpu": {
+      "description": "Load of the graphics card. Click to see its memory, temperature and the busiest apps. Available on: bar.",
+      "properties": {
+        "adapter": {
+          "default": "auto",
+          "description": "The graphics card the module follows: auto chooses the dedicated card if there is one; otherwise type a card's name as the details list it. A name no card has falls back to auto.",
+          "maxLength": 120,
+          "title": "Graphics card",
+          "type": "string"
+        },
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the GPU module opens: its details, or Task Manager.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Show the load, the video memory, the temperature, a 90-second curve and the three busiest apps",
+                "Open Windows Task Manager"
+              ]
+            }
+          }
+        },
+        "leading": {
+          "default": "icon",
+          "description": "What the module shows before the graphics card's value. A click works the same either way.",
+          "enum": [
+            "label",
+            "icon"
+          ],
+          "title": "Leading",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The GPU text",
+                "A graphics card icon"
+              ]
+            }
+          }
+        },
+        "metric": {
+          "default": "load",
+          "description": "What the module measures. The details always show both.",
+          "enum": [
+            "load",
+            "vram"
+          ],
+          "title": "Metric",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "How busy the graphics card is, as in the GPU column of Task Manager",
+                "How much of the card's own memory is in use (the shared memory of a built-in card)"
+              ]
+            }
+          }
+        },
+        "temperature": {
+          "default": false,
+          "description": "Shows the temperature of the graphics card after its value, when its driver reports one. In Fahrenheit when Windows uses US units.",
+          "title": "Temperature",
+          "type": "boolean"
+        },
+        "value_display": {
+          "default": "radial_gauge",
+          "description": "How the value chosen in Metric is shown.",
+          "enum": [
+            "percentage",
+            "radial_gauge",
+            "vertical_gauge",
+            "graph"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The value as a number",
+                "A circular gauge",
+                "A gauge that fills from the bottom",
+                "A curve of the last 90 seconds"
+              ]
+            }
+          }
+        }
+      },
+      "title": "GPU",
+      "type": "object"
+    },
+    "moduleOptions_label": {
+      "description": "Static text for a custom statusbar annotation. Available on: bar.",
+      "properties": {
+        "text": {
+          "description": "The text the module shows.",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "title": "Label",
+      "type": "object"
+    },
+    "moduleOptions_language": {
+      "description": "The active keyboard language. Click to switch to another installed one. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "next",
+          "description": "What a click on the Keyboard language module does: switch to the next keyboard layout, or show the list of layouts. With Next layout, a right click shows the list.",
+          "enum": [
+            "next",
+            "flyout"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Switch to the next layout, in the order of Win + Space; a right click shows the list",
+                "Show the list of keyboard layouts"
+              ]
+            }
+          }
+        },
+        "display": {
+          "default": "code",
+          "description": "How the keyboard layout in use is written: its code or its name. Never a flag, since a flag names a country, not a language.",
+          "enum": [
+            "code",
+            "name"
+          ],
+          "title": "Display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The two-letter code of the language (FR), with the region only when two layouts share a language (FR-CH)",
+                "The name of the language (French (France))"
+              ]
+            }
+          }
+        },
+        "indicators": {
+          "default": [],
+          "description": "Which locks the module shows while they are on. Watching them costs a little on every key press, so it happens only when a lock is listed here and the module is on a Bar.",
+          "items": {
+            "enum": [
+              "caps",
+              "num"
+            ],
+            "type": "string",
+            "x-taplo": {
+              "docs": {
+                "enumValues": [
+                  "A sign while Caps Lock is on, and its state in the list",
+                  "A sign while Num Lock is on, and its state in the list"
+                ]
+              }
+            }
+          },
+          "maxItems": 2,
+          "title": "Lock indicators",
+          "type": "array"
+        }
+      },
+      "title": "Keyboard language",
+      "type": "object"
+    },
+    "moduleOptions_media": {
+      "description": "The track playing in a media app, with its artist and cover. Click to play, pause or skip. Available on: bar, dock.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "play_pause",
+          "description": "What a click on the Media module does: play or pause, or show its details. With Play or pause, a right click shows the details.",
+          "enum": [
+            "play_pause",
+            "flyout"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Play or pause the track; a right click shows the details",
+                "Show the cover, the progress, the controls and every app playing"
+              ]
+            }
+          }
+        },
+        "controls": {
+          "default": "none",
+          "description": "Whether the module shows the previous, play or pause, and next buttons. Applies to the bar only.",
+          "enum": [
+            "none",
+            "always"
+          ],
+          "title": "Controls",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "No buttons",
+                "Previous, play or pause, and next, next to the text"
+              ]
+            }
+          }
+        },
+        "label": {
+          "default": "title_artist",
+          "description": "The text of the Media module. Applies to the bar only.",
+          "enum": [
+            "title_artist",
+            "title",
+            "none"
+          ],
+          "title": "Label",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The title, then the artist",
+                "Only the title",
+                "No text: the cover or the icon alone"
+              ]
+            }
+          }
+        },
+        "leading": {
+          "default": "cover",
+          "description": "What the Media module shows before its text. A click works the same either way.",
+          "enum": [
+            "cover",
+            "app_icon",
+            "none"
+          ],
+          "title": "Leading",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The cover of the track; the app's icon when the track has none",
+                "The icon of the application that plays",
+                "Only the text"
+              ]
+            }
+          }
+        },
+        "overflow": {
+          "default": "truncate",
+          "description": "What happens to a title too long to fit: it is cut, or it scrolls once while the pointer is over it (not when Windows reduces motion). Applies to the bar only.",
+          "enum": [
+            "truncate",
+            "scroll"
+          ],
+          "title": "Long text",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A text that is too long is cut with an ellipsis",
+                "A text that is too long scrolls once under the pointer, then stops"
+              ]
+            }
+          }
+        },
+        "wheel": {
+          "default": "tracks",
+          "description": "What the mouse wheel does over the Media module: skip tracks, or nothing.",
+          "enum": [
+            "tracks",
+            "none"
+          ],
+          "title": "Wheel",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Each notch of the wheel skips one track (down for next, up for previous), at most one every 400 ms",
+                "The wheel does nothing over the module"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Media",
+      "type": "object"
+    },
+    "moduleOptions_mic": {
+      "description": "Input level and mute state of the default microphone. Click to mute it or pick another input. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "mute",
+          "description": "What a click on the Microphone module does: mute or unmute the microphone, or show its details. With Mute, a right click shows the details.",
+          "enum": [
+            "mute",
+            "flyout"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Mute or unmute the microphone; a right click shows the details",
+                "Show the level, a live meter and the list of microphones"
+              ]
+            }
+          }
+        },
+        "show": {
+          "default": "always",
+          "description": "When the Microphone module is visible: whenever there is a microphone, or only while it is muted. Without a microphone it stays hidden.",
+          "enum": [
+            "always",
+            "muted"
+          ],
+          "title": "Show",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Whenever there is a microphone",
+                "Only while the microphone is muted, as a reminder"
+              ]
+            }
+          }
+        },
+        "value_display": {
+          "default": "none",
+          "description": "How the microphone level is shown next to the microphone icon. Turn the mouse wheel over the module to change it.",
+          "enum": [
+            "none",
+            "percentage",
+            "vertical_gauge",
+            "radial_gauge"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Only the microphone icon, struck through while muted",
+                "The level as a number",
+                "A gauge that fills from the bottom",
+                "A circular gauge"
+              ]
+            }
+          }
+        },
+        "wheel": {
+          "default": "level",
+          "description": "What the mouse wheel does over the Microphone module: change the microphone level by 2 percent per notch, or nothing.",
+          "enum": [
+            "level",
+            "none"
+          ],
+          "title": "Wheel",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Each notch of the wheel changes the microphone level by 2 percent",
+                "The wheel does nothing over the module"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Microphone",
+      "type": "object"
+    },
+    "moduleOptions_net": {
+      "description": "Current network throughput and connectivity. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the Network module opens: its details, or the Windows quick settings.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A popup with the speeds, the connection, its IPv4 address and a 90-second curve",
+                "The Windows quick settings"
+              ]
+            }
+          }
+        },
+        "leading": {
+          "default": "icon",
+          "description": "What the module shows before the network value. The icon follows the connection like the Windows network icon, with a dot when there is no internet. A click works the same either way.",
+          "enum": [
+            "label",
+            "icon"
+          ],
+          "title": "Leading",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The NET text, followed by the connection state when there is no internet",
+                "The connection: Ethernet, Wi-Fi with its signal, offline or airplane mode"
+              ]
+            }
+          }
+        },
+        "value_display": {
+          "default": "rate",
+          "description": "How the network traffic is shown: the speed of the busier direction, download or upload, or how much of the connection's speed it uses.",
+          "enum": [
+            "rate",
+            "percentage",
+            "radial_gauge",
+            "vertical_gauge",
+            "graph"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The speed of the busier direction, in KB/s or MB/s",
+                "The share of the connection's speed in use, as a number",
+                "A circular gauge of that share",
+                "A gauge of that share that fills from the bottom",
+                "A curve of the last 90 seconds of traffic, both directions added up"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Network",
+      "type": "object"
+    },
+    "moduleOptions_notifications": {
+      "description": "Notification counter and trigger for the shared notification panel. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the notifications popup lines up with the bell. It always stays within the screen.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "popup_surface": {
+          "default": "panel",
+          "description": "The kind of popup the notifications open in. Its size and look come from the Theme.",
+          "enum": [
+            "flyout",
+            "panel",
+            "overlay"
+          ],
+          "title": "Surface",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A popup sized to its content, next to the bell",
+                "A fixed-size panel next to the bell",
+                "Over the whole screen"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Notifications",
+      "type": "object"
+    },
+    "moduleOptions_privacy": {
+      "description": "Shows while an app uses the microphone or the camera. Click to see which apps. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the Privacy module does: show its details, or open the Windows privacy settings of the device in use (the camera's first). With the privacy settings, a right click shows the details.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Show which apps use each device, with a link to the matching privacy settings",
+                "Open the privacy settings of the device in use; a right click shows the details"
+              ]
+            }
+          }
+        },
+        "devices": {
+          "default": [
+            "microphone",
+            "camera"
+          ],
+          "description": "Which devices the Privacy module watches. It shows while an app uses one of them, with one sign per device in use.",
+          "items": {
+            "enum": [
+              "microphone",
+              "camera"
+            ],
+            "type": "string",
+            "x-taplo": {
+              "docs": {
+                "enumValues": [
+                  "Show the module while an app uses the microphone",
+                  "Show the module while an app uses the camera"
+                ]
+              }
+            }
+          },
+          "maxItems": 2,
+          "title": "Devices",
+          "type": "array"
+        },
+        "label": {
+          "default": "none",
+          "description": "The text next to the signs of the Privacy module: nothing, or the name of the app that started using a device last.",
+          "enum": [
+            "none",
+            "app"
+          ],
+          "title": "Label",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Only the sign of each device in use",
+                "The name of the app that started using a device last"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Privacy",
+      "type": "object"
+    },
+    "moduleOptions_ram": {
+      "description": "Current memory usage. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the Memory module opens: its details, or a Windows tool.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A popup with the used and committed memory, the three largest apps and a 90-second curve",
+                "The Windows tool chosen below"
+              ]
+            }
+          }
+        },
+        "leading": {
+          "default": "icon",
+          "description": "What the module shows before the memory usage. A click works the same either way.",
+          "enum": [
+            "label",
+            "icon"
+          ],
+          "title": "Leading",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The RAM text",
+                "A memory icon"
+              ]
+            }
+          }
+        },
+        "manager": {
+          "default": "task_manager",
+          "description": "The Windows tool a click opens, directly or from the bottom of the details.",
+          "enum": [
+            "task_manager",
+            "resource_monitor"
+          ],
+          "title": "Windows tool",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Open Windows Task Manager",
+                "Open Windows Resource Monitor"
+              ]
+            }
+          }
+        },
+        "value_display": {
+          "default": "radial_gauge",
+          "description": "How the memory usage is shown.",
+          "enum": [
+            "percentage",
+            "radial_gauge",
+            "vertical_gauge",
+            "graph"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The usage as a number",
+                "A circular gauge",
+                "A gauge that fills from the bottom",
+                "A curve of the last 90 seconds"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Memory",
+      "type": "object"
+    },
+    "moduleOptions_separator": {
+      "description": "Visual divider between neighbouring modules. Its dimensions, border and shadow come from the Separator settings of the Theme. Available on: bar, dock.",
+      "properties": {},
+      "title": "Separator",
+      "type": "object"
+    },
+    "moduleOptions_spacer": {
+      "description": "Fixed horizontal breathing room between neighbouring modules on a Bar or Dock. Available on: bar, dock.",
+      "properties": {
+        "width": {
+          "default": 24,
+          "description": "Width of the empty space the spacer adds.",
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "title": "Spacer",
+      "type": "object"
+    },
+    "moduleOptions_start": {
+      "description": "Button that opens the native Windows Start menu, or the Launcher. Available on: bar, dock.",
+      "properties": {
+        "click": {
+          "default": "start_menu",
+          "description": "What a click on the Start button opens: the Windows Start menu, or the Launcher, which must be turned on.",
+          "enum": [
+            "start_menu",
+            "launcher"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Open the Windows Start menu",
+                "Open the gloof Launcher, which must be turned on"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Start",
+      "type": "object"
+    },
+    "moduleOptions_system_menu": {
+      "description": "Gloof popup for the closed set of lock, session and power actions. Available on: bar, dock.",
+      "properties": {
+        "actions": {
+          "default": [
+            "lock",
+            "sleep",
+            "sign_out",
+            "restart",
+            "shutdown"
+          ],
+          "description": "The actions the System menu offers, in order.",
+          "items": {
+            "enum": [
+              "lock",
+              "sleep",
+              "sign_out",
+              "restart",
+              "shutdown"
+            ],
+            "type": "string",
+            "x-taplo": {
+              "docs": {
+                "enumValues": [
+                  "Lock the computer",
+                  "Put the computer to sleep",
+                  "Sign out of Windows",
+                  "Restart the computer",
+                  "Turn off the computer"
+                ]
+              }
+            }
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "alignment": {
+          "default": "center",
+          "description": "How the System menu lines up with its button. It always stays within the screen.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "bounds": {
+          "default": "monitor",
+          "description": "How much of the screen the System menu covers: all of it, or what the taskbar, Bars and Docks leave free.",
+          "enum": [
+            "monitor",
+            "work_area"
+          ],
+          "title": "Overlay bounds",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Cover the whole screen",
+                "Leave the taskbar, Bars and Docks uncovered"
+              ]
+            }
+          }
+        },
+        "confirm": {
+          "default": [
+            "sign_out",
+            "restart",
+            "shutdown"
+          ],
+          "description": "Actions that ask you to confirm before they run. Sign out, Restart and Shut down ask by default; an empty list asks for none.",
+          "items": {
+            "enum": [
+              "lock",
+              "sleep",
+              "sign_out",
+              "restart",
+              "shutdown"
+            ],
+            "type": "string"
+          },
+          "title": "Confirm before running",
+          "type": "array"
+        },
+        "icons": {
+          "default": true,
+          "description": "Shows an icon next to each action of the System menu.",
+          "title": "Show icons",
+          "type": "boolean"
+        },
+        "monitor": {
+          "default": "anchor",
+          "description": "The screen the System menu covers: anchor (the screen of its button), cursor (the screen under the pointer), primary (the main screen), or a screen's identifier. A screen that is missing falls back to the main one.",
+          "title": "Overlay monitor",
+          "type": "string"
+        },
+        "popup_surface": {
+          "default": "flyout",
+          "description": "The kind of popup the System menu opens in. Its size and look come from the Theme.",
+          "enum": [
+            "flyout",
+            "panel",
+            "overlay"
+          ],
+          "title": "Surface",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A popup sized to its content, next to the button",
+                "A fixed-size panel next to the button",
+                "Over the whole screen"
+              ]
+            }
+          }
+        }
+      },
+      "title": "System menu",
+      "type": "object"
+    },
+    "moduleOptions_systray": {
+      "description": "Native notification-area icons with shared pinning, ordering and inline overflow in a Bar or Dock. Available on: bar, dock.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "chevron_position": {
+          "default": "start",
+          "description": "Which end of the tray the arrow for hidden icons sits at. Hidden icons unfold between the arrow and the visible icons.",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "title": "Chevron position",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Place the arrow before the tray icons",
+                "Place the arrow after the tray icons"
+              ]
+            }
+          }
+        },
+        "collapsed": {
+          "default": true,
+          "description": "Starts with the hidden tray icons folded behind an arrow.",
+          "title": "Collapsed",
+          "type": "boolean"
+        },
+        "flyout_columns": {
+          "default": 6,
+          "description": "How many icons a row of the grid holds before it wraps.",
+          "maximum": 8,
+          "minimum": 2,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "flyout_layout": {
+          "default": "grid",
+          "description": "How the hidden icons are arranged in their popup. The list shows each icon's tooltip and a pin button.",
+          "enum": [
+            "grid",
+            "list",
+            "strip"
+          ],
+          "title": "Flyout layout",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Icons only, in rows",
+                "One line per icon, with its tooltip",
+                "A single row or column"
+              ]
+            }
+          }
+        },
+        "list_overflow": {
+          "default": "grow",
+          "description": "What the list of hidden icons does past twelve icons (fewer on a short screen): keep growing, or continue in a second column.",
+          "enum": [
+            "grow",
+            "columns"
+          ],
+          "title": "When the list is long",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The list grows with each icon, up to the screen edge",
+                "One column, then two past 12 icons"
+              ]
+            }
+          }
+        },
+        "overflow_mode": {
+          "default": "inline",
+          "description": "Where the hidden tray icons appear: unfolded inside the Bar or Dock, or in a separate popup.",
+          "enum": [
+            "inline",
+            "flyout"
+          ],
+          "title": "Extended menu",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Unfold hidden icons inside the Bar or Dock",
+                "Show hidden icons in a separate popup"
+              ]
+            }
+          }
+        },
+        "strip_orientation": {
+          "default": "horizontal",
+          "description": "Direction of the strip of hidden icons, whatever the edge of the Bar or Dock.",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "title": "Orientation",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A single row",
+                "A single column"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Tray",
+      "type": "object"
+    },
+    "moduleOptions_vol": {
+      "description": "Current system volume and mute state. Available on: bar, dock.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "flyout",
+          "description": "What a click on the Volume module opens: its details, or the Windows quick settings.",
+          "enum": [
+            "flyout",
+            "tool"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A popup with the volume, mute and the audio outputs",
+                "The Windows quick settings"
+              ]
+            }
+          }
+        },
+        "leading": {
+          "default": "icon",
+          "description": "What the module shows before the volume. A click works the same either way.",
+          "enum": [
+            "label",
+            "icon"
+          ],
+          "title": "Leading",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The VOL text",
+                "A speaker icon that shows when sound is muted"
+              ]
+            }
+          }
+        },
+        "value_display": {
+          "default": "vertical_gauge",
+          "description": "How the volume is shown. Turn the mouse wheel over the module to change it.",
+          "enum": [
+            "percentage",
+            "radial_gauge",
+            "vertical_gauge"
+          ],
+          "title": "Value display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The volume as a number, or a muted icon",
+                "A circular gauge",
+                "A gauge that fills from the bottom"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Volume",
+      "type": "object"
+    },
+    "moduleOptions_weather": {
+      "description": "Local weather from MET Norway for a place you choose. Click for the hourly and 7-day forecast. Available on: bar, dock.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "display": {
+          "default": "icon_temperature",
+          "description": "What the module shows of the weather.",
+          "enum": [
+            "icon_temperature",
+            "temperature",
+            "icon"
+          ],
+          "title": "Display",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The weather icon and the temperature",
+                "The temperature alone",
+                "The weather icon alone"
+              ]
+            }
+          }
+        },
+        "interval": {
+          "default": 30,
+          "description": "The shortest time between two forecast updates, in minutes. Nothing is requested without a place, without a connection, or while no Bar shows the module.",
+          "maximum": 120,
+          "minimum": 15,
+          "title": "Update interval",
+          "type": "integer"
+        },
+        "latitude": {
+          "default": "",
+          "description": "Latitude of the place, in degrees from -90 to 90, such as 45.7640. Nothing is requested until a place is set: gloof never guesses where you are.",
+          "maxLength": 12,
+          "title": "Latitude",
+          "type": "string"
+        },
+        "location_name": {
+          "default": "",
+          "description": "The name shown at the top of the weather details. It is only a name: the forecast follows the latitude and longitude below.",
+          "maxLength": 60,
+          "title": "Place name",
+          "type": "string"
+        },
+        "longitude": {
+          "default": "",
+          "description": "Longitude of the place, in degrees from -180 to 180, such as 4.8357.",
+          "maxLength": 12,
+          "title": "Longitude",
+          "type": "string"
+        },
+        "units": {
+          "default": "auto",
+          "description": "The units of the temperature and of the wind.",
+          "enum": [
+            "auto",
+            "metric",
+            "imperial"
+          ],
+          "title": "Units",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Degrees Celsius and km/h, or Fahrenheit and mph when Windows uses the American measurement system",
+                "Degrees Celsius and kilometres per hour",
+                "Degrees Fahrenheit and miles per hour"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Weather",
+      "type": "object"
+    },
+    "moduleOptions_windows_update": {
+      "description": "Pending Windows updates and whether a restart is needed. Click to see them and open Windows Update. Available on: bar.",
+      "properties": {
+        "alignment": {
+          "default": "end",
+          "description": "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge.",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "click": {
+          "default": "tool",
+          "description": "What a click on the Windows Update module does: open Windows Update, or show its details. With Windows Update, a right click shows the details.",
+          "enum": [
+            "tool",
+            "flyout"
+          ],
+          "title": "Click",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Open Windows Update in Windows Settings; a right click shows the details",
+                "Show the list of updates, the planned restart and a restart button"
+              ]
+            }
+          }
+        },
+        "label": {
+          "default": true,
+          "description": "Shows Restart required, the planned time or the number of updates next to the icon. Off, the icon is shown alone.",
+          "title": "Label",
+          "type": "boolean"
+        },
+        "show": {
+          "default": "restart",
+          "description": "When the Windows Update module is visible: only while Windows waits for a restart, or also while updates are ready to install. The second choice asks Windows to count them, at most every six hours.",
+          "enum": [
+            "restart",
+            "pending"
+          ],
+          "title": "Show",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Only while Windows waits for a restart",
+                "Also while updates are ready to install, with their number"
+              ]
+            }
+          }
+        }
+      },
+      "title": "Windows Update",
+      "type": "object"
+    },
+    "pinnedApp": {
+      "anyOf": [
+        {
+          "description": "Path of an executable or of a `.lnk` shortcut.",
+          "type": "string"
+        },
+        {
+          "description": "A group: a virtual folder of pinned applications.",
+          "properties": {
+            "group": {
+              "description": "Identifier of the group, unique in its Dock.",
+              "type": "string"
+            },
+            "items": {
+              "description": "Pinned applications of the group (never another group).",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/definitions/pinnedDetailed"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "label": {
+              "description": "Display name of the group.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "group",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/definitions/pinnedDetailed"
+        }
+      ]
+    },
+    "pinnedDetailed": {
+      "description": "A pinned application: `exe`, `aumid`, or both (the AUMID stays the identity and the launch target).",
+      "properties": {
+        "aumid": {
+          "description": "Application User Model ID.",
+          "type": "string"
+        },
+        "exe": {
+          "description": "Path of an executable or `.lnk` shortcut.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Display name.",
+          "type": "string"
+        },
+        "tentative": {
+          "default": false,
+          "description": "Pinned from the installed applications list before any of its windows was seen; the first window observed settles the identity.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "pinnedList": {
+      "items": {
+        "$ref": "#/definitions/pinnedApp"
+      },
+      "type": "array"
+    },
+    "surface": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bar"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "auto_hide": {
+                "default": false,
+                "description": "Hides the Bar until the pointer rests on its screen edge, and hides it again once the pointer has left it for a moment. It comes out above the windows and reserves nothing.",
+                "title": "Auto-hide",
+                "type": "boolean"
+              },
+              "auto_hide_delay": {
+                "default": 800,
+                "description": "How long the Bar waits, once the pointer leaves it, before it hides.",
+                "maximum": 60000,
+                "minimum": 0,
+                "title": "Auto-hide delay",
+                "type": "integer"
+              },
+              "auto_hide_wake": {
+                "default": 4,
+                "description": "How thick the strip along the screen edge is where resting the pointer brings the Bar back. It runs along the whole edge of the screen.",
+                "maximum": 1024,
+                "minimum": 1,
+                "title": "Wake-zone thickness",
+                "type": "integer"
+              },
+              "auto_hide_wake_delay": {
+                "default": 50,
+                "description": "How long the pointer must rest on the screen edge before the Bar comes back, so that passing over to another screen does not wake it.",
+                "maximum": 60000,
+                "minimum": 0,
+                "title": "Wake dwell time",
+                "type": "integer"
+              },
+              "center": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/moduleList"
+                  }
+                ],
+                "default": [],
+                "description": "The modules in the middle of the Bar, in order.",
+                "title": "Centre zone"
+              },
+              "edge": {
+                "default": "top",
+                "description": "The screen edge the Bar sits on.",
+                "enum": [
+                  "top",
+                  "bottom"
+                ],
+                "title": "Anchor edge",
+                "type": "string",
+                "x-taplo": {
+                  "docs": {
+                    "enumValues": [
+                      "Along the top edge of the screen",
+                      "Along the bottom edge of the screen"
+                    ]
+                  }
+                }
+              },
+              "enabled": {
+                "default": true,
+                "description": "Whether the Bar is on the desktop. Turned off, it keeps its settings, modules and pinned apps but takes no room on screen. At least one Bar or Dock always stays on.",
+                "title": "On the desktop",
+                "type": "boolean"
+              },
+              "end": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/moduleList"
+                  }
+                ],
+                "default": [],
+                "description": "The modules at the right end of the Bar, in order.",
+                "title": "End zone"
+              },
+              "monitor": {
+                "default": "primary",
+                "description": "The screen the Bar is on: the main screen, or a given screen. If that screen is unplugged, the Bar comes back when it is plugged in again; if no Bar is left on screen, the first Bar moves to the main screen so that Settings stays within reach.",
+                "title": "Monitor",
+                "type": "string"
+              },
+              "name": {
+                "description": "The Bar's name, unique among your Bars and Docks: up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or a digit. Capitals are turned into lowercase.",
+                "title": "Name",
+                "type": "string"
+              },
+              "reserved": {
+                "default": 44,
+                "description": "How much of the screen edge maximized windows leave free for the Bar. 0 reserves nothing: the Bar floats over windows. An auto-hiding Bar reserves nothing.",
+                "maximum": 4096,
+                "minimum": 0,
+                "title": "Reserved space",
+                "type": "number"
+              },
+              "start": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/moduleList"
+                  }
+                ],
+                "default": [],
+                "description": "The modules at the left end of the Bar, in order.",
+                "title": "Start zone"
+              },
+              "thickness": {
+                "default": 44,
+                "description": "How thick the Bar is, from its screen edge. Thinner than the reserved space leaves a gap between the Bar and maximized windows; thicker lets the Bar cover their edge.",
+                "maximum": 4096,
+                "minimum": 1,
+                "title": "Bar thickness",
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dock"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "auto_hide": {
+                "default": false,
+                "description": "Hides the Dock until the pointer rests on its screen edge, and hides it again once the pointer has left it for a moment. It comes out above the windows and reserves nothing.",
+                "title": "Auto-hide",
+                "type": "boolean"
+              },
+              "auto_hide_delay": {
+                "default": 800,
+                "description": "How long the Dock waits, once the pointer leaves it, before it hides.",
+                "maximum": 60000,
+                "minimum": 0,
+                "title": "Auto-hide delay",
+                "type": "integer"
+              },
+              "auto_hide_wake": {
+                "default": 4,
+                "description": "How thick the strip along the screen edge is where resting the pointer brings the Dock back. It runs along the whole edge of the screen.",
+                "maximum": 1024,
+                "minimum": 1,
+                "title": "Wake-zone thickness",
+                "type": "integer"
+              },
+              "auto_hide_wake_delay": {
+                "default": 50,
+                "description": "How long the pointer must rest on the screen edge before the Dock comes back, so that passing over to another screen does not wake it.",
+                "maximum": 60000,
+                "minimum": 0,
+                "title": "Wake dwell time",
+                "type": "integer"
+              },
+              "center": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/moduleList"
+                  }
+                ],
+                "default": [],
+                "description": "The modules in the middle of the Dock, in order: those listed before the apps come before them, the others after.",
+                "title": "Centre zone"
+              },
+              "collapsed_hint": {
+                "default": "handle",
+                "description": "What stays at the screen edge while the Dock is hidden. The handle lets clicks through, takes the accent color, brightens as the pointer comes near and disappears under a fullscreen app.",
+                "enum": [
+                  "handle",
+                  "none"
+                ],
+                "title": "Collapsed hint",
+                "type": "string",
+                "x-taplo": {
+                  "docs": {
+                    "enumValues": [
+                      "Leave a thin rounded handle at the screen edge while the Dock is hidden.",
+                      "Leave nothing on screen while the Dock is hidden."
+                    ]
+                  }
+                }
+              },
+              "collapsed_hint_fixed_width": {
+                "default": 36,
+                "description": "Length of the handle, centred on the Dock. On a side edge it is a height.",
+                "maximum": 4096,
+                "minimum": 8,
+                "title": "Fixed handle width",
+                "type": "integer"
+              },
+              "collapsed_hint_width": {
+                "default": "dock",
+                "description": "How long the handle of the hidden Dock is along the screen edge: as long as the Dock, or a fixed length.",
+                "enum": [
+                  "dock",
+                  "fixed"
+                ],
+                "title": "Handle width",
+                "type": "string",
+                "x-taplo": {
+                  "docs": {
+                    "enumValues": [
+                      "The handle is as long as the Dock and sits where the Dock comes back.",
+                      "The handle has a fixed length, centred on the Dock."
+                    ]
+                  }
+                }
+              },
+              "edge": {
+                "default": "bottom",
+                "description": "The screen edge the Dock sits on.",
+                "enum": [
+                  "top",
+                  "bottom",
+                  "left",
+                  "right"
+                ],
+                "title": "Anchor edge",
+                "type": "string",
+                "x-taplo": {
+                  "docs": {
+                    "enumValues": [
+                      "Along the top edge of the screen",
+                      "Along the bottom edge of the screen",
+                      "Down the left edge of the screen",
+                      "Down the right edge of the screen"
+                    ]
+                  }
+                }
+              },
+              "enabled": {
+                "default": true,
+                "description": "Whether the Dock is on the desktop. Turned off, it keeps its settings, modules and pinned apps but takes no room on screen. At least one Bar or Dock always stays on.",
+                "title": "On the desktop",
+                "type": "boolean"
+              },
+              "end": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/moduleList"
+                  }
+                ],
+                "default": [],
+                "description": "The modules at the end of the Dock: on the right, or at the bottom of a Dock on a side edge.",
+                "title": "End zone"
+              },
+              "monitor": {
+                "default": "primary",
+                "description": "The screen the Dock is on: the main screen, or a given screen. If that screen is unplugged, the Dock comes back when it is plugged in again; if no Bar is left on screen, the first Bar moves to the main screen so that Settings stays within reach.",
+                "title": "Monitor",
+                "type": "string"
+              },
+              "name": {
+                "description": "The Dock's name, unique among your Bars and Docks: up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or a digit. Capitals are turned into lowercase.",
+                "title": "Name",
+                "type": "string"
+              },
+              "on_top": {
+                "default": true,
+                "description": "Keeps the Dock above the windows. Off, any window can cover the Dock, and it shows again with the desktop.",
+                "title": "Stay above windows",
+                "type": "boolean"
+              },
+              "pinned": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/pinnedList"
+                  }
+                ],
+                "default": [],
+                "deprecated": true,
+                "description": "Only read to bring pinned apps over from an older file: gloof moves them to the Dock's own list, then removes them from here. Pin and unpin apps from the Dock itself.",
+                "title": "Pinned apps (migration only)"
+              },
+              "reserved": {
+                "default": 64,
+                "description": "How much of the screen edge maximized windows leave free for the Dock. It does not change the Dock's thickness.",
+                "maximum": 4096,
+                "minimum": 1,
+                "title": "Reserved space",
+                "type": "number"
+              },
+              "reserves_space": {
+                "default": false,
+                "description": "Keeps maximized windows out of the Dock's strip of screen. Off, maximized windows use the whole screen. An auto-hiding Dock reserves nothing. A Bar has no such switch: it keeps its space unless its reserved space is 0 or it auto-hides.",
+                "title": "Reserve screen space",
+                "type": "boolean"
+              },
+              "start": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/moduleList"
+                  }
+                ],
+                "default": [],
+                "description": "The modules at the start of the Dock: on the left, or at the top of a Dock on a side edge.",
+                "title": "Start zone"
+              },
+              "thickness": {
+                "default": 110,
+                "description": "The smallest thickness of the Dock, from its screen edge. The Dock grows when its magnified or dragged icons need more room. It does not change the space kept free for the Dock.",
+                "maximum": 4096,
+                "minimum": 1,
+                "title": "Minimum thickness",
+                "type": "number"
+              }
+            }
+          }
+        }
+      ],
+      "description": "One Bar or Dock. A surface is one window with one identity: the same bar on two monitors is two `[[surface]]` tables with distinct names.",
+      "properties": {
+        "auto_hide": {
+          "description": "Hides the Bar until the pointer rests on its screen edge, and hides it again once the pointer has left it for a moment. It comes out above the windows and reserves nothing.",
+          "title": "Auto-hide",
+          "type": "boolean"
+        },
+        "auto_hide_delay": {
+          "description": "How long the Bar waits, once the pointer leaves it, before it hides.",
+          "maximum": 60000,
+          "minimum": 0,
+          "title": "Auto-hide delay",
+          "type": "integer"
+        },
+        "auto_hide_wake": {
+          "description": "How thick the strip along the screen edge is where resting the pointer brings the Bar back. It runs along the whole edge of the screen.",
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Wake-zone thickness",
+          "type": "integer"
+        },
+        "auto_hide_wake_delay": {
+          "description": "How long the pointer must rest on the screen edge before the Bar comes back, so that passing over to another screen does not wake it.",
+          "maximum": 60000,
+          "minimum": 0,
+          "title": "Wake dwell time",
+          "type": "integer"
+        },
+        "center": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/moduleList"
+            }
+          ],
+          "description": "The modules in the middle of the Bar, in order.",
+          "title": "Centre zone"
+        },
+        "collapsed_hint": {
+          "default": "handle",
+          "description": "What stays at the screen edge while the Dock is hidden. The handle lets clicks through, takes the accent color, brightens as the pointer comes near and disappears under a fullscreen app.",
+          "enum": [
+            "handle",
+            "none"
+          ],
+          "title": "Collapsed hint",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Leave a thin rounded handle at the screen edge while the Dock is hidden.",
+                "Leave nothing on screen while the Dock is hidden."
+              ]
+            }
+          }
+        },
+        "collapsed_hint_fixed_width": {
+          "default": 36,
+          "description": "Length of the handle, centred on the Dock. On a side edge it is a height.",
+          "maximum": 4096,
+          "minimum": 8,
+          "title": "Fixed handle width",
+          "type": "integer"
+        },
+        "collapsed_hint_width": {
+          "default": "dock",
+          "description": "How long the handle of the hidden Dock is along the screen edge: as long as the Dock, or a fixed length.",
+          "enum": [
+            "dock",
+            "fixed"
+          ],
+          "title": "Handle width",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The handle is as long as the Dock and sits where the Dock comes back.",
+                "The handle has a fixed length, centred on the Dock."
+              ]
+            }
+          }
+        },
+        "edge": {
+          "description": "The screen edge the Bar sits on.",
+          "enum": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "title": "Anchor edge",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Along the top edge of the screen",
+                "Along the bottom edge of the screen"
+              ]
+            }
+          }
+        },
+        "enabled": {
+          "description": "Whether the Bar is on the desktop. Turned off, it keeps its settings, modules and pinned apps but takes no room on screen. At least one Bar or Dock always stays on.",
+          "title": "On the desktop",
+          "type": "boolean"
+        },
+        "end": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/moduleList"
+            }
+          ],
+          "description": "The modules at the right end of the Bar, in order.",
+          "title": "End zone"
+        },
+        "monitor": {
+          "description": "The screen the Bar is on: the main screen, or a given screen. If that screen is unplugged, the Bar comes back when it is plugged in again; if no Bar is left on screen, the first Bar moves to the main screen so that Settings stays within reach.",
+          "title": "Monitor",
+          "type": "string"
+        },
+        "name": {
+          "description": "The Bar's name, unique among your Bars and Docks: up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or a digit. Capitals are turned into lowercase.",
+          "title": "Name",
+          "type": "string"
+        },
+        "on_top": {
+          "default": true,
+          "description": "Keeps the Dock above the windows. Off, any window can cover the Dock, and it shows again with the desktop.",
+          "title": "Stay above windows",
+          "type": "boolean"
+        },
+        "pinned": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/pinnedList"
+            }
+          ],
+          "default": [],
+          "deprecated": true,
+          "description": "Only read to bring pinned apps over from an older file: gloof moves them to the Dock's own list, then removes them from here. Pin and unpin apps from the Dock itself.",
+          "title": "Pinned apps (migration only)"
+        },
+        "reserved": {
+          "description": "How much of the screen edge maximized windows leave free for the Bar. 0 reserves nothing: the Bar floats over windows. An auto-hiding Bar reserves nothing.",
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "Reserved space",
+          "type": "number"
+        },
+        "reserves_space": {
+          "default": false,
+          "description": "Keeps maximized windows out of the Dock's strip of screen. Off, maximized windows use the whole screen. An auto-hiding Dock reserves nothing. A Bar has no such switch: it keeps its space unless its reserved space is 0 or it auto-hides.",
+          "title": "Reserve screen space",
+          "type": "boolean"
+        },
+        "start": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/moduleList"
+            }
+          ],
+          "description": "The modules at the left end of the Bar, in order.",
+          "title": "Start zone"
+        },
+        "thickness": {
+          "description": "How thick the Bar is, from its screen edge. Thinner than the reserved space leaves a gap between the Bar and maximized windows; thicker lets the Bar cover their edge.",
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Bar thickness",
+          "type": "number"
+        },
+        "type": {
+          "description": "Kind of the surface: `bar` (Bar) or `dock`. It selects the settings and defaults that apply.",
+          "enum": [
+            "bar",
+            "dock"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Surface",
+      "type": "object"
+    }
+  },
+  "description": "Configuration of gloof. Generated from the canonical parameter registry; unknown keys are tolerated and set aside by gloof.",
+  "properties": {
+    "customize_modifier": {
+      "default": "shift",
+      "description": "The key to hold while you right-click a Bar or a Dock to open its customization menu, on a module (customize it, remove it, add another) or on the free background. A right-click alone only does what the module does.",
+      "enum": [
+        "shift",
+        "ctrl"
+      ],
+      "title": "Customize with right-click plus",
+      "type": "string",
+      "x-taplo": {
+        "docs": {
+          "enumValues": [
+            "Shift",
+            "Ctrl"
+          ]
+        }
+      }
+    },
+    "defaults": {
+      "description": "Settings shared by every surface of a kind, and option defaults shared by every occurrence of a Module type. An explicit value on a surface or a Module always wins.",
+      "properties": {
+        "bar": {
+          "description": "Defaults of every `[[surface]]` of type `bar`.",
+          "properties": {
+            "auto_hide": {
+              "default": false,
+              "description": "Hides every Bar until the pointer rests on its screen edge, unless a Bar sets its own. An auto-hiding Bar comes out above the windows and reserves nothing.",
+              "title": "Default auto-hide",
+              "type": "boolean"
+            },
+            "auto_hide_delay": {
+              "default": 800,
+              "description": "How long every auto-hiding Bar waits, once the pointer leaves it, before it hides, unless a Bar sets its own.",
+              "maximum": 60000,
+              "minimum": 0,
+              "title": "Default auto-hide delay",
+              "type": "integer"
+            },
+            "auto_hide_wake": {
+              "default": 4,
+              "description": "How thick the strip along the screen edge is where resting the pointer brings an auto-hiding Bar back, unless a Bar sets its own. It runs along the whole edge of the screen.",
+              "maximum": 1024,
+              "minimum": 1,
+              "title": "Default wake-zone thickness",
+              "type": "integer"
+            },
+            "auto_hide_wake_delay": {
+              "default": 50,
+              "description": "How long the pointer must rest on the screen edge before an auto-hiding Bar comes back, unless a Bar sets its own, so that passing over to another screen does not wake it.",
+              "maximum": 60000,
+              "minimum": 0,
+              "title": "Default wake dwell time",
+              "type": "integer"
+            },
+            "edge": {
+              "default": "top",
+              "description": "The screen edge every Bar sits on, unless a Bar sets its own.",
+              "enum": [
+                "top",
+                "bottom"
+              ],
+              "title": "Default anchor edge",
+              "type": "string",
+              "x-taplo": {
+                "docs": {
+                  "enumValues": [
+                    "Along the top edge of the screen",
+                    "Along the bottom edge of the screen"
+                  ]
+                }
+              }
+            },
+            "modules": {
+              "description": "Option defaults per Module type for the bars only, `[defaults.bar.modules.<type>]`. They win over `[defaults.modules.<type>]` and lose to the options of an occurrence.",
+              "properties": {
+                "active_window": {
+                  "$ref": "#/definitions/moduleOptions_active_window"
+                },
+                "applications": {
+                  "$ref": "#/definitions/moduleOptions_applications"
+                },
+                "bat": {
+                  "$ref": "#/definitions/moduleOptions_bat"
+                },
+                "bluetooth": {
+                  "$ref": "#/definitions/moduleOptions_bluetooth"
+                },
+                "brand": {
+                  "$ref": "#/definitions/moduleOptions_brand"
+                },
+                "brightness": {
+                  "$ref": "#/definitions/moduleOptions_brightness"
+                },
+                "cpu": {
+                  "$ref": "#/definitions/moduleOptions_cpu"
+                },
+                "datetime": {
+                  "$ref": "#/definitions/moduleOptions_datetime"
+                },
+                "disk": {
+                  "$ref": "#/definitions/moduleOptions_disk"
+                },
+                "gpu": {
+                  "$ref": "#/definitions/moduleOptions_gpu"
+                },
+                "label": {
+                  "$ref": "#/definitions/moduleOptions_label"
+                },
+                "language": {
+                  "$ref": "#/definitions/moduleOptions_language"
+                },
+                "media": {
+                  "$ref": "#/definitions/moduleOptions_media"
+                },
+                "mic": {
+                  "$ref": "#/definitions/moduleOptions_mic"
+                },
+                "net": {
+                  "$ref": "#/definitions/moduleOptions_net"
+                },
+                "notifications": {
+                  "$ref": "#/definitions/moduleOptions_notifications"
+                },
+                "privacy": {
+                  "$ref": "#/definitions/moduleOptions_privacy"
+                },
+                "ram": {
+                  "$ref": "#/definitions/moduleOptions_ram"
+                },
+                "separator": {
+                  "$ref": "#/definitions/moduleOptions_separator"
+                },
+                "spacer": {
+                  "$ref": "#/definitions/moduleOptions_spacer"
+                },
+                "start": {
+                  "$ref": "#/definitions/moduleOptions_start"
+                },
+                "system_menu": {
+                  "$ref": "#/definitions/moduleOptions_system_menu"
+                },
+                "systray": {
+                  "$ref": "#/definitions/moduleOptions_systray"
+                },
+                "vol": {
+                  "$ref": "#/definitions/moduleOptions_vol"
+                },
+                "weather": {
+                  "$ref": "#/definitions/moduleOptions_weather"
+                },
+                "windows_update": {
+                  "$ref": "#/definitions/moduleOptions_windows_update"
+                }
+              },
+              "title": "Module option defaults",
+              "type": "object"
+            },
+            "reserved": {
+              "default": 44,
+              "description": "How much of the screen edge maximized windows leave free for every Bar, unless a Bar sets its own. 0 lets Bars float over windows. An auto-hiding Bar reserves nothing.",
+              "maximum": 4096,
+              "minimum": 0,
+              "title": "Default reserved space",
+              "type": "number"
+            },
+            "thickness": {
+              "default": 44,
+              "description": "How thick every Bar is, from its screen edge, unless a Bar sets its own.",
+              "maximum": 4096,
+              "minimum": 1,
+              "title": "Default bar thickness",
+              "type": "number"
+            }
+          },
+          "title": "Bar defaults",
+          "type": "object"
+        },
+        "dock": {
+          "description": "Defaults of every `[[surface]]` of type `dock`.",
+          "properties": {
+            "auto_hide": {
+              "default": false,
+              "description": "Hides every Dock until the pointer rests on its screen edge, unless a Dock sets its own. An auto-hiding Dock comes out above the windows and reserves nothing.",
+              "title": "Default auto-hide",
+              "type": "boolean"
+            },
+            "auto_hide_delay": {
+              "default": 800,
+              "description": "How long every auto-hiding Dock waits, once the pointer leaves it, before it hides, unless a Dock sets its own.",
+              "maximum": 60000,
+              "minimum": 0,
+              "title": "Default auto-hide delay",
+              "type": "integer"
+            },
+            "auto_hide_wake": {
+              "default": 4,
+              "description": "How thick the strip along the screen edge is where resting the pointer brings an auto-hiding Dock back, unless a Dock sets its own.",
+              "maximum": 1024,
+              "minimum": 1,
+              "title": "Default wake-zone thickness",
+              "type": "integer"
+            },
+            "auto_hide_wake_delay": {
+              "default": 50,
+              "description": "How long the pointer must rest on the screen edge before an auto-hiding Dock comes back, unless a Dock sets its own.",
+              "maximum": 60000,
+              "minimum": 0,
+              "title": "Default wake dwell time",
+              "type": "integer"
+            },
+            "collapsed_hint": {
+              "default": "handle",
+              "description": "What stays at the screen edge while an auto-hiding Dock is hidden, unless a Dock sets its own.",
+              "enum": [
+                "handle",
+                "none"
+              ],
+              "title": "Default collapsed hint",
+              "type": "string",
+              "x-taplo": {
+                "docs": {
+                  "enumValues": [
+                    "Leave a thin rounded handle at the screen edge while the Dock is hidden.",
+                    "Leave nothing on screen while the Dock is hidden."
+                  ]
+                }
+              }
+            },
+            "collapsed_hint_fixed_width": {
+              "default": 36,
+              "description": "Length of a fixed-length handle, unless a Dock sets its own. On a side edge it is a height.",
+              "maximum": 4096,
+              "minimum": 8,
+              "title": "Default fixed handle width",
+              "type": "integer"
+            },
+            "collapsed_hint_width": {
+              "default": "dock",
+              "description": "How long the handle of a hidden Dock is along the screen edge, unless a Dock sets its own.",
+              "enum": [
+                "dock",
+                "fixed"
+              ],
+              "title": "Default handle width",
+              "type": "string",
+              "x-taplo": {
+                "docs": {
+                  "enumValues": [
+                    "The handle is as long as the Dock and sits where the Dock comes back.",
+                    "The handle has a fixed length, centred on the Dock."
+                  ]
+                }
+              }
+            },
+            "edge": {
+              "default": "bottom",
+              "description": "The screen edge every Dock sits on, unless a Dock sets its own.",
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right"
+              ],
+              "title": "Default anchor edge",
+              "type": "string",
+              "x-taplo": {
+                "docs": {
+                  "enumValues": [
+                    "Along the top edge of the screen",
+                    "Along the bottom edge of the screen",
+                    "Down the left edge of the screen",
+                    "Down the right edge of the screen"
+                  ]
+                }
+              }
+            },
+            "modules": {
+              "description": "Option defaults per Module type for the docks only, `[defaults.dock.modules.<type>]`. They win over `[defaults.modules.<type>]` and lose to the options of an occurrence.",
+              "properties": {
+                "applications": {
+                  "$ref": "#/definitions/moduleOptions_applications"
+                },
+                "brand": {
+                  "$ref": "#/definitions/moduleOptions_brand"
+                },
+                "datetime": {
+                  "$ref": "#/definitions/moduleOptions_datetime"
+                },
+                "media": {
+                  "$ref": "#/definitions/moduleOptions_media"
+                },
+                "separator": {
+                  "$ref": "#/definitions/moduleOptions_separator"
+                },
+                "spacer": {
+                  "$ref": "#/definitions/moduleOptions_spacer"
+                },
+                "start": {
+                  "$ref": "#/definitions/moduleOptions_start"
+                },
+                "system_menu": {
+                  "$ref": "#/definitions/moduleOptions_system_menu"
+                },
+                "systray": {
+                  "$ref": "#/definitions/moduleOptions_systray"
+                },
+                "vol": {
+                  "$ref": "#/definitions/moduleOptions_vol"
+                },
+                "weather": {
+                  "$ref": "#/definitions/moduleOptions_weather"
+                }
+              },
+              "title": "Module option defaults",
+              "type": "object"
+            },
+            "on_top": {
+              "default": true,
+              "description": "Keeps every Dock above the windows, unless a Dock sets its own. Off, windows can cover the Docks, which show again with the desktop.",
+              "title": "Default stay above windows",
+              "type": "boolean"
+            },
+            "reserved": {
+              "default": 64,
+              "description": "How much of the screen edge maximized windows leave free for every Dock that reserves screen space, unless a Dock sets its own.",
+              "maximum": 4096,
+              "minimum": 1,
+              "title": "Default reserved space",
+              "type": "number"
+            },
+            "reserves_space": {
+              "default": false,
+              "description": "Keeps maximized windows out of every Dock's strip of screen, unless a Dock sets its own. Off, maximized windows use the whole screen. An auto-hiding Dock reserves nothing.",
+              "title": "Default reserve screen space",
+              "type": "boolean"
+            },
+            "thickness": {
+              "default": 110,
+              "description": "The smallest thickness of every Dock, from its screen edge, unless a Dock sets its own. A Dock grows when its magnified or dragged icons need more room.",
+              "maximum": 4096,
+              "minimum": 1,
+              "title": "Default minimum thickness",
+              "type": "number"
+            }
+          },
+          "title": "Dock defaults",
+          "type": "object"
+        },
+        "modules": {
+          "description": "Option defaults per Module type, `[defaults.modules.<type>]`. Only options belong here: never `type` nor the zone composition.",
+          "properties": {
+            "active_window": {
+              "$ref": "#/definitions/moduleOptions_active_window"
+            },
+            "applications": {
+              "$ref": "#/definitions/moduleOptions_applications"
+            },
+            "bat": {
+              "$ref": "#/definitions/moduleOptions_bat"
+            },
+            "bluetooth": {
+              "$ref": "#/definitions/moduleOptions_bluetooth"
+            },
+            "brand": {
+              "$ref": "#/definitions/moduleOptions_brand"
+            },
+            "brightness": {
+              "$ref": "#/definitions/moduleOptions_brightness"
+            },
+            "cpu": {
+              "$ref": "#/definitions/moduleOptions_cpu"
+            },
+            "datetime": {
+              "$ref": "#/definitions/moduleOptions_datetime"
+            },
+            "disk": {
+              "$ref": "#/definitions/moduleOptions_disk"
+            },
+            "gpu": {
+              "$ref": "#/definitions/moduleOptions_gpu"
+            },
+            "label": {
+              "$ref": "#/definitions/moduleOptions_label"
+            },
+            "language": {
+              "$ref": "#/definitions/moduleOptions_language"
+            },
+            "media": {
+              "$ref": "#/definitions/moduleOptions_media"
+            },
+            "mic": {
+              "$ref": "#/definitions/moduleOptions_mic"
+            },
+            "net": {
+              "$ref": "#/definitions/moduleOptions_net"
+            },
+            "notifications": {
+              "$ref": "#/definitions/moduleOptions_notifications"
+            },
+            "privacy": {
+              "$ref": "#/definitions/moduleOptions_privacy"
+            },
+            "ram": {
+              "$ref": "#/definitions/moduleOptions_ram"
+            },
+            "separator": {
+              "$ref": "#/definitions/moduleOptions_separator"
+            },
+            "spacer": {
+              "$ref": "#/definitions/moduleOptions_spacer"
+            },
+            "start": {
+              "$ref": "#/definitions/moduleOptions_start"
+            },
+            "system_menu": {
+              "$ref": "#/definitions/moduleOptions_system_menu"
+            },
+            "systray": {
+              "$ref": "#/definitions/moduleOptions_systray"
+            },
+            "vol": {
+              "$ref": "#/definitions/moduleOptions_vol"
+            },
+            "weather": {
+              "$ref": "#/definitions/moduleOptions_weather"
+            },
+            "windows_update": {
+              "$ref": "#/definitions/moduleOptions_windows_update"
+            }
+          },
+          "title": "Module option defaults",
+          "type": "object"
+        }
+      },
+      "title": "Defaults",
+      "type": "object"
+    },
+    "fullscreen_saving": {
+      "default": "economy",
+      "description": "What the Bars and Docks still in view do while an app runs fullscreen: those on other screens, and a Dock that stays over the app. Those on the fullscreen screen always pause. Modules keep updating in every mode.",
+      "enum": [
+        "normal",
+        "economy",
+        "standby"
+      ],
+      "title": "While an app is fullscreen",
+      "type": "string",
+      "x-taplo": {
+        "docs": {
+          "enumValues": [
+            "Nothing changes: Blur and Glass stay live and Gloofy keeps moving.",
+            "Blur and Glass refresh 4 times a second; Gloofy holds still.",
+            "Blur and Glass freeze on their last image; Gloofy holds still."
+          ]
+        }
+      }
+    },
+    "hide_taskbar": {
+      "default": false,
+      "description": "Hides the Windows taskbar once your Bars and Docks are on screen. gloof shows it again when it stops; restarting Windows Explorer also brings it back.",
+      "title": "Hide the native taskbar",
+      "type": "boolean"
+    },
+    "launcher": {
+      "description": "The keyboard Launcher: a search box, opened by a global                     shortcut, that starts an application or a gloof command. Off by default.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "Turns on the Launcher: a search box, opened with a keyboard shortcut, that starts an app or a gloof command. It does not replace the Start menu or Windows search, and never takes over the Windows key.",
+          "title": "Enable the Launcher",
+          "type": "boolean"
+        },
+        "fullscreen": {
+          "default": "ignore",
+          "description": "What the shortcut does while an app runs fullscreen.",
+          "enum": [
+            "ignore",
+            "open"
+          ],
+          "title": "While an app is fullscreen",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "The shortcut does nothing over a fullscreen app",
+                "The Launcher opens over the fullscreen app"
+              ]
+            }
+          }
+        },
+        "presentation": {
+          "default": "flyout",
+          "description": "How the Launcher appears: as a card on the desktop, or over the whole screen. Each takes its look from the matching popup of the Theme.",
+          "enum": [
+            "flyout",
+            "fullscreen"
+          ],
+          "title": "Presentation",
+          "type": "string",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "A card on the desktop, the rest of the screen left as it is",
+                "Over the whole screen, with the look of the Theme's Overlay"
+              ]
+            }
+          }
+        },
+        "shortcut": {
+          "default": "",
+          "description": "The keys that open and close the Launcher: Ctrl, Alt or Shift (Win may be added) plus one key, such as Ctrl+Alt+Space. If another program already uses them, gloof tells you.",
+          "maxLength": 40,
+          "title": "Shortcut",
+          "type": "string"
+        },
+        "width": {
+          "default": 560,
+          "description": "Width of the Launcher card. Its position and number of rows do not change.",
+          "maximum": 960,
+          "minimum": 400,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "title": "Launcher",
+      "type": "object"
+    },
+    "surface": {
+      "description": "The Bars and Docks gloof shows, one `[[surface]]` table each. A surface left without a value for a setting inherits it from `[defaults.bar]` / `[defaults.dock]`, then from the built-in default.",
+      "items": {
+        "$ref": "#/definitions/surface"
+      },
+      "title": "Surfaces",
+      "type": "array"
+    },
+    "version": {
+      "default": 8,
+      "description": "Version of the settings file format, kept up to date by gloof. An older file is updated automatically, with a backup. Do not change it by hand.",
+      "title": "Config document version",
+      "type": "integer"
+    }
+  },
+  "title": "gloof.toml",
+  "type": "object"
+}

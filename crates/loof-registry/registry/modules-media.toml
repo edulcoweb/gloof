@@ -1,0 +1,225 @@
+# The Media Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.media"
+label = "Media"
+facet = "modules"
+description = "The track playing in a media app, with its artist and cover. Click to play, pause or skip."
+applies_to = "bar,dock"
+
+[[param]]
+id = "modules.media.click"
+kind = "enum"
+values = ["play_pause", "flyout"]
+value_labels = { play_pause = "Play or pause", flyout = "Details" }
+value_descriptions = { play_pause = "Play or pause the track; a right click shows the details", flyout = "Show the cover, the progress, the controls and every app playing" }
+default = "play_pause"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Media module does: play or pause, or show its details. With Play or pause, a right click shows the details."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.media.wheel"
+kind = "enum"
+values = ["tracks", "none"]
+value_labels = { tracks = "Tracks", none = "Nothing" }
+value_descriptions = { tracks = "Each notch of the wheel skips one track (down for next, up for previous), at most one every 400 ms", none = "The wheel does nothing over the module" }
+default = "tracks"
+level = "simple"
+document = "config"
+label = "Wheel"
+description = "What the mouse wheel does over the Media module: skip tracks, or nothing."
+key = "wheel"
+live = true
+
+[[param]]
+id = "modules.media.leading"
+kind = "enum"
+values = ["cover", "app_icon", "none"]
+value_labels = { cover = "Cover", app_icon = "App icon", none = "Nothing" }
+value_descriptions = { cover = "The cover of the track; the app's icon when the track has none", app_icon = "The icon of the application that plays", none = "Only the text" }
+default = "cover"
+level = "simple"
+document = "config"
+label = "Leading"
+description = "What the Media module shows before its text. A click works the same either way."
+key = "leading"
+live = true
+
+[[param]]
+id = "modules.media.label"
+applies_to = "bar"
+kind = "enum"
+values = ["title_artist", "title", "none"]
+value_labels = { title_artist = "Title and artist", title = "Title", none = "Nothing" }
+value_descriptions = { title_artist = "The title, then the artist", title = "Only the title", none = "No text: the cover or the icon alone" }
+default = "title_artist"
+level = "simple"
+document = "config"
+label = "Label"
+description = "The text of the Media module."
+key = "label"
+live = true
+
+[[param]]
+id = "modules.media.overflow"
+applies_to = "bar"
+kind = "enum"
+values = ["truncate", "scroll"]
+value_labels = { truncate = "Truncate", scroll = "Scroll" }
+value_descriptions = { truncate = "A text that is too long is cut with an ellipsis", scroll = "A text that is too long scrolls once under the pointer, then stops" }
+default = "truncate"
+level = "simple"
+document = "config"
+label = "Long text"
+description = "What happens to a title too long to fit: it is cut, or it scrolls once while the pointer is over it (not when Windows reduces motion)."
+key = "overflow"
+live = true
+
+[[param]]
+id = "modules.media.controls"
+applies_to = "bar"
+kind = "enum"
+values = ["none", "always"]
+value_labels = { none = "None", always = "Always" }
+value_descriptions = { none = "No buttons", always = "Previous, play or pause, and next, next to the text" }
+default = "none"
+level = "simple"
+document = "config"
+label = "Controls"
+description = "Whether the module shows the previous, play or pause, and next buttons."
+key = "controls"
+live = true
+
+[[param]]
+id = "modules.media.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.media.chip.cover, modules.media.chip.title ──
+[[node]]
+id = "modules.media.chip.cover"
+label = "Cover"
+facet = "content"
+
+[[param]]
+id = "modules.media.chip.cover.size"
+kind = "length"
+default = "20px"
+min = 12
+max = 32
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Size"
+description = "Side of the track's cover (or of the application's icon) in the chip."
+aliases = []
+consumers = ["bar"]
+
+[[param]]
+id = "modules.media.chip.cover.radius"
+kind = "length"
+default = "{shape.radius-sm}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the cover in the chip."
+aliases = []
+consumers = ["bar"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-lg", "shape.radius-pill"]
+
+[[node]]
+id = "modules.media.chip.title"
+label = "Title"
+facet = "content"
+
+[[param]]
+id = "modules.media.chip.title.max-width"
+kind = "length"
+default = "200px"
+min = 60
+max = 600
+# Minimum kept: a popup narrower or shorter than this cannot show its content.
+step = 1
+level = "simple"
+document = "theme"
+label = "Maximum width"
+description = "Widest the text of the chip may be: a longer title is truncated or scrolls."
+aliases = []
+consumers = ["bar"]
+
+# ── modules.media.flyout.cover ──
+[[node]]
+id = "modules.media.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.media.flyout.cover"
+label = "Cover"
+facet = "content"
+
+[[param]]
+id = "modules.media.flyout.cover.size"
+kind = "length"
+default = "200px"
+min = 80
+max = 280
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Size"
+description = "Size of the large cover in the Media details."
+aliases = []
+consumers = ["popup"]
+
+[[param]]
+id = "modules.media.flyout.cover.radius"
+kind = "length"
+default = "{shape.radius-lg}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the large cover."
+aliases = []
+consumers = ["popup"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-lg", "shape.radius-pill"]
+
+[[node]]
+id = "modules.media.flyout.cover.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.media.flyout.cover.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.text.default} 10%, transparent)"
+level = "simple"
+document = "theme"
+label = "Placeholder color"
+description = "Fill behind the application's icon when the track has no cover. Its transparency is part of the color."
+aliases = []
+consumers = ["popup"]
+references = ["palette.text.default", "palette.plane.raised", "palette.primary.500"]

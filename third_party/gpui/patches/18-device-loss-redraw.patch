@@ -1,0 +1,64 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
+@@ -43,6 +43,10 @@ pub(crate) struct DirectXRenderer {
+     pipelines: DirectXRenderPipelines,
+     direct_composition: Option<DirectComposition>,
+     font_info: &'static FontInfo,
++    // A recovery empties the atlas: the scene already built then refers to
++    // textures that no longer exist. It must be ignored until the forced
++    // render that refills the atlas (port of zed-industries/zed@a8e0de37ac99).
++    skip_draws: bool,
+ }
+ 
+ /// Direct3D objects
+@@ -163,6 +168,7 @@ impl DirectXRenderer {
+             pipelines,
+             direct_composition,
+             font_info: Self::get_font_info(),
++            skip_draws: false,
+         })
+     }
+ 
+@@ -306,5 +312,6 @@ impl DirectXRenderer {
+         self.globals = globals;
+         self.pipelines = pipelines;
++        self.skip_draws = true;
+ 
+         unsafe {
+             self.devices
+@@ -320,6 +327,9 @@ impl DirectXRenderer {
+             let replacement = DirectXDevices::new().context("Bridge renderer fault injection")?;
+             self.handle_device_lost(&replacement);
+         }
++        if self.skip_draws {
++            return Ok(());
++        }
+         self.pre_draw()?;
+         for batch in scene.batches() {
+             match batch {
+@@ -700,6 +710,10 @@ impl DirectXRenderer {
+             ratios[2] * NORM13,
+             ratios[3] * NORM24,
+         ]
+     }
++
++    pub(crate) fn mark_drawable(&mut self) {
++        self.skip_draws = false;
++    }
+ }
+ 
+ impl DirectXResources {
+--- a/vendor/gpui-0.2.2/src/platform/windows/events.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/events.rs
+@@ -1195,6 +1195,11 @@ impl WindowsWindowInner {
+     #[inline]
+     fn draw_window(&self, handle: HWND, force_render: bool) -> Option<isize> {
+         let mut request_frame = self.state.borrow_mut().callbacks.request_frame.take()?;
++
++        // Every frame request rebuilds a scene and refills its textures.
++        // The first draw after it can therefore leave the device-loss guard,
++        // even if GPUI does not label it force_render.
++        self.state.borrow_mut().renderer.mark_drawable();
+         request_frame(RequestFrameOptions {
+             require_presentation: false,
+             force_render,

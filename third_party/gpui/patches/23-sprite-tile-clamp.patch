@@ -1,0 +1,18 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/shaders.hlsl
++++ b/vendor/gpui-0.2.2/src/platform/windows/shaders.hlsl
+@@ -1206,7 +1206,14 @@
+ 
+ float4 polychrome_sprite_fragment(PolychromeSpriteFragmentInput input): SV_Target {
+     PolychromeSprite sprite = poly_sprites[input.sprite_id];
+-    float4 sample = t_sprite.Sample(s_sprite, input.tile_position);
++    // loof: the sample stays inside the tile, half a texel from its edges. Scaled by a
++    // group transform (the Dock's magnification), the bilinear filter read the neighbouring tile of
++    // the atlas at the sprite's edges and drew a one-pixel fringe around the image.
++    float2 atlas_size;
++    t_sprite.GetDimensions(atlas_size.x, atlas_size.y);
++    float2 tile_min = (float2(sprite.tile.bounds.origin) + 0.5) / atlas_size;
++    float2 tile_max = (float2(sprite.tile.bounds.origin) + float2(sprite.tile.bounds.size) - 0.5) / atlas_size;
++    float4 sample = t_sprite.Sample(s_sprite, clamp(input.tile_position, tile_min, tile_max));
+     float2 fragment_position = loof_is_unit(sprite.group) ? input.position.xy : input.local_position;
+     float distance = quad_sdf(fragment_position, sprite.bounds, sprite.corner_radii);
+ 

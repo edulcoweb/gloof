@@ -1,0 +1,141 @@
+# The Keyboard language Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.language"
+label = "Keyboard language"
+facet = "modules"
+description = "The active keyboard language. Click to switch to another installed one."
+applies_to = "bar"
+
+[[param]]
+id = "modules.language.click"
+kind = "enum"
+values = ["next", "flyout"]
+value_labels = { next = "Next layout", flyout = "Details" }
+value_descriptions = { next = "Switch to the next layout, in the order of Win + Space; a right click shows the list", flyout = "Show the list of keyboard layouts" }
+default = "next"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Keyboard language module does: switch to the next keyboard layout, or show the list of layouts. With Next layout, a right click shows the list."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.language.display"
+kind = "enum"
+values = ["code", "name"]
+value_labels = { code = "Code", name = "Name" }
+value_descriptions = { code = "The two-letter code of the language (FR), with the region only when two layouts share a language (FR-CH)", name = "The name of the language (French (France))" }
+default = "code"
+level = "simple"
+document = "config"
+label = "Display"
+description = "How the keyboard layout in use is written: its code or its name. Never a flag, since a flag names a country, not a language."
+key = "display"
+live = true
+
+[[param]]
+id = "modules.language.indicators"
+kind = "string list"
+values = ["caps", "num"]
+value_labels = { caps = "Caps Lock", num = "Num Lock" }
+value_descriptions = { caps = "A sign while Caps Lock is on, and its state in the list", num = "A sign while Num Lock is on, and its state in the list" }
+default = "[]"
+max_length = 2
+level = "simple"
+document = "config"
+label = "Lock indicators"
+description = "Which locks the module shows while they are on. Watching them costs a little on every key press, so it happens only when a lock is listed here and the module is on a Bar."
+key = "indicators"
+live = true
+
+[[param]]
+id = "modules.language.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.language.flyout.code ──
+# The badge that leads each layout of the Flyout's list.
+[[node]]
+id = "modules.language.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.language.flyout.code"
+label = "Code badge"
+facet = "content"
+
+[[param]]
+id = "modules.language.flyout.code.width"
+kind = "length"
+default = "28px"
+min = 16
+max = 64
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Width"
+description = "Width of the badge that carries the code of each layout in the Flyout."
+aliases = []
+consumers = ["popup"]
+
+[[param]]
+id = "modules.language.flyout.code.height"
+kind = "length"
+default = "20px"
+min = 12
+max = 40
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the badge that carries the code of each layout in the Flyout."
+aliases = []
+consumers = ["popup"]
+
+[[param]]
+id = "modules.language.flyout.code.radius"
+kind = "length"
+default = "6px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the code badge."
+aliases = []
+consumers = ["popup"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-lg", "shape.radius-pill"]
+
+[[node]]
+id = "modules.language.flyout.code.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.language.flyout.code.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.text.default} 10%, transparent)"
+level = "simple"
+document = "theme"
+label = "Color"
+description = "Fill of the code badge. Its transparency is part of the color."
+aliases = []
+consumers = ["popup"]
+references = ["palette.text.default", "palette.text.strong", "palette.primary.500", "palette.plane.raised"]

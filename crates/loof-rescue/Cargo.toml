@@ -1,0 +1,23 @@
+[package]
+name = "loof-rescue"
+publish = false
+version.workspace = true
+edition = "2024"
+
+# The product executable is named after the public product; the crate keeps its name.
+[[bin]]
+name = "gloof-rescue"
+path = "src/main.rs"
+
+[dependencies]
+loof-profile = { path = "../loof-profile" }
+loof-update = { path = "../loof-update" }
+loof-winsys = { path = "../loof-winsys" }
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+embed-resource = "3.0"

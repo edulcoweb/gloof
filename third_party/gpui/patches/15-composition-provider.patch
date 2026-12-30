@@ -1,0 +1,24 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
+@@ -203,6 +203,11 @@
+ 
+     #[inline]
+     fn present(&mut self, scene: &Scene) -> Result<()> {
++        if let Some(composition) = &self.direct_composition {
++            if composition.session.present(scene.loof_frame_sample)? {
++                return Ok(());
++            }
++        }
+         let probe = self.direct_composition.as_ref()
+             .filter(|composition| composition.session.frame_probe_enabled());
+         let before = probe.map(|_| crate::loof_presentation::qpc());
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_devices.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_devices.rs
+@@ -155,6 +155,7 @@
+     } else {
+         D3D11_CREATE_DEVICE_BGRA_SUPPORT
+     };
++    let device_flags = device_flags | windows::Win32::Graphics::Direct3D11::D3D11_CREATE_DEVICE_PREVENT_INTERNAL_THREADING_OPTIMIZATIONS;
+     unsafe {
+         D3D11CreateDevice(
+             adapter,

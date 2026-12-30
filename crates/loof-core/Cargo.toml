@@ -1,0 +1,138 @@
+[package]
+name = "loof-core"
+publish = false
+version.workspace = true
+edition = "2024"
+
+
+# The product executable is named after the public product; the crate keeps its name.
+[[bin]]
+name = "gloof-core"
+path = "src/main.rs"
+
+[dependencies]
+loof-profile = { path = "../loof-profile" }
+loof-update = { path = "../loof-update" }
+loof-ipc = { path = "../loof-ipc" }
+# Fuzzy matching and usage ranking of the keyboard Launcher.
+loof-rank = { path = "../loof-rank" }
+loof-monitor = { path = "../loof-monitor" }
+loof-style = { path = "../loof-style" }
+# Canonical registry: the core sends its JSON to Settings (ToUi::SettingsSnapshot) and
+# validates submitted Theme values against its bounds/kind/values.
+loof-registry = { path = "../loof-registry", features = ["json"] }
+# Native window subsystem (filtering, identity, tracking, icons, commands).
+loof-winsys = { path = "../loof-winsys" }
+dirs = "6"
+# Velopack: per-user install, download, verification and swap of the immutable
+# package. Version pinned to the vpk CLI used for packaging, as upstream recommends.
+# The SDK carries ONLY the transport: the transaction, readiness and rollback stay with gloof.
+# `public-utils` makes `bundle` and `download` public, which the feed source without `stagingId` uses.
+velopack = { version = "=1.2.161", features = ["public-utils"] }
+# The feed source (update/source.rs): Velopack's download helper, its manifest type and the
+# 404 of a channel without a manifest yet. Same versions as Velopack's own, nothing new to build.
+semver = "1"
+ureq = "3.4"
+# File watcher for CSS live reload: the core watches the user CSS.
+notify = "8"
+base64 = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Reports fields present in a config draft that the typed Config does not model, so a Settings save
+# surfaces a typo as an issue instead of silently dropping it (F11).
+serde_ignored = "0.1"
+# Locates the value a typed read of loof.toml rejects, so the loader sets that value aside instead
+# of falling back to defaults for the whole file.
+serde_path_to_error = "0.1"
+toml = "1"
+# WebSocket IPC: synchronous WS server (topology B) + random authentication token.
+tungstenite = "0.30"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+getrandom = "0.4"
+sha2 = "0.11"
+# Required by the #[implement] macro (audio COM callback): it references the `windows_core` crate.
+windows-core = "0.62"
+# `IIterable` of the properties a device watcher is asked for (Bluetooth Module).
+windows-collections = "0.3"
+# System providers in direct Win32: CPU (GetSystemTimes), RAM (GlobalMemoryStatusEx),
+# battery (GetSystemPowerStatus). Version aligned with the host to share the build.
+windows = { version = "0.62", features = [
+    # Custom Blur and Custom Glass compatibility probe: WGC capture, exclusion contract
+    # and Direct3D 11 device, like the host before registering the screen.
+    "Foundation_Metadata",
+    "Graphics_Capture",
+    # Connection state of the `net` topic: connectivity level, signal bars, adapter type,
+    # cost and NetworkStatusChanged.
+    "Networking_Connectivity",
+    # Media Module: the media sessions of the Global System Media Transport Controls, and
+    # the decoding of a track's thumbnail to a square PNG.
+    "Media_Control",
+    "Graphics_Imaging",
+    "Storage_Streams",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Foundation",
+    # Volume Flyout: the friendly name of each audio output.
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    # NET Flyout: the IPv4 address of the default-route adapter.
+    "Win32_Networking_WinSock",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Diagnostics_Debug",
+    # CPU and Memory Flyouts: the process snapshot and its counters.
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Kernel",
+    "Win32_System_JobObjects",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    # Windows Update Module: the Windows Update Agent's offline search for the updates
+    # that wait, and the Task Scheduler's task of the planned restart.
+    "Win32_System_UpdateAgent",
+    "Win32_System_TaskScheduler",
+    "Win32_System_Ole",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Shell_PropertiesSystem",
+    # Shared files: Explorer rereads the file types gloof registers.
+    "Win32_UI_Shell",
+    # Keyboard language Module: the installed layouts and the active one, their names, the
+    # request to switch, the locks, and the raw keyboard input that follows them on request.
+    "Win32_Globalization",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Wdk_System_SystemServices",
+    # GPU Module: the performance counters (PDH), the graphics kernel interface (D3DKMT:
+    # the kind, memory and temperature of each card) and the measurement system of the locale.
+    "Wdk_Graphics_Direct3D",
+    "Win32_Globalization",
+    "Win32_System_Performance",
+    # Weather Module: the position Windows gives, under its own permission.
+    "Devices_Geolocation",
+    # Bluetooth Module: the radios and their state, the paired devices and their watcher.
+    "Devices_Bluetooth",
+    "Devices_Enumeration",
+    "Devices_Enumeration_Pnp",
+    "Devices_Radios",
+    "Foundation_Collections",
+    # Brightness Module: WMI for the panel of a laptop (the brightness level and its event),
+    # DDC/CI for external screens (dxva2), and the monitors of the desktop to match them.
+    "Win32_System_Wmi",
+    "Win32_System_Ole",
+    "Win32_System_Rpc",
+    "Win32_Devices_Display",
+    "Win32_Graphics_Gdi",
+    # Weather Module: the time zone of the computer, to read a forecast in UTC as local time.
+    "Win32_System_Time",
+] }
+
+[build-dependencies]
+embed-resource = "3.0"

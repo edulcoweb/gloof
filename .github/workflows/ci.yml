@@ -1,0 +1,218 @@
+name: CI
+
+# Release check: format, lint (clippy -D warnings), build, tests.
+# Windows runner because all the code is Win32/COM. The toolchain version comes from
+# rust-toolchain.toml (rustup installs it automatically, components included).
+# Cost: Windows runners are billed x2 on a private repository. The daily checks run locally
+# (fmt, clippy, tests); CI only runs on a release (tag `v*`) or on demand.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  # Weekly watch for security advisories, on the Linux job only (Monday 06:00 UTC).
+  schedule:
+    - cron: '0 6 * * 1'
+
+# One run per ref: a new launch cancels the previous one still in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Runners are ephemeral and the cache deliberately excludes incremental artifacts,
+  # which are large and of little reuse in CI.
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  product:
+    if: github.event_name != 'schedule'
+    runs-on: windows-latest
+    steps:
+      # actions/checkout v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      # Native GitHub cache: avoids downloading a third-party action from
+      # codeload.github.com, which made the pipeline randomly red (429/5xx).
+      # actions/cache v6.1.0
+      - name: Cache Cargo product
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target/debug/.fingerprint
+            target/debug/build
+            target/debug/deps
+            target/debug/examples
+          key: cargo-${{ runner.os }}-${{ github.job }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-${{ github.job }}-
+
+      # Forces installation of the pinned toolchain + components before the steps.
+      - name: Toolchain
+        run: rustup show
+
+      # The development repository also holds private documents, which this check does not apply to.
+      - name: English only, no internal reference
+        if: github.event.repository.name == 'gloof'
+        run: python -X utf8 scripts/check-text.py
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Parse diagnostic scripts with Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $failed = $false
+          Get-ChildItem -Recurse -Filter '*.ps1' | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName,
+              [ref]$tokens,
+              [ref]$errors
+            )
+            if ($errors.Count) {
+              Write-Host "Parse errors in $($_.FullName):"
+              $errors | Format-List
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Parse diagnostic scripts with PowerShell 7
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem -Recurse -Filter '*.ps1' | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName,
+              [ref]$tokens,
+              [ref]$errors
+            )
+            if ($errors.Count) {
+              Write-Host "Parse errors in $($_.FullName):"
+              $errors | Format-List
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Rustdoc
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --no-deps
+
+      - name: Build
+        run: cargo build --all-targets
+
+      - name: Test
+        run: cargo test
+
+      - name: Validate product metadata graph
+        shell: powershell
+        run: |
+          . .\scripts\cargo-product.ps1
+          $map = Get-CargoProductDependencyMap 'debug'
+          $expected = @('gloof-core.exe', 'gloof-jumplist.exe', 'gloof-rescue.exe')
+          $actual = @($map.Keys | ForEach-Object { Split-Path -Leaf $_ } | Sort-Object)
+          if (Compare-Object ($expected | Sort-Object) $actual) { exit 1 }
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # actions/checkout v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      # Pinned binaries avoid recompiling the scanners on every run.
+      # actions/cache v6.1.0
+      - name: Cache Cargo supply-chain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.cargo/bin/cargo-audit
+            ~/.cargo/bin/cargo-deny
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: cargo-${{ runner.os }}-${{ github.job }}-audit-0.22.2-deny-0.20.2-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-${{ github.job }}-audit-0.22.2-deny-0.20.2-
+      - name: Toolchain
+        run: rustup show
+      - name: Install pinned supply-chain scanners
+        run: |
+          cargo install --locked cargo-audit --version 0.22.2
+          cargo install --locked cargo-deny --version 0.20.2
+      - name: RustSec audit
+        run: cargo audit --deny warnings
+      - name: Licenses, bans, advisories and sources
+        run: cargo deny check advisories licenses bans sources
+
+  # Third-party licences: THIRD-PARTY-NOTICES.md and the list Settings shows must be those of
+  # both locks, and every crate and declared component must have a known licence.
+  licenses:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # actions/checkout v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      # actions/cache v6.1.0
+      - name: Cache Cargo licenses
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.cargo/bin/cargo-about
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: cargo-${{ runner.os }}-${{ github.job }}-about-0.9.3-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'crates/loof-gpui-host/Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-${{ github.job }}-about-0.9.3-
+      - name: Toolchain
+        run: rustup show
+      - name: Install pinned cargo-about
+        run: cargo install --locked cargo-about --version 0.9.3 --features cli
+      - name: Generate patched GPUI (the GPUI graph reads it through its patches)
+        run: python3 scripts/gpui-vendor.py
+      - name: Fetch both locks (cargo-about runs frozen)
+        run: |
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path crates/loof-gpui-host/Cargo.toml
+      - name: Third-party notices up to date
+        run: node scripts/licenses.mjs --check
+
+  # A red weekly scan opens an issue, a green one closes it.
+  alert:
+    needs: supply-chain
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      # actions/checkout v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Report the scan in an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.supply-chain.result }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/ci-schedule-alert.sh

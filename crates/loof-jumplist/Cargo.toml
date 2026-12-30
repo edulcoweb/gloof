@@ -1,0 +1,39 @@
+# loof-jumplist — ISOLATED jump list reader helper.
+#
+# Short-lived binary launched by loof-core on a right click on a dock icon. It receives an app's exe,
+# scans the user's `customDestinations-ms`, and prints the TASKS of the matching file as JSON on
+# stdout. Then it exits.
+#
+# WHY a separate binary (and not a loof-core module): reading jump lists is the behaviour that got
+# the spike flagged by Defender (infostealer profile). Isolating it keeps that behaviour — AND its
+# imports (propsys.dll, shell link loading) — OUT of the permanent daemon.
+[package]
+name = "loof-jumplist"
+publish = false
+version.workspace = true
+edition = "2024"
+
+
+# The product executable is named after the public product; the crate keeps its name.
+[[bin]]
+name = "gloof-jumplist"
+path = "src/main.rs"
+
+[dependencies]
+# Shared JumpTask type (the core parses what this helper prints). loof-ipc is a light types crate.
+loof-ipc = { path = "../loof-ipc" }
+serde_json = "1"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",                   # CoInitializeEx, CoCreateInstance, CoTaskMemFree, IPersistStream, IStream
+    "Win32_System_Com_StructuredStorage", # PROPVARIANT + PropVariantToStringAlloc
+    "Win32_System_Variant",               # gate PropVariantToStringAlloc + IPropertyStore::GetValue
+    "Win32_UI_Shell",                     # ShellLink, IShellLinkW, SHCreateMemStream
+    "Win32_UI_Shell_PropertiesSystem",    # IPropertyStore (title = PKEY_Title)
+    "Win32_UI_Shell_Common",              # (aligned with loof-winsys)
+    "Win32_Storage_FileSystem",           # WIN32_FIND_DATAW (referenced by IShellLinkW::GetPath)
+    "Win32_Storage_EnhancedStorage",      # PKEY_Title
+] }
+
+[build-dependencies]
+embed-resource = "3.0"

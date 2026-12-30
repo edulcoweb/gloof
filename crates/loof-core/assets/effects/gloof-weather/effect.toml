@@ -1,0 +1,143 @@
+format = 3
+id = "gloof-weather"
+name = "Weather"
+version = "1.0.0"
+author = "gloof"
+description = "One sky over Docks, Bars and popups: a wind that leans the icons and stirs the glass, rain that slides down it, and lightning that strikes across the desktop."
+targets = ["bar", "dock", "surfaces"]
+zones = ["bar.wind", "dock.wind", "surfaces.wind", "bar.rain", "dock.rain", "surfaces.rain", "bar.lightning", "dock.lightning", "surfaces.lightning"]
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+# Windy, Rainy and Lightning, merged into one Effect (decided by the owner on 17 Dec.): three
+# parts, Wind, Rain and Lightning, each with a switch, over the same surfaces. Settings in percent;
+# the defaults are the registry's (`effects.weather.*`). A Theme written for Windy migrates through
+# the former ids of the registry (format 22).
+
+# Wind (`loof_style::wind::Wind`): Intensity, the power of every effect of the wind (0: no wind);
+# Frequency, how often gusts come; Variability, low for mostly a breeze, high for mostly gales.
+
+[parameters.wind]
+kind = "boolean"
+default = true
+
+[parameters.wind_intensity]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.wind_frequency]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.wind_variability]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+# Rain (`loof_style::weather::Rainy`): how many drops fall, how big they grow, how fast they form
+# and slide. The wind pushes them sideways.
+
+[parameters.rain]
+kind = "boolean"
+default = false
+
+[parameters.rain_intensity]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.rain_size]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.rain_speed]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.rain_impact]
+kind = "number"
+default = 30.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+# Lightning (`loof_style::weather::Lightning`): Flash, the light a strike throws on the surfaces;
+# Bolt, the brightness of the bolt where it crosses one; Frequency, how often it strikes; Tint, how
+# much its light takes `lightning_color`, the primary of the Theme.
+
+[parameters.lightning]
+kind = "boolean"
+default = false
+
+[parameters.lightning_flash]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.lightning_bolt]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.lightning_frequency]
+kind = "number"
+default = 50.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.lightning_tint]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.lightning_color]
+kind = "color"
+default = "var(--primary-500, #b853ca)"
+
+# Weather writes no generic hook: a Dock, a Bar and the PopupHost read its own `effects.weather.*`
+# ids (`loof_style::windy`, `loof_style::weather`), present only where the Effect applies. The core
+# adds, from the popups the Effect applies to, the three ids `effects.weather.flyout|panel|overlay`.
+# The wind acts on what the surface is made of (ripples on Custom Glass, frost on Custom Blur, gusts
+# in the liquid of the Effect Liquid) and leans the icons; the glass pass of the material draws the
+# rain and the lightning. Its zones are its own, so it runs beside Liquid and Popup motion.
+[values]
+"effects.weather.wind" = "{effects.weather.wind}"
+"effects.weather.wind-intensity" = "{effects.weather.wind_intensity}"
+"effects.weather.wind-frequency" = "{effects.weather.wind_frequency}"
+"effects.weather.wind-variability" = "{effects.weather.wind_variability}"
+"effects.weather.rain" = "{effects.weather.rain}"
+"effects.weather.rain-intensity" = "{effects.weather.rain_intensity}"
+"effects.weather.rain-size" = "{effects.weather.rain_size}"
+"effects.weather.rain-speed" = "{effects.weather.rain_speed}"
+"effects.weather.rain-impact" = "{effects.weather.rain_impact}"
+"effects.weather.lightning" = "{effects.weather.lightning}"
+"effects.weather.lightning-flash" = "{effects.weather.lightning_flash}"
+"effects.weather.lightning-bolt" = "{effects.weather.lightning_bolt}"
+"effects.weather.lightning-frequency" = "{effects.weather.lightning_frequency}"
+"effects.weather.lightning-tint" = "{effects.weather.lightning_tint}"
+"effects.weather.lightning-color" = "{effects.weather.lightning_color}"

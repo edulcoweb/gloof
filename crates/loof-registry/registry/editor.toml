@@ -1,0 +1,98 @@
+# Editor registry: canonical facet order, display roots and cross-cutting macros.
+
+schema = 1
+domain = "editor"
+
+facets = ["activation", "background", "frame", "spacing", "content", "shadow", "animation", "modules"]
+
+[[root]]
+id = "foundations"
+label = "Foundations"
+order = 1
+
+[[root]]
+id = "shell"
+label = "Shared background"
+order = 2
+
+[[root]]
+id = "objects"
+label = "Objects"
+order = 3
+
+[[root]]
+id = "modules"
+label = "Modules"
+order = 4
+
+[[root]]
+id = "surfaces"
+label = "Popups"
+order = 5
+
+[[root]]
+id = "effects"
+label = "Effects"
+order = 6
+
+[[root]]
+id = "details"
+label = "Theme details"
+order = 7
+
+[[macro]]
+id = "shell.background.custom-glass.preset"
+kind = "preset"
+label = "Glass preset"
+description = "Starting recipe for Glass. Editing a written parameter switches the preset to custom."
+param = "shell.background.custom-glass.preset"
+
+[[macro.preset]]
+value = "clear-glass"
+label = "Clear Glass"
+writes = { "shell.background.color" = "color-mix(in srgb, {palette.plane.surface} 6%, transparent)", "shell.background.blur-radius" = "0.25px", "shell.background.custom-glass.refraction" = "10", "shell.background.custom-glass.depth" = "14px", "shell.background.custom-glass.curve" = "0", "shell.background.custom-glass.outer-ring" = "0px", "shell.background.custom-glass.dispersion" = "0.3", "shell.background.custom-glass.magnify" = "1", "shell.background.custom-glass.saturation" = "1", "shell.background.custom-glass.light-floor" = "0", "shell.background.custom-glass.rim" = "0.3", "shell.background.custom-glass.rim-width" = "1.2px", "shell.background.custom-glass.dark-edge" = "0.2", "shell.background.custom-glass.light-spill" = "0", "shell.background.custom-glass.inner-glow" = "0.1", "shell.background.custom-glass.inner-shade" = "0.05" }
+
+[[macro.preset]]
+value = "vivid-glass"
+label = "Vivid Glass"
+writes = { "shell.background.color" = "color-mix(in srgb, {palette.plane.surface} 55%, transparent)", "shell.background.blur-radius" = "0px", "shell.background.custom-glass.refraction" = "6.75", "shell.background.custom-glass.depth" = "11.5px", "shell.background.custom-glass.curve" = "0.11", "shell.background.custom-glass.outer-ring" = "5.5px", "shell.background.custom-glass.dispersion" = "0.53", "shell.background.custom-glass.magnify" = "1.05", "shell.background.custom-glass.saturation" = "1.17", "shell.background.custom-glass.light-floor" = "0.05", "shell.background.custom-glass.rim" = "0.2", "shell.background.custom-glass.rim-width" = "2.5px", "shell.background.custom-glass.dark-edge" = "0.33", "shell.background.custom-glass.light-spill" = "0.81", "shell.background.custom-glass.inner-glow" = "0.36", "shell.background.custom-glass.inner-shade" = "0.11", "shell.neon.enabled" = "1", "shell.neon.primary" = "#00ffe7", "shell.neon.secondary" = "#f100ff", "shell.neon.separation" = "5.5px", "shell.chromatic-motion.enabled" = "1", "shell.chromatic-motion.target" = "neon", "shell.chromatic-motion.pattern" = "flicker", "shell.chromatic-motion.primary" = "#ffe014", "shell.chromatic-motion.secondary" = "#611176", "shell.chromatic-motion.amount" = "3px", "shell.chromatic-motion.speed" = "1", "shell.chromatic-motion.frequency" = "0.2", "shell.chromatic-motion.scale" = "58", "shell.chromatic-motion.fluidity" = "21", "shell.chromatic-motion.mix" = "67", "shell.chromatic-motion.image-preservation" = "56" }
+
+[[macro.preset]]
+value = "custom"
+label = "Custom"
+writes = {}
+
+[[macro]]
+id = "foundations.density"
+kind = "preset"
+label = "Density"
+description = "Starting recipe for Bar/Dock spacing and icon sizes: frame padding, layout/icon gaps, icon sizes, Dock item padding/gap and the notification area (Tray). Normal matches the registry's own defaults; Compact/Airy scale them by about 20%, rounded to the pixel."
+param = "density.preset"
+
+[[macro.preset]]
+value = "compact"
+label = "Compact"
+writes = { "bar.frame.padding.top" = "0px", "bar.frame.padding.right" = "11px", "bar.frame.padding.bottom" = "0px", "bar.frame.padding.left" = "11px", "bar.layout.gap" = "11px", "bar.modules.applications.icon-size" = "14px", "bar.modules.applications.gap" = "5px", "bar.modules.tray.gap" = "5px", "bar.modules.tray.size" = "16px", "bar.modules.tray.icon-size" = "13px", "dock.frame.padding.top" = "3px", "dock.frame.padding.right" = "10px", "dock.frame.padding.bottom" = "3px", "dock.frame.padding.left" = "10px", "dock.items.gap" = "13px", "dock.items.padding" = "0px", "dock.items.icon-size" = "26px", "dock.modules.tray.gap" = "6px", "dock.modules.tray.size" = "26px", "dock.modules.tray.icon-size" = "18px" }
+
+[[macro.preset]]
+value = "normal"
+label = "Normal"
+writes = { "bar.frame.padding.top" = "0px", "bar.frame.padding.right" = "14px", "bar.frame.padding.bottom" = "0px", "bar.frame.padding.left" = "14px", "bar.layout.gap" = "14px", "bar.modules.applications.icon-size" = "18px", "bar.modules.applications.gap" = "6px", "bar.modules.tray.gap" = "6px", "bar.modules.tray.size" = "20px", "bar.modules.tray.icon-size" = "16px", "dock.frame.padding.top" = "4px", "dock.frame.padding.right" = "12px", "dock.frame.padding.bottom" = "4px", "dock.frame.padding.left" = "12px", "dock.items.gap" = "16px", "dock.items.padding" = "0px", "dock.items.icon-size" = "32px", "dock.modules.tray.gap" = "7px", "dock.modules.tray.size" = "32px", "dock.modules.tray.icon-size" = "22px" }
+
+[[macro.preset]]
+value = "airy"
+label = "Airy"
+writes = { "bar.frame.padding.top" = "0px", "bar.frame.padding.right" = "17px", "bar.frame.padding.bottom" = "0px", "bar.frame.padding.left" = "17px", "bar.layout.gap" = "17px", "bar.modules.applications.icon-size" = "22px", "bar.modules.applications.gap" = "7px", "bar.modules.tray.gap" = "7px", "bar.modules.tray.size" = "24px", "bar.modules.tray.icon-size" = "19px", "dock.frame.padding.top" = "5px", "dock.frame.padding.right" = "14px", "dock.frame.padding.bottom" = "5px", "dock.frame.padding.left" = "14px", "dock.items.gap" = "19px", "dock.items.padding" = "0px", "dock.items.icon-size" = "38px", "dock.modules.tray.gap" = "8px", "dock.modules.tray.size" = "38px", "dock.modules.tray.icon-size" = "26px" }
+
+# A `scale` macro (build.rs validates the driver param, its targets and their
+# ratios) replaces the hand-coded proportional scaling `themeApplyRoundness` used to carry in
+# settings.js. No explicit `ratios` here — build.rs derives each target's ratio from the registry's
+# own defaults (0.625 for radius-sm, 2.5 for radius-lg), the exact "rule" the old JS computed by
+# hand; `shape.radius-pill` is deliberately excluded (always fully round, never scaled).
+[[macro]]
+id = "shape.radius.scale"
+kind = "scale"
+label = "Roundness"
+description = "Scales the small and large radii proportionally to the default radius."
+param = "shape.radius"
+targets = ["shape.radius-sm", "shape.radius-lg"]

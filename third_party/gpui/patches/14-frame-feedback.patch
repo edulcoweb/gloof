@@ -1,0 +1,63 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
+@@ -202,8 +202,14 @@
+     }
+ 
+     #[inline]
+-    fn present(&mut self) -> Result<()> {
++    fn present(&mut self, scene: &Scene) -> Result<()> {
++        let probe = self.direct_composition.as_ref()
++            .filter(|composition| composition.session.frame_probe_enabled());
++        let before = probe.map(|_| crate::loof_presentation::qpc());
+         let result = unsafe { self.resources.swap_chain.Present(0, DXGI_PRESENT(0)) };
++        if let (Some(composition), Some(before)) = (probe, before) {
++            composition.session.observe_present(&self.resources.swap_chain, result.0, before, scene.loof_frame_sample);
++        }
+         result.ok().context("Presenting swap chain failed")
+     }
+ 
+@@ -315,7 +321,7 @@
+                     scene.polychrome_sprites.len(),
+                     scene.surfaces.len(),))?;
+         }
+-        self.present()
++        self.present(scene)
+     }
+ 
+     pub(crate) fn resize(&mut self, new_size: Size<DevicePixels>) -> Result<()> {
+--- a/vendor/gpui-0.2.2/src/scene.rs
++++ b/vendor/gpui-0.2.2/src/scene.rs
+@@ -22,6 +22,8 @@
+ 
+ #[derive(Default)]
+ pub(crate) struct Scene {
++    #[cfg(target_os = "windows")]
++    pub(crate) loof_frame_sample: Option<crate::loof_bridge_contract::SceneSample>,
+     pub(crate) paint_operations: Vec<PaintOperation>,
+     primitive_bounds: BoundsTree<ScaledPixels>,
+     layer_stack: Vec<DrawOrder>,
+@@ -36,6 +38,8 @@
+ 
+ impl Scene {
+     pub fn clear(&mut self) {
++        #[cfg(target_os = "windows")]
++        { self.loof_frame_sample = None; }
+         self.paint_operations.clear();
+         self.primitive_bounds.clear();
+         self.layer_stack.clear();
+--- a/vendor/gpui-0.2.2/src/window.rs
++++ b/vendor/gpui-0.2.2/src/window.rs
+@@ -2398,6 +2398,13 @@
+         }
+     }
+ 
++    /// Attaches a diagnostic marker to the painted buffer; it does not prove presentation.
++    #[cfg(target_os = "windows")]
++    pub fn loof_set_frame_sample(&mut self, sample: crate::loof_bridge_contract::SceneSample) {
++        self.invalidator.debug_assert_paint();
++        self.next_frame.scene.loof_frame_sample = Some(sample);
++    }
++
+     /// Updates the global element offset relative to the current offset. This is used to implement
+     /// scrolling. This method should only be called during the prepaint phase of element drawing.
+     pub fn with_element_offset<R>(

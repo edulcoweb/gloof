@@ -1,0 +1,8 @@
+Place names and coordinates from GeoNames (https://www.geonames.org/), served by the Open-Meteo
+Geocoding API (https://open-meteo.com/en/docs/geocoding-api).
+
+The GeoNames data is licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Open-Meteo's terms: https://open-meteo.com/en/terms
+
+gloof shows the places as received. GeoNames and Open-Meteo do not endorse gloof.

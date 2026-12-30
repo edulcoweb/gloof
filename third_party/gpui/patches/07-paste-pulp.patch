@@ -1,0 +1,12 @@
+--- a/vendor/pulp-0.22.3/Cargo.toml
++++ b/vendor/pulp-0.22.3/Cargo.toml
+@@ -98,7 +98,8 @@
+ default-features = false
+ 
+ [dependencies.paste]
+-version = "1"
++version = "=0.2.3"
++package = "pastey"
+ 
+ [dependencies.pulp-macro]
+ version = "0.1.1"

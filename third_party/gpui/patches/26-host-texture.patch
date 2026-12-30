@@ -1,0 +1,118 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_atlas.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_atlas.rs
+@@ -16,6 +16,31 @@
+ 
+ pub(crate) struct DirectXAtlas(Mutex<DirectXAtlasState>);
+ 
++/// loof: the textures of the host, drawn as polychrome sprites. A sprite whose texture
++/// index has this bit names a slot of the host instead of a texture of the atlas: the host draws
++/// into a texture of the renderer's device (a capture, say) and the scene shows it as it shows an
++/// image, with its mask, its corners, its opacity and its group.
++pub(crate) const LOOF_HOST_TEXTURE: u32 = 0x8000_0000;
++
++thread_local! {
++    /// The views of the host's textures, by slot. The host owns them: it withdraws them when the
++    /// renderer loses its device (`Event::RendererLost`), and gives views of the new one.
++    static LOOF_HOST_TEXTURES: std::cell::RefCell<FxHashMap<u32, ID3D11ShaderResourceView>> =
++        std::cell::RefCell::new(FxHashMap::default());
++}
++
++/// Sets the view the sprites of `slot` are drawn with, or withdraws it (UI thread).
++pub(crate) fn loof_set_host_texture(slot: u32, view: Option<ID3D11ShaderResourceView>) {
++    LOOF_HOST_TEXTURES.with_borrow_mut(|views| match view {
++        Some(view) => {
++            views.insert(slot, view);
++        }
++        None => {
++            views.remove(&slot);
++        }
++    });
++}
++
+ struct DirectXAtlasState {
+     device: ID3D11Device,
+     device_context: ID3D11DeviceContext,
+@@ -48,6 +73,11 @@
+         &self,
+         id: AtlasTextureId,
+     ) -> [Option<ID3D11ShaderResourceView>; 1] {
++        // loof: a texture of the host; none set draws nothing.
++        if id.kind == AtlasTextureKind::Polychrome && id.index & LOOF_HOST_TEXTURE != 0 {
++            let slot = id.index & !LOOF_HOST_TEXTURE;
++            return [LOOF_HOST_TEXTURES.with_borrow(|views| views.get(&slot).cloned())];
++        }
+         let lock = self.0.lock();
+         let tex = lock.texture(id);
+         tex.view.clone()
+--- a/vendor/gpui-0.2.2/src/window.rs
++++ b/vendor/gpui-0.2.2/src/window.rs
+@@ -3327,6 +3327,69 @@
+         Ok(())
+     }
+ 
++    /// loof: paints the part `source` (pixels of the texture) of the host's texture
++    /// `slot` in `bounds`, as an image is painted: under the content mask, with these corners, the
++    /// element's opacity and the current group. The texture is the one last given for this slot
++    /// by [`Window::loof_set_host_texture`]; with none, nothing is drawn.
++    ///
++    /// This method should only be called as part of the paint phase of element drawing.
++    #[cfg(target_os = "windows")]
++    pub fn loof_paint_host_texture(
++        &mut self,
++        bounds: Bounds<Pixels>,
++        corner_radii: Corners<Pixels>,
++        slot: u32,
++        source: Bounds<DevicePixels>,
++        grayscale: bool,
++    ) {
++        use crate::{AtlasTextureId, AtlasTextureKind, AtlasTile, TileId};
++
++        self.invalidator.debug_assert_paint();
++
++        let scale_factor = self.scale_factor();
++        let bounds = bounds.scale(scale_factor);
++        let content_mask = self.content_mask().scale(scale_factor);
++        let corner_radii = corner_radii.scale(scale_factor);
++        let opacity = self.element_opacity();
++        self.next_frame.scene.insert_primitive(PolychromeSprite {
++            order: 0,
++            pad: 0,
++            grayscale,
++            bounds: bounds
++                .map_origin(|origin| origin.floor())
++                .map_size(|size| size.ceil()),
++            content_mask,
++            corner_radii,
++            tile: AtlasTile {
++                texture_id: AtlasTextureId {
++                    index: crate::platform::LOOF_HOST_TEXTURE | slot,
++                    kind: AtlasTextureKind::Polychrome,
++                },
++                tile_id: TileId(0),
++                padding: 0,
++                bounds: source,
++            },
++            opacity,
++            group: self.loof_group,
++        });
++    }
++
++    /// loof: gives the texture the sprites of `slot` are drawn with, or withdraws it
++    /// (`view` null). `view` is a borrowed `ID3D11ShaderResourceView` of the renderer's device,
++    /// which this keeps a reference of. UI thread.
++    ///
++    /// # Safety
++    ///
++    /// `view` is null or a valid `ID3D11ShaderResourceView`.
++    #[cfg(target_os = "windows")]
++    pub unsafe fn loof_set_host_texture(slot: u32, view: *mut std::ffi::c_void) {
++        use windows::Win32::Graphics::Direct3D11::ID3D11ShaderResourceView;
++        use windows::core::Interface;
++        // SAFETY: the caller's contract; the borrowed view is cloned, not taken.
++        let view = unsafe { ID3D11ShaderResourceView::from_raw_borrowed(&view) }.cloned();
++        crate::platform::loof_set_host_texture(slot & !crate::platform::LOOF_HOST_TEXTURE, view);
++    }
++
+     /// Paint a surface into the scene for the next frame at the current z-index.
+     ///
+     /// This method should only be called as part of the paint phase of element drawing.

@@ -1,0 +1,53 @@
+--- a/vendor/gpui_http_client-0.2.2/src/http_client.rs
++++ b/vendor/gpui_http_client-0.2.2/src/http_client.rs
+@@ -1,6 +1,5 @@
+ mod async_body;
+ pub mod github;
+-pub mod github_download;
+ 
+ pub use anyhow::{Result, anyhow};
+ pub use async_body::{AsyncBody, Inner};
+--- a/vendor/gpui_http_client-0.2.2/Cargo.toml
++++ b/vendor/gpui_http_client-0.2.2/Cargo.toml
+@@ -35,22 +35,6 @@
+ 
+ [dependencies.anyhow]
+ version = "1.0.86"
+-
+-[dependencies.async-compression]
+-version = "0.4"
+-features = [
+-    "gzip",
+-    "futures-io",
+-]
+-
+-[dependencies.async-fs]
+-version = "2.1"
+-
+-[dependencies.tar]
+-version = "=0.4.46"
+-
+-[dependencies.blocking]
+-version = "=1.7.0"
+ 
+ [dependencies.bytes]
+ version = "1.0"
+@@ -104,18 +88,8 @@
+     "raw_value",
+ ]
+ 
+-[dependencies.sha2]
+-version = "0.10"
+-
+-[dependencies.tempfile]
+-version = "3.20.0"
+-
+ [dependencies.url]
+ version = "2.2"
+-
+-[dependencies.util]
+-version = "0.2.2"
+-package = "gpui_util"
+ 
+ [lints.clippy]
+ dbg_macro = "deny"

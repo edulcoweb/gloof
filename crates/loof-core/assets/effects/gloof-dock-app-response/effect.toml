@@ -1,0 +1,229 @@
+format = 3
+id = "gloof-dock-app-response"
+name = "Dock app response"
+version = "1.5.0"
+author = "gloof"
+description = "Animates how Dock icons answer their app: launch, focus, close, unpin, attention and the focus indicator."
+targets = ["dock"]
+zones = ["dock.icon.launch", "dock.icon.focus", "dock.icon.close", "dock.icon.unpin", "dock.icon.attention", "dock.focus.follow"]
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[parameters.launch]
+kind = "choice"
+default = "bounce"
+values = ["bounce", "pulse", "rise", "ripple", "orbit", "none"]
+labels = { bounce = "Bounce", pulse = "Pulse", rise = "Rise & settle", ripple = "Ripple", orbit = "Orbit", none = "None" }
+
+[parameters.focus]
+kind = "choice"
+default = "press"
+values = ["press", "pulse", "light-up", "lift", "ripple", "none"]
+labels = { press = "Press", pulse = "Pulse", light-up = "Light up", lift = "Lift", ripple = "Ripple", none = "None" }
+
+[parameters.close]
+kind = "choice"
+default = "deflate"
+values = ["deflate", "fade", "shrink-to-dot", "sink", "dissolve", "none"]
+labels = { deflate = "Deflate", fade = "Fade", shrink-to-dot = "Shrink to dot", sink = "Sink", dissolve = "Dissolve", none = "None" }
+
+[parameters.unpin]
+kind = "choice"
+default = "poof"
+values = ["fade", "poof", "burn", "zap", "pop", "swirl", "shatter", "none"]
+labels = { fade = "Fade", poof = "Poof", burn = "Burn", zap = "Zap", pop = "Pop", swirl = "Swirl", shatter = "Shatter", none = "None" }
+
+[parameters.ungroup]
+kind = "choice"
+default = "dislock"
+values = ["dislock", "burst", "fade", "zap", "none"]
+labels = { dislock = "Dislock", burst = "Burst", fade = "Fade", zap = "Zap", none = "None" }
+
+[parameters.attention]
+kind = "choice"
+default = "glow"
+values = ["glow", "pulse", "bounce", "ring", "wiggle", "breathe", "dot", "none"]
+labels = { glow = "Glow", pulse = "Pulse", bounce = "Bounce", ring = "Ring", wiggle = "Wiggle", breathe = "Breathe", dot = "Badge dot", none = "None" }
+
+[parameters.intensity]
+kind = "number"
+default = 1.0
+min = 0.5
+max = 2.0
+step = 0.05
+
+[parameters.color]
+kind = "color"
+default = "var(--primary-300, #c887d3)"
+
+[parameters.duration]
+kind = "number"
+default = 600.0
+min = 300.0
+max = 1500.0
+step = 10.0
+
+[parameters.timeout]
+kind = "number"
+default = 10.0
+min = 2.0
+max = 30.0
+step = 1.0
+
+[parameters.particles]
+kind = "number"
+default = 7.0
+min = 3.0
+max = 14.0
+step = 1.0
+
+[parameters.spread]
+kind = "length"
+default = "30px"
+min = 8.0
+max = 96.0
+step = 1.0
+
+[parameters.attention-color]
+kind = "color"
+default = "var(--primary-200, #dab9df)"
+
+[parameters.attention-period]
+kind = "number"
+default = 1100.0
+min = 200.0
+max = 5000.0
+step = 50.0
+
+[parameters.attention-glow]
+kind = "length"
+default = "13px"
+min = 2.0
+max = 32.0
+step = 1.0
+
+[parameters.follow]
+kind = "choice"
+default = "slide"
+values = ["slide", "none"]
+labels = { slide = "Slide", none = "None" }
+
+[parameters.follow_duration_ms]
+kind = "number"
+default = 350.0
+min = 80.0
+max = 1200.0
+step = 10.0
+
+[parameters.follow_hide_open_indicator_at_percent]
+kind = "number"
+default = 86.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.follow_stretch_force]
+kind = "number"
+default = 0.025
+min = 0.0
+max = 0.06
+step = 0.001
+
+[parameters.follow_stretch_limit]
+kind = "number"
+default = 5.5
+min = 1.0
+max = 8.0
+step = 0.1
+
+[parameters.follow_inertia]
+kind = "number"
+default = 0.62
+min = 0.1
+max = 0.78
+step = 0.01
+
+[parameters.follow_arrival_impact]
+kind = "number"
+default = 0.0035
+min = 0.0
+max = 0.01
+step = 0.0005
+
+[parameters.follow_minimum_arrival_scale]
+kind = "number"
+default = 0.4
+min = 0.1
+max = 1.0
+step = 0.05
+
+# No generic neutral-base token: the GPUI host reads this Effect's own `effects.dock-app-response.*`
+# registry ids directly (`crates/loof-gpui-host/src/dock_theme.rs`), `None` while the Effect is
+# inactive (an icon then stays still, only fades when it leaves the Dock, and shows no attention).
+# Each `[values]` entry therefore targets that very same id: the Effect's own parameter *is* the
+# rendered token.
+#
+# Six situations, each with its own choice of animation, any of them `none`: Launch, Focus, Close,
+# Unpin, Ungroup and Attention. Unpin and Ungroup were the Effect `gloof-dock-unpin` until
+# it was merged in, and Attention the Effect `gloof-dock-attention` (the pulsed halo of an
+# application that asks for attention, `HSHELL_FLASH`) until it was merged in;
+# `crates/loof-core/src/effects.rs` carries their assignments over, and the former
+# `gloof-dock-launch` one (launch only) before them.
+#
+# Seven situations, the seventh being Follow: the Effect `gloof-dock-focus-follow` until it was
+# merged in, the glide of the focus indicator to the application that takes the focus. Unlike the
+# other six it moves no icon: its settings write the generic `dock.motion.focus-slide.*`,
+# `dock.motion.focus-stretch.*` and `dock.motion.focus-squash.*` hooks (the easing curves were always
+# its own literal choice, never tunable), and the host reads `effects.dock-app-response.follow`
+# beside them: `none` makes it ignore those hooks, so that the indicator jumps as without the
+# Effect (`crates/loof-gpui-host/src/dock_theme.rs`). `follow_*` carry the seven settings, with the
+# names, bounds and defaults they had.
+#
+# Three parameters are common to every situation but Attention and Follow: `intensity` (a multiplier of every
+# travel and size: the hop of a Bounce, the swell of a Pulse, the rise of a Rise or a Lift, the spread
+# of a Ripple or a Ring, the arc of an Orbit, the sinking of a Press or a Sink, the shrinking of a
+# Deflate, the veil of a Light up or a Breathe, the shake of a Wiggle, and how far the particles of an
+# Unpin or an Ungroup travel), `duration` (the length of one launch hop or pulse, from which every
+# other duration follows as a fraction: a Press a quarter of it, a Deflate three fifths, an Unpin or
+# an Ungroup 520/600) and `color` (the halo of a Pulse, the ring of a Ripple, the arc of an Orbit, the
+# smoke, sparks and shards of an Unpin or an Ungroup). `particles` and `spread` belong to Unpin and
+# Ungroup alone. Attention has its own three: `attention-color` (primary-200, the call: design system
+# section 5), `attention-period` (one beat per period, the cadence of every attention animation) and
+# `attention-glow` (the blur radius of a Glow); they keep the values of the Effect it was. The pure
+# curves of every situation live in `crates/loof-style/src/motion.rs`. Whatever the launch, the icon
+# settles to rest in 120 ms when the window appears or the timeout runs out.
+[values]
+"effects.dock-app-response.launch" = "{effects.dock-app-response.launch}"
+"effects.dock-app-response.focus" = "{effects.dock-app-response.focus}"
+"effects.dock-app-response.close" = "{effects.dock-app-response.close}"
+"effects.dock-app-response.unpin" = "{effects.dock-app-response.unpin}"
+"effects.dock-app-response.ungroup" = "{effects.dock-app-response.ungroup}"
+"effects.dock-app-response.attention" = "{effects.dock-app-response.attention}"
+"effects.dock-app-response.intensity" = "{effects.dock-app-response.intensity}"
+"effects.dock-app-response.color" = "{effects.dock-app-response.color}"
+"effects.dock-app-response.duration" = "{effects.dock-app-response.duration}"
+"effects.dock-app-response.timeout" = "{effects.dock-app-response.timeout}"
+"effects.dock-app-response.particles" = "{effects.dock-app-response.particles}"
+"effects.dock-app-response.spread" = "{effects.dock-app-response.spread}"
+"effects.dock-app-response.attention-color" = "{effects.dock-app-response.attention-color}"
+"effects.dock-app-response.attention-period" = "{effects.dock-app-response.attention-period}"
+"effects.dock-app-response.attention-glow" = "{effects.dock-app-response.attention-glow}"
+"effects.dock-app-response.follow" = "{effects.dock-app-response.follow}"
+"effects.dock-app-response.follow-duration-ms" = "{effects.dock-app-response.follow_duration_ms}"
+"effects.dock-app-response.follow-hide-open-indicator-at-percent" = "{effects.dock-app-response.follow_hide_open_indicator_at_percent}"
+"effects.dock-app-response.follow-stretch-force" = "{effects.dock-app-response.follow_stretch_force}"
+"effects.dock-app-response.follow-stretch-limit" = "{effects.dock-app-response.follow_stretch_limit}"
+"effects.dock-app-response.follow-inertia" = "{effects.dock-app-response.follow_inertia}"
+"effects.dock-app-response.follow-arrival-impact" = "{effects.dock-app-response.follow_arrival_impact}"
+"effects.dock-app-response.follow-minimum-arrival-scale" = "{effects.dock-app-response.follow_minimum_arrival_scale}"
+"dock.motion.focus-slide.duration" = "calc({effects.dock-app-response.follow_duration_ms} * 1ms)"
+"dock.motion.focus-slide.easing" = "cubic-bezier(.37, 0, .63, 1)"
+"dock.motion.focus-slide.hide-open-indicator-at-percent" = "{effects.dock-app-response.follow_hide_open_indicator_at_percent}"
+"dock.motion.focus-stretch.force" = "{effects.dock-app-response.follow_stretch_force}"
+"dock.motion.focus-stretch.max" = "{effects.dock-app-response.follow_stretch_limit}"
+"dock.motion.focus-stretch.inertia" = "{effects.dock-app-response.follow_inertia}"
+"dock.motion.focus-squash.force" = "{effects.dock-app-response.follow_arrival_impact}"
+"dock.motion.focus-squash.min" = "{effects.dock-app-response.follow_minimum_arrival_scale}"
+"dock.motion.focus-stretch.easing" = "ease-in-out"

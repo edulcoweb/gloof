@@ -1,0 +1,67 @@
+# The Privacy Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.privacy"
+label = "Privacy"
+facet = "modules"
+description = "Shows while an app uses the microphone or the camera. Click to see which apps."
+applies_to = "bar"
+
+[[param]]
+id = "modules.privacy.devices"
+kind = "string list"
+values = ["microphone", "camera"]
+value_labels = { microphone = "Microphone", camera = "Camera" }
+value_descriptions = { microphone = "Show the module while an app uses the microphone", camera = "Show the module while an app uses the camera" }
+default = "[\"microphone\", \"camera\"]"
+max_length = 2
+level = "simple"
+document = "config"
+label = "Devices"
+description = "Which devices the Privacy module watches. It shows while an app uses one of them, with one sign per device in use."
+key = "devices"
+live = true
+
+[[param]]
+id = "modules.privacy.label"
+kind = "enum"
+values = ["none", "app"]
+value_labels = { none = "Glyphs only", app = "App name" }
+value_descriptions = { none = "Only the sign of each device in use", app = "The name of the app that started using a device last" }
+default = "none"
+level = "simple"
+document = "config"
+label = "Label"
+description = "The text next to the signs of the Privacy module: nothing, or the name of the app that started using a device last."
+key = "label"
+live = true
+
+[[param]]
+id = "modules.privacy.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Privacy settings" }
+value_descriptions = { flyout = "Show which apps use each device, with a link to the matching privacy settings", tool = "Open the privacy settings of the device in use; a right click shows the details" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Privacy module does: show its details, or open the Windows privacy settings of the device in use (the camera's first). With the privacy settings, a right click shows the details."
+key = "click"
+live = true
+[[param]]
+id = "modules.privacy.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+

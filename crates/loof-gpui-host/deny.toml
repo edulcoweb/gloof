@@ -1,0 +1,63 @@
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+all-features = true
+
+[advisories]
+# The only advisory scanner of this workspace: cargo-audit cannot leave out the crates GPUI pulls
+# for Linux only. "all" also reports unsound transitive crates, not just direct dependencies. A
+# yanked version is a warning: it is not a vulnerability, which has its own advisory.
+unsound = "all"
+unmaintained = "all"
+yanked = "warn"
+# No advisory ignored for this qualification.
+ignore = []
+
+[licenses]
+confidence-threshold = 0.93
+# Permissive licences actually encountered in the graph, plus MPL-2.0. No
+# copyleft licence belongs here: GPL/AGPL/LGPL stay incompatible with a proprietary distribution.
+allow = [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    # BSD-3-Clause, ISC and CDLA-Permissive-2.0 entered with velopack's TLS stack on 2026-08-21:
+    # ring, rustls-webpki, subtle, untrusted and webpki-roots. All permissive, none copyleft.
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+[[licenses.exceptions]]
+name = "ar_archive_writer"
+version = "=0.5.3"
+allow = ["Apache-2.0 WITH LLVM-exception"]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+highlight = "simplest-path"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow = []
+allow-workspace = true
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[sources.allow-org]
+github = []
+gitlab = []
+bitbucket = []

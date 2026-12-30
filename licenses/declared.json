@@ -1,0 +1,115 @@
+{
+  "$comment": "What gloof ships that is not a Rust crate, and what the crates' own files leave out. scripts/licenses.mjs merges it with cargo-about's findings into licenses/third-party.json and THIRD-PARTY-NOTICES.md. A `text` names a file of licenses/texts; `notice` lines come before it. Keep the English: it is shown in Settings.",
+  "components": [
+    {
+      "name": "Feather",
+      "kind": "icons",
+      "used_for": "The bell of the Notifications Module",
+      "license": "MIT",
+      "url": "https://github.com/feathericons/feather",
+      "notice": ["Copyright (c) 2013-2023 Cole Bemis"],
+      "text": "MIT.txt"
+    },
+    {
+      "name": "Lucide",
+      "kind": "icons",
+      "used_for": "The Lucide icon pack of the Modules, and its full catalogue (lucide-static 1.72.0) for the icon of a Module",
+      "license": "ISC",
+      "url": "https://github.com/lucide-icons/lucide",
+      "notice": ["Copyright (c) 2026 Lucide Icons and Contributors"],
+      "note": "Some Lucide icons derive from Feather (MIT, Copyright (c) 2013-present Cole Bemis).",
+      "text": "ISC.txt"
+    },
+    {
+      "name": "Fluent UI System Icons",
+      "kind": "icons",
+      "used_for": "The Fluent icon pack of the Modules, and its full catalogue (@fluentui/svg-icons 1.1.345, 20 regular) for the icon of a Module",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/fluentui-system-icons",
+      "notice": ["Copyright (c) 2020 Microsoft Corporation"],
+      "text": "MIT.txt"
+    },
+    {
+      "name": "Phosphor Icons",
+      "kind": "icons",
+      "used_for": "The Phosphor icon pack of the Modules, and its full catalogue (@phosphor-icons/core 2.1.1, regular) for the icon of a Module",
+      "license": "MIT",
+      "url": "https://github.com/phosphor-icons/core",
+      "notice": ["Copyright (c) 2023 Phosphor Icons"],
+      "text": "MIT.txt"
+    },
+    {
+      "name": "Nord",
+      "kind": "palette",
+      "used_for": "The Nord Theme preset",
+      "license": "MIT",
+      "url": "https://www.nordtheme.com/",
+      "notice": ["Copyright (c) Sven Greb and the Nord contributors"],
+      "text": "MIT.txt"
+    },
+    {
+      "name": "Catppuccin",
+      "kind": "palette",
+      "used_for": "The Catppuccin Mocha and Catppuccin Latte Theme presets",
+      "license": "MIT",
+      "url": "https://github.com/catppuccin/palette",
+      "notice": ["Copyright (c) 2021 Catppuccin"],
+      "text": "MIT.txt"
+    },
+    {
+      "name": "Everforest",
+      "kind": "palette",
+      "used_for": "The Everforest Theme preset",
+      "license": "MIT",
+      "url": "https://github.com/sainnhe/everforest",
+      "notice": ["Copyright (c) 2019 sainnhe"],
+      "text": "MIT.txt"
+    },
+    {
+      "name": "Velopack Update.exe",
+      "kind": "program",
+      "used_for": "Installing and updating gloof",
+      "license": "MIT",
+      "url": "https://github.com/velopack/velopack",
+      "notice": ["Copyright (c) 2021 Caelan Sayler", "Copyright (c) 2024 Velopack Ltd."],
+      "text": "MIT.txt"
+    },
+    {
+      "name": "Windows App Runtime Bootstrap",
+      "version": "2.3.9",
+      "kind": "program",
+      "used_for": "Microsoft.WindowsAppRuntime.Bootstrap.dll, from the Windows App SDK",
+      "license": "LicenseRef-Microsoft-Windows-App-SDK",
+      "url": "https://github.com/microsoft/WindowsAppSDK",
+      "text": "windows-app-sdk.txt"
+    },
+    {
+      "name": "MET Norway",
+      "kind": "data",
+      "used_for": "The forecasts of the Weather Module (Locationforecast)",
+      "license": "CC-BY-4.0 AND NLOD-2.0",
+      "url": "https://api.met.no",
+      "text": "met-norway.txt"
+    },
+    {
+      "name": "GeoNames",
+      "kind": "data",
+      "used_for": "The place search of the Weather Module, through Open-Meteo",
+      "license": "CC-BY-4.0",
+      "url": "https://www.geonames.org/",
+      "text": "geonames.txt"
+    }
+  ],
+  "crates": {
+    "$comment": "Per crate name: notice lines its package lacks (its licence text is then cargo-about's generic one), and a note shown with it.",
+    "velopack": {
+      "notice": ["Copyright (c) 2021 Caelan Sayler", "Copyright (c) 2024 Velopack Ltd."]
+    },
+    "gpui": { "note": "Modified: gloof applies its own patches to this copy (scripts/gpui-vendor.py)." },
+    "gpui_util": { "note": "Modified: gloof applies its own patches to this copy (scripts/gpui-vendor.py)." },
+    "gpui_http_client": { "note": "Modified: gloof applies its own patches to this copy (scripts/gpui-vendor.py)." },
+    "metal": { "note": "Modified: gloof applies its own patches to this copy (scripts/gpui-vendor.py)." },
+    "pulp": { "note": "Modified: gloof applies its own patches to this copy (scripts/gpui-vendor.py)." },
+    "rav1e": { "note": "Modified: gloof applies its own patches to this copy (scripts/gpui-vendor.py)." }
+  }
+}

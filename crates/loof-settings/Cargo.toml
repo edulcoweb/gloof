@@ -1,0 +1,91 @@
+# Native GPUI Settings: separate process launched by the core, the only configuration
+# application, shipped by promotion and the package. Binary `gloof-settings.exe`.
+#
+# Member of the `loof-gpui-host` GPUI workspace (same lock, same patched GPUI): every cargo command
+# runs from `crates/loof-gpui-host` with `--workspace` (or `-p loof-settings`).
+[package]
+name = "loof-settings"
+version = "0.2.0"
+edition = "2024"
+publish = false
+workspace = "../loof-gpui-host"
+
+
+# The product executable is named after the public product; the crate keeps its name.
+[[bin]]
+name = "gloof-settings"
+path = "src/main.rs"
+
+[dependencies]
+gpui = { version = "=0.2.2", default-features = false, features = ["windows-manifest"] }
+loof-gpui-kit = { path = "../loof-gpui-kit" }
+loof-ipc = { path = "../loof-ipc" }
+loof-profile = { path = "../loof-profile" }
+# The performance recipe measures the gloof processes with the core's sampler (one
+# `NtQuerySystemInformation` call per snapshot); same `windows` 0.62 as this crate.
+loof-winsys = { path = "../loof-winsys" }
+# Gates page: list rows read by the Settings model; the compiled registry is the
+# fallback when the core cannot be reached.
+loof-settings-model = { path = "../loof-settings-model" }
+loof-registry = { path = "../loof-registry", features = ["json"] }
+# Brand drawings of the Start and system menu buttons, shared with the host: the Artwork grid
+# shows the same glyphs as the Bar and the Dock.
+loof-style = { path = "../loof-style" }
+# The icon modal of a module searches every icon of the embedded catalogues.
+loof-icons = { path = "../loof-icons" }
+# The main colors of the wallpaper, offered under `Accent color`: the palette
+# extractor, pure and without dependency.
+loof-color = { path = "../loof-color" }
+# Decodes the wallpaper file (PNG, JPEG, WebP) before the extractor reads it; the version and the
+# codecs GPUI already builds, so no crate is added to the graph.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+futures = "0.3"
+# Decodes the cached application icons of "Manage applications" before reducing them; the host's
+# version, already in the graph.
+png = "=0.18.1"
+# The window's HWND for the automated trial (real Win32 messages); same version as the host.
+raw-window-handle = "0.6"
+log = "0.4"
+serde_json = "1"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# `IIterable` of the files Windows' Share panel takes, with the version `windows` 0.62 uses.
+windows-collections = "0.3"
+windows = { version = "0.62", features = [
+    # Windows' Share panel with the saved crash report attached.
+    "ApplicationModel_DataTransfer",
+    "Storage",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_DirectComposition",
+    # DWMWA_EXTENDED_FRAME_BOUNDS: the visible rectangle of the Dock the performance recipe aims at.
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    # Uninstall verdict: `IShellLinkW::GetPath` reads where `Startup\gloof.lnk` leads.
+    "Win32_Storage_FileSystem",
+    # Uninstall: CoTaskMemFree (Programs folder), Apps & Features key,
+    # Start menu folder.
+    "Win32_System_Com",
+    # WM_COPYDATA: a second instance asks the running one for a mode (`control`).
+    "Win32_System_DataExchange",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    # GetSystemPowerStatus: ac or battery in the performance journal.
+    "Win32_System_Power",
+    "Win32_System_Threading",
+    # GetModuleHandleW: the class of the recipe's black full-screen window.
+    "Win32_System_LibraryLoader",
+    # GetDpiForMonitor: the scale of each screen in the performance journal.
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_Ime",
+    # RegisterHotKey (Esc stops the recipe), GetLastInputInfo (a user input marks a phase) and
+    # GetAsyncKeyState, for the performance recipe.
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# Executable icon: already in the GPUI graph (GPUI's manifest), same version.
+[build-dependencies]
+embed-resource = "3.0"

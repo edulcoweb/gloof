@@ -1,0 +1,137 @@
+format = 3
+id = "gloof-systray-organic-drag"
+name = "Bar systray drag motion"
+version = "1.2.0"
+author = "gloof"
+description = "Reordering the Bar's systray: a moving slot, a guided drop flight and a landing bounce."
+targets = ["bar"]
+zones = ["module.systray.drag"]
+related_modules = ["systray"]
+module_hooks = ["systray.drag"]
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[parameters.pickup_scale]
+kind = "number"
+default = 1.22
+min = 1.0
+max = 1.6
+step = 0.01
+
+# `source_opacity` has no registry id of its own: nothing in the GPUI host reads it (confirmed —
+# `--gloof-effect-systray-drag-source-opacity` only ever appeared inside `effect.css`'s
+# `[data-module-type="systray"] .tray.drag-source { opacity: ... }`, a selector `css::extract`
+# never matched). Kept as an editable parameter (Settings can still store a value for it),
+# just without a `[values]` entry — there is nothing for it to write to.
+[parameters.source_opacity]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.05
+
+[parameters.ghost_background]
+kind = "color"
+default = "var(--chip, rgba(255,255,255,.055))"
+
+[parameters.ghost_radius]
+kind = "radius"
+default = "6px"
+min = 0.0
+max = 20.0
+step = 1.0
+
+[parameters.lift_duration_ms]
+kind = "number"
+default = 140.0
+min = 0.0
+max = 600.0
+step = 10.0
+
+[parameters.drop_duration_ms]
+kind = "number"
+default = 160.0
+min = 0.0
+max = 600.0
+step = 10.0
+
+[parameters.drop_arc]
+kind = "length"
+default = "6px"
+min = 0.0
+max = 32.0
+step = 1.0
+
+[parameters.neighbor_duration_ms]
+kind = "number"
+default = 150.0
+min = 0.0
+max = 600.0
+step = 10.0
+
+[parameters.landing_duration_ms]
+kind = "number"
+default = 220.0
+min = 0.0
+max = 800.0
+step = 10.0
+
+[parameters.landing_bounce_scale]
+kind = "number"
+default = 1.16
+min = 1.0
+max = 1.6
+step = 0.01
+
+[parameters.landing_glow_color]
+kind = "color"
+default = "var(--primary-motion, #c887d3)"
+
+[parameters.landing_glow]
+kind = "blur"
+default = "10px"
+min = 0.0
+max = 30.0
+step = 1.0
+
+[parameters.indicator_color]
+kind = "color"
+default = "var(--primary-motion, #c887d3)"
+
+[parameters.indicator_glow]
+kind = "blur"
+default = "6px"
+min = 0.0
+max = 20.0
+step = 1.0
+
+[parameters.insertion_duration_ms]
+kind = "number"
+default = 120.0
+min = 0.0
+max = 600.0
+step = 10.0
+
+# Like `dock-attention`, this Effect's own `effects.systray-drag.*` registry ids are
+# what the GPUI host reads directly (`crates/loof-gpui-host/src/systray.rs::DragMotion::from_style`)
+# — no generic neutral-base hook of its own. Each `[values]` entry targets that same id. The old
+# `effect.css` was entirely `[data-*]`-scoped (drag source, ghost, indicator, `@keyframes`) — never a
+# root-scope custom property `css::extract` would have read — dropped here, not
+# translated.
+[values]
+"effects.systray-drag.pickup-scale" = "{effects.systray-drag.pickup_scale}"
+"effects.systray-drag.ghost-background" = "{effects.systray-drag.ghost_background}"
+"effects.systray-drag.ghost-radius" = "{effects.systray-drag.ghost_radius}"
+"effects.systray-drag.lift-duration-ms" = "{effects.systray-drag.lift_duration_ms}"
+"effects.systray-drag.drop-duration-ms" = "{effects.systray-drag.drop_duration_ms}"
+"effects.systray-drag.drop-arc" = "{effects.systray-drag.drop_arc}"
+"effects.systray-drag.neighbor-duration-ms" = "{effects.systray-drag.neighbor_duration_ms}"
+"effects.systray-drag.landing-duration-ms" = "{effects.systray-drag.landing_duration_ms}"
+"effects.systray-drag.landing-bounce-scale" = "{effects.systray-drag.landing_bounce_scale}"
+"effects.systray-drag.landing-glow-color" = "{effects.systray-drag.landing_glow_color}"
+"effects.systray-drag.landing-glow" = "{effects.systray-drag.landing_glow}"
+"effects.systray-drag.indicator-color" = "{effects.systray-drag.indicator_color}"
+"effects.systray-drag.indicator-glow" = "{effects.systray-drag.indicator_glow}"
+"effects.systray-drag.insertion-duration-ms" = "{effects.systray-drag.insertion_duration_ms}"

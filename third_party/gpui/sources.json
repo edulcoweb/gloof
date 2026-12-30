@@ -1,0 +1,38 @@
+[
+  {
+    "name": "gpui",
+    "version": "0.2.2",
+    "sha256": "979b45cfa6ec723b6f42330915a1b3769b930d02b2d505f9697f8ca602bee707",
+    "url": "https://static.crates.io/crates/gpui/gpui-0.2.2.crate"
+  },
+  {
+    "name": "gpui_util",
+    "version": "0.2.2",
+    "sha256": "68faea25903ae524de9af83990b9aa51bcbc8dd085929ac0aea7fd41905e05c3",
+    "url": "https://static.crates.io/crates/gpui_util/gpui_util-0.2.2.crate"
+  },
+  {
+    "name": "gpui_http_client",
+    "version": "0.2.2",
+    "sha256": "23822b0a6d2c5e6a42507980a0ab3848610ea908942c8ef98187f646f690335e",
+    "url": "https://static.crates.io/crates/gpui_http_client/gpui_http_client-0.2.2.crate"
+  },
+  {
+    "name": "metal",
+    "version": "0.29.0",
+    "sha256": "7ecfd3296f8c56b7c1f6fbac3c71cefa9d78ce009850c45000015f206dc7fa21",
+    "url": "https://static.crates.io/crates/metal/metal-0.29.0.crate"
+  },
+  {
+    "name": "pulp",
+    "version": "0.22.3",
+    "sha256": "046aa45b989642ec2e4717c8e72d677b13edd831a4d3b6cf37d9a3e54912496a",
+    "url": "https://static.crates.io/crates/pulp/pulp-0.22.3.crate"
+  },
+  {
+    "name": "rav1e",
+    "version": "0.8.1",
+    "sha256": "43b6dd56e85d9483277cde964fd1bdb0428de4fec5ebba7540995639a21cb32b",
+    "url": "https://static.crates.io/crates/rav1e/rav1e-0.8.1.crate"
+  }
+]

@@ -1,0 +1,17 @@
+# loof-icons -- the free icon packs (Lucide, Phosphor, Fluent) as embedded catalogues, their
+# search index and the standalone SVG of one icon by key. Pure: no GPUI, no I/O.
+# The catalogues are generated text (`catalog/*.txt`, see scripts/icon-catalog.mjs), deflated by
+# build.rs into OUT_DIR and inflated lazily, once per pack per process.
+[package]
+name = "loof-icons"
+publish = false
+version.workspace = true
+edition = "2024"
+build = "build.rs"
+
+# Already in the lock (0.8.9 in both the product and the GPUI locks): no new package.
+[dependencies]
+miniz_oxide = "0.8.9"
+
+[build-dependencies]
+miniz_oxide = "0.8.9"

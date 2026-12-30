@@ -1,0 +1,19 @@
+format = 10
+id = "compact-dock"
+name = "Compact dock"
+version = "1.0.0"
+kind = "layer"
+author = "gloof"
+description = "A tighter Dock: smaller icons, narrower gaps and a slimmer frame."
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[values]
+"dock.frame.padding.bottom" = "2px"
+"dock.frame.padding.left" = "8px"
+"dock.frame.padding.right" = "8px"
+"dock.frame.padding.top" = "2px"
+"dock.items.gap" = "8px"
+"dock.items.icon-size" = "28px"

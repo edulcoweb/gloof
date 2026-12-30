@@ -1,0 +1,15 @@
+format = 15
+id = "inherited-from-the-shell"
+name = "Inherited from the Shell"
+version = "1.0.0"
+kind = "base"
+author = "gloof"
+description = "A Shell layer opacity inherited by every object, one object with its own."
+
+[values]
+"shell.background.opacity" = "0.4"
+"shell.background.color" = "color-mix(in srgb, {palette.plane.bg} 80%, transparent)"
+"dock.background.opacity" = "0.8"
+"surfaces.panel.background.opacity" = "{shell.background.opacity}"
+"launcher.background.color" = "#ffffff"
+"shell.background.grain.opacity" = "0.25"

@@ -1,0 +1,34 @@
+format = 2
+id = "system-health-compact"
+name = "System health compact"
+version = "1.2.0"
+author = "gloof lab"
+description = "CPU, memory and network activity in one compact Status bar module."
+surfaces = ["bar"]
+topics = ["cpu", "ram", "net"]
+view = "view.js"
+worker = "worker.js"
+styles = "module.css"
+illustration = "illustration.svg"
+
+[options.show-network]
+kind = "boolean"
+label = "Network activity"
+description = "Show current download and upload activity next to CPU and memory."
+default = true
+
+[options.network-mode]
+kind = "enum"
+label = "Network detail"
+description = "Choose which network direction is shown when network activity is enabled."
+default = "both"
+values = ["both", "download", "upload"]
+
+[options.warning-threshold]
+kind = "integer"
+label = "High usage threshold"
+description = "Highlight CPU or memory when its usage reaches this percentage."
+default = 80
+minimum = 50
+maximum = 100
+step = 5

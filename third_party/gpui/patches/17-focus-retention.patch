@@ -1,0 +1,11 @@
+--- a/vendor/gpui-0.2.2/src/window.rs
++++ b/vendor/gpui-0.2.2/src/window.rs
+@@ -771,7 +771,7 @@
+         retained.hitboxes = self.hitboxes.clone();
+         retained.window_control_hitboxes = self.window_control_hitboxes.clone();
+         retained.cursor_styles = self.cursor_styles.clone();
+-        retained.tab_stops = self.tab_stops.clone();
++        // Historical tab stops are weak and stored separately in InputScene.
+         retained
+     }
+ 

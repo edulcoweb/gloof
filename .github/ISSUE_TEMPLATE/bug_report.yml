@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in gloof does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what happened, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: gloof version
+      description: Settings › System › About.
+      placeholder: 0.1.0-beta.10
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 25H2
+    validations:
+      required: true
+  - type: input
+    id: screens
+    attributes:
+      label: Screens
+      description: How many, with their resolution and scale.
+      placeholder: 2 screens, 2560x1440 at 125 % and 1920x1080 at 100 %
+  - type: textarea
+    id: report
+    attributes:
+      label: Crash report or logs
+      description: Read them before you paste them, this issue is public.
+      render: text
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues, and this one is about a single problem.
+          required: true

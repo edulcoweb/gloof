@@ -1,0 +1,94 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/events.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/events.rs
+@@ -1194,7 +1194,13 @@ impl WindowsWindowInner {
+ 
+     #[inline]
+     fn draw_window(&self, handle: HWND, force_render: bool) -> Option<isize> {
+-        let mut request_frame = self.state.borrow_mut().callbacks.request_frame.take()?;
++        // loof: the round of the vsync thread no longer waits for this window. Its frame
++        // callback out (a draw under way further up the stack), the frame is asked for again.
++        FRAME_DEMAND.drawn(handle.0 as isize);
++        let Some(mut request_frame) = self.state.borrow_mut().callbacks.request_frame.take() else {
++            FRAME_DEMAND.request(handle.0 as isize);
++            return None;
++        };
+ 
+         // Every frame request rebuilds a scene and refills its textures.
+         // The first draw after it can therefore leave the device-loss guard,
+--- a/vendor/gpui-0.2.2/src/platform/windows/platform.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/platform.rs
+@@ -267,7 +267,14 @@ impl WindowsPlatform {
+                         break;
+                     };
+                     let known = all_windows.read();
+-                    for hwnd in FRAME_DEMAND.take() {
++                    // loof: a round at a time, so that every window that asked draws.
++                    let shown = |hwnd: isize| {
++                        known.iter().any(|known| {
++                            known.as_raw().0 as isize == hwnd
++                                && unsafe { IsWindowVisible(known.as_raw()) }.as_bool()
++                        })
++                    };
++                    for hwnd in FRAME_DEMAND.next_round(shown) {
+                         if let Some(hwnd) = known.iter().find(|known| known.as_raw().0 as isize == hwnd) {
+                             unsafe {
+                                 let _ = RedrawWindow(Some(hwnd.as_raw()), None, None, RDW_INVALIDATE);
+--- a/vendor/gpui-0.2.2/src/platform/windows/vsync.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/vsync.rs
+@@ -28,13 +28,20 @@ const DEFAULT_VSYNC_INTERVAL: Duration = Duration::from_micros(16_666); // ~60Hz
+ pub(crate) struct FrameDemand {
+     wanted: Mutex<Vec<isize>>,
+     signal: Condvar,
++    /// loof: the windows of the current round not drawn yet, and when it began.
++    round: Mutex<(Vec<isize>, Option<Instant>)>,
+ }
+ 
+ pub(crate) static FRAME_DEMAND: FrameDemand = FrameDemand {
+     wanted: Mutex::new(Vec::new()),
+     signal: Condvar::new(),
++    round: Mutex::new((Vec::new(), None)),
+ };
+ 
++/// loof: longest wait for the windows of a round. A window invalidated that never gets its
++/// `WM_PAINT` (hidden in between) does not hold the others back longer than this.
++const ROUND_LIMIT: Duration = Duration::from_millis(250);
++
+ impl FrameDemand {
+     /// The window `hwnd` waits for a frame at the next vsync.
+     pub(crate) fn request(&self, hwnd: isize) {
+@@ -59,6 +66,35 @@ impl FrameDemand {
+     pub(crate) fn take(&self) -> Vec<isize> {
+         std::mem::take(&mut *self.wanted.lock().unwrap_or_else(|poison| poison.into_inner()))
+     }
++
++    /// loof: the windows to invalidate for this vsync, as a round. Windows hands out
++    /// `WM_PAINT` to the first invalid window it finds, so a UI thread that cannot draw every
++    /// window at every vsync kept drawing the same ones, and the others froze. As long as a window
++    /// of the last round has not drawn, no new round begins: the windows that asked meanwhile wait
++    /// for it, and each window draws once per round. `waited` says which windows the round waits
++    /// for (shown ones: a hidden window gets no `WM_PAINT`).
++    pub(crate) fn next_round(&self, waited: impl Fn(isize) -> bool) -> Vec<isize> {
++        let mut round = self.round.lock().unwrap_or_else(|poison| poison.into_inner());
++        round.0.retain(|hwnd| waited(*hwnd));
++        let open = !round.0.is_empty()
++            && round.1.is_some_and(|began| began.elapsed() < ROUND_LIMIT);
++        if open {
++            return Vec::new();
++        }
++        let windows = self.take();
++        round.0 = windows.iter().copied().filter(|hwnd| waited(*hwnd)).collect();
++        round.1 = Some(Instant::now());
++        windows
++    }
++
++    /// loof: the window `hwnd` draws: the round no longer waits for it.
++    pub(crate) fn drawn(&self, hwnd: isize) {
++        self.round
++            .lock()
++            .unwrap_or_else(|poison| poison.into_inner())
++            .0
++            .retain(|waiting| *waiting != hwnd);
++    }
+ }
+ 
+ pub(crate) struct VSyncProvider {

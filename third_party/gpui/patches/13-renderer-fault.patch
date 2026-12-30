@@ -1,0 +1,15 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
+@@ -281,6 +281,12 @@
+     }
+ 
+     pub(crate) fn draw(&mut self, scene: &Scene) -> Result<()> {
++        if self.direct_composition.as_ref().is_some_and(|c| c.session.take_renderer_loss()) {
++            // Isolated diagnostic: new D3D objects for this renderer, no driver reset.
++            // The real cycle below keeps the session and the capture generation.
++            let replacement = DirectXDevices::new().context("Bridge renderer fault injection")?;
++            self.handle_device_lost(&replacement);
++        }
+         self.pre_draw()?;
+         for batch in scene.batches() {
+             match batch {

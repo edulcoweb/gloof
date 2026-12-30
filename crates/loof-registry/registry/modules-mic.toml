@@ -1,0 +1,160 @@
+# The Microphone Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.mic"
+label = "Microphone"
+facet = "modules"
+description = "Input level and mute state of the default microphone. Click to mute it or pick another input."
+applies_to = "bar"
+
+[[param]]
+id = "modules.mic.click"
+kind = "enum"
+values = ["mute", "flyout"]
+value_labels = { mute = "Mute", flyout = "Details" }
+value_descriptions = { mute = "Mute or unmute the microphone; a right click shows the details", flyout = "Show the level, a live meter and the list of microphones" }
+default = "mute"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Microphone module does: mute or unmute the microphone, or show its details. With Mute, a right click shows the details."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.mic.wheel"
+kind = "enum"
+values = ["level", "none"]
+value_labels = { level = "Level", none = "Nothing" }
+value_descriptions = { level = "Each notch of the wheel changes the microphone level by 2 percent", none = "The wheel does nothing over the module" }
+default = "level"
+level = "simple"
+document = "config"
+label = "Wheel"
+description = "What the mouse wheel does over the Microphone module: change the microphone level by 2 percent per notch, or nothing."
+key = "wheel"
+live = true
+
+[[param]]
+id = "modules.mic.value-display"
+kind = "enum"
+values = ["none", "percentage", "vertical_gauge", "radial_gauge"]
+value_labels = { none = "Icon only", percentage = "Percentage", vertical_gauge = "Vertical gauge", radial_gauge = "Circular gauge" }
+value_descriptions = { none = "Only the microphone icon, struck through while muted", percentage = "The level as a number", vertical_gauge = "A gauge that fills from the bottom", radial_gauge = "A circular gauge" }
+default = "none"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the microphone level is shown next to the microphone icon. Turn the mouse wheel over the module to change it."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.mic.show"
+kind = "enum"
+values = ["always", "muted"]
+value_labels = { always = "Always", muted = "While muted" }
+value_descriptions = { always = "Whenever there is a microphone", muted = "Only while the microphone is muted, as a reminder" }
+default = "always"
+level = "simple"
+document = "config"
+label = "Show"
+description = "When the Microphone module is visible: whenever there is a microphone, or only while it is muted. Without a microphone it stays hidden."
+key = "show"
+live = true
+
+[[param]]
+id = "modules.mic.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.mic.flyout.level ──
+# The live meter of the Flyout: the peak of the default input while the Flyout is open.
+[[node]]
+id = "modules.mic.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.mic.flyout.level"
+label = "Level meter"
+facet = "content"
+
+[[param]]
+id = "modules.mic.flyout.level.height"
+kind = "length"
+default = "4px"
+min = 0
+max = 12
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Thickness of the live input meter under the level slider."
+aliases = []
+consumers = ["popup"]
+
+[[param]]
+id = "modules.mic.flyout.level.radius"
+kind = "length"
+default = "{shape.radius-pill}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the live input meter and of its fill."
+aliases = []
+consumers = ["popup"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-lg", "shape.radius-pill"]
+
+[[node]]
+id = "modules.mic.flyout.level.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.mic.flyout.level.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.text.default} 22%, transparent)"
+level = "simple"
+document = "theme"
+label = "Track color"
+description = "Track of the live input meter. Its transparency is part of the color."
+aliases = []
+consumers = ["popup"]
+references = ["palette.text.default", "palette.text.strong", "palette.primary.500", "palette.plane.raised"]
+
+[[node]]
+id = "modules.mic.flyout.level.fill"
+label = "Fill"
+facet = "background"
+
+[[node]]
+id = "modules.mic.flyout.level.fill.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.mic.flyout.level.fill.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.text.default} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Fill color"
+description = "The live peak level drawn on the meter. Its transparency is part of the color."
+aliases = []
+consumers = ["popup"]
+references = ["palette.text.default", "palette.text.strong", "palette.primary.500", "palette.feedback.ok"]

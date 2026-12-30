@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t d">
+  <title id="t">gloof — icon tile</title>
+  <desc id="d">The compact monogram on a rounded tile (favicon, .ico, lists of applications). Ratios (S = side): tile rx 0.2 S, raised background and subtle border; 0.3 S between the centers of the eyes; solid eye rx 0.1 S / ry 0.1225 S (5:6); ring rx 0.0925 S / ry 0.1125 S, stroke 0.045 S. The vertical ovals hold at 16 px; below, a circle may replace them.</desc>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="12.8" fill="var(--raised, #14161c)" stroke="var(--border-subtle, #23252e)"/>
+  <ellipse cx="22.4" cy="32" rx="6.4" ry="7.84" fill="var(--primary-500, #b853ca)"/>
+  <ellipse cx="41.6" cy="32" rx="5.92" ry="7.2" fill="none" stroke="var(--text-strong, #eceef2)" stroke-width="2.88"/>
+</svg>

@@ -1,0 +1,721 @@
+# The Launcher's look (the keyboard search box): what it draws, one node per part. The Launcher
+# borrows the Flyout card, or the Overlay when it is fullscreen, so its frame and its background
+# follow that surface until a Theme sets them. Its options (shortcut, presentation, width) are in
+# config.toml, with the node `launcher`. Items serve the list of results and the tiles of the grid.
+
+schema = 1
+domain = "launcher"
+
+# ── launcher.background ──
+[[node]]
+id = "launcher.background"
+label = "Background"
+facet = "background"
+summary = ["launcher.background.color"]
+
+[[param]]
+id = "launcher.background.color"
+kind = "color"
+default = "{surfaces.flyout.background.color}"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Background color of the Launcher."
+consumers = ["popup"]
+references = ["surfaces.flyout.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour"]
+
+# ── launcher.frame ──
+[[node]]
+id = "launcher.frame"
+label = "Frame"
+facet = "frame"
+summary = ["launcher.frame.radius", "launcher.frame.padding.top", "launcher.frame.border.color", "launcher.frame.border.width.top"]
+
+[[param]]
+id = "launcher.frame.radius"
+kind = "length"
+default = "{surfaces.flyout.frame.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the Launcher's corners are."
+consumers = ["popup"]
+references = ["surfaces.flyout.frame.radius", "shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+[[node]]
+id = "launcher.frame.padding"
+label = "Padding"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "launcher.frame.padding.top"
+kind = "length"
+default = "8px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Space between the top edge of the Launcher card and what it holds. The fullscreen Launcher has no card."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.frame.padding.right"
+kind = "length"
+default = "8px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Space between the right edge of the Launcher card and what it holds. The fullscreen Launcher has no card."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.frame.padding.bottom"
+kind = "length"
+default = "8px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Space between the bottom edge of the Launcher card and what it holds. The fullscreen Launcher has no card."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.frame.padding.left"
+kind = "length"
+default = "8px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Space between the left edge of the Launcher card and what it holds. The fullscreen Launcher has no card."
+consumers = ["popup"]
+
+# ── launcher.frame.border ──
+[[node]]
+id = "launcher.frame.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "launcher.frame.border.color"
+kind = "color"
+default = "{surfaces.flyout.frame.border.color}"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the Launcher's border."
+consumers = ["popup"]
+references = ["surfaces.flyout.frame.border.color", "palette.primary.500", "palette.primary.300", "palette.border.default", "palette.border.subtle"]
+
+[[node]]
+id = "launcher.frame.border.width"
+label = "Border width"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "launcher.frame.border.width.top"
+kind = "length"
+default = "{surfaces.flyout.frame.border.width.top}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Thickness of the Launcher's border along its top edge."
+consumers = ["popup"]
+references = ["surfaces.flyout.frame.border.width.top", "material.border.width"]
+
+[[param]]
+id = "launcher.frame.border.width.right"
+kind = "length"
+default = "{surfaces.flyout.frame.border.width.right}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Thickness of the Launcher's border along its right edge."
+consumers = ["popup"]
+references = ["surfaces.flyout.frame.border.width.right", "material.border.width"]
+
+[[param]]
+id = "launcher.frame.border.width.bottom"
+kind = "length"
+default = "{surfaces.flyout.frame.border.width.bottom}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Thickness of the Launcher's border along its bottom edge."
+consumers = ["popup"]
+references = ["surfaces.flyout.frame.border.width.bottom", "material.border.width"]
+
+[[param]]
+id = "launcher.frame.border.width.left"
+kind = "length"
+default = "{surfaces.flyout.frame.border.width.left}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Thickness of the Launcher's border along its left edge."
+consumers = ["popup"]
+references = ["surfaces.flyout.frame.border.width.left", "material.border.width"]
+
+# ── launcher.field ──
+[[node]]
+id = "launcher.field"
+label = "Search field"
+facet = "content"
+summary = ["launcher.field.height", "launcher.field.text-size", "launcher.field.text-color", "launcher.field.placeholder-color", "launcher.field.icon-color", "launcher.field.padding", "launcher.field.gap"]
+search_terms = ["input", "search box", "query"]
+
+[[param]]
+id = "launcher.field.height"
+kind = "length"
+default = "48px"
+min = 24
+max = 96
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the search field."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.field.padding"
+kind = "length"
+default = "12px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding"
+description = "Space between the edges of the Launcher and the magnifier or the text of the search field."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.field.gap"
+kind = "length"
+default = "12px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Gap"
+description = "Space between the magnifier and the text of the search field."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.field.text-size"
+kind = "length"
+default = "16px"
+min = 8
+max = 48
+step = 1
+level = "simple"
+document = "theme"
+label = "Text size"
+description = "Size of the text you type in the search field."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.field.text-color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the text you type in the search field."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "launcher.field.placeholder-color"
+kind = "color"
+default = "{palette.semantic.text-muted}"
+level = "simple"
+document = "theme"
+label = "Placeholder color"
+description = "Color of the hint shown while the search field is empty."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "launcher.field.caret-color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "advanced"
+document = "theme"
+label = "Caret color"
+description = "The color of the blinking line where you type in the Launcher's search field."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "launcher.field.selection-color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 40%, transparent)"
+level = "advanced"
+document = "theme"
+label = "Selection color"
+description = "The color behind the text you select in the Launcher's search field."
+consumers = ["popup"]
+references = ["palette.primary.500", "palette.primary.300", "palette.border.default", "palette.border.subtle"]
+
+[[param]]
+id = "launcher.field.icon-size"
+kind = "length"
+default = "16px"
+min = 8
+max = 48
+step = 1
+level = "advanced"
+document = "theme"
+label = "Icon size"
+description = "The size of the magnifier icon at the start of the Launcher's search field."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.field.icon-color"
+kind = "color"
+default = "{palette.semantic.text-muted}"
+level = "simple"
+document = "theme"
+label = "Icon color"
+description = "Color of the magnifier before the search field."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+# ── launcher.divider ──
+[[node]]
+id = "launcher.divider"
+label = "Divider"
+facet = "frame"
+summary = ["launcher.divider.color", "launcher.divider.size", "launcher.divider.gap"]
+
+[[param]]
+id = "launcher.divider.size"
+kind = "length"
+default = "1px"
+min = 0
+max = 8
+step = 1
+level = "simple"
+document = "theme"
+label = "Thickness"
+description = "Thickness of the line between the search field and the list."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.divider.gap"
+kind = "length"
+default = "4px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Gap"
+description = "Space between that line and the list below it."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.divider.inset"
+kind = "length"
+default = "4px"
+min = 0
+max = 64
+step = 1
+level = "advanced"
+document = "theme"
+label = "Inset"
+description = "How far the line under the search field stops short of each side of the Launcher."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.divider.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 10%, transparent)"
+level = "simple"
+document = "theme"
+label = "Color"
+description = "Color of the line between the search field and the list."
+consumers = ["popup"]
+references = ["palette.border.subtle", "palette.border.default", "palette.semantic.text"]
+
+# ── launcher.sections ──
+[[node]]
+id = "launcher.sections"
+label = "Section titles"
+facet = "content"
+summary = ["launcher.sections.text-color", "launcher.sections.text-size", "launcher.sections.height", "launcher.sections.padding", "launcher.sections.gap"]
+search_terms = ["captions", "headings", "recent", "favorites"]
+
+[[param]]
+id = "launcher.sections.height"
+kind = "length"
+default = "32px"
+min = 16
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the title of a section, such as Recent or Favorites, with the space below its text."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.sections.padding"
+kind = "length"
+default = "12px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding"
+description = "Space between the edge of the Launcher and the title of a section."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.sections.gap"
+kind = "length"
+default = "4px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Gap"
+description = "Space between the title of a section and the tiles below it."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.sections.text-size"
+kind = "length"
+default = "10px"
+min = 8
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Text size"
+description = "Size of the title of a section."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.sections.text-color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text-muted} 72%, transparent)"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the title of a section."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+# ── launcher.items ──
+[[node]]
+id = "launcher.items"
+label = "Items"
+facet = "content"
+summary = ["launcher.items.radius", "launcher.items.height", "launcher.items.padding", "launcher.items.gap", "launcher.items.icon-size", "launcher.items.title-color", "launcher.items.detail-color", "launcher.items.background-color"]
+states = [{ id = "hover", label = "Hover", phrase = "On Hover, an item takes the hover fill", summary = ["launcher.items.hover-background"] }, { id = "selected", label = "Selected", phrase = "When Selected, an item takes the selection fill, outline and title color", summary = ["launcher.items.selected-background", "launcher.items.selected-border", "launcher.items.selected-title-color"] }]
+search_terms = ["rows", "results", "entries", "applications"]
+
+[[param]]
+id = "launcher.items.radius"
+kind = "length"
+default = "{shape.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of an item, a line of results or a tile."
+consumers = ["popup"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+[[param]]
+id = "launcher.items.height"
+kind = "length"
+default = "40px"
+min = 24
+max = 96
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of a line of results."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.items.padding"
+kind = "length"
+default = "12px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding"
+description = "Space between the edge of a line of results and its icon or its type."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.items.gap"
+kind = "length"
+default = "12px"
+min = 0
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Gap"
+description = "Space between the icon and the name in a line of results."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.items.icon-size"
+kind = "length"
+default = "24px"
+min = 12
+max = 64
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon size"
+description = "Side of the icon of a line of results."
+consumers = ["popup"]
+search_terms = ["icons"]
+
+[[param]]
+id = "launcher.items.text-size"
+kind = "length"
+default = "13px"
+min = 8
+max = 32
+step = 1
+level = "advanced"
+document = "theme"
+label = "Text size"
+description = "The size of the name on each line of results in the Launcher."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.items.detail-size"
+kind = "length"
+default = "11px"
+min = 8
+max = 32
+step = 1
+level = "advanced"
+document = "theme"
+label = "Detail size"
+description = "The size of the small label on the selected result, such as Application or Command."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.items.border-width"
+kind = "length"
+default = "1px"
+min = 0
+max = 8
+step = 1
+level = "advanced"
+document = "theme"
+label = "Border width"
+description = "The thickness of the outline drawn around the selected result in the Launcher. 0 draws no outline."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.items.title-color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Title color"
+description = "Color of the name of an item."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "launcher.items.detail-color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Detail color"
+description = "Color of the type written on the selected line, Application or Command."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "launcher.items.background-color"
+kind = "color"
+default = "rgba(0, 0, 0, 0)"
+level = "simple"
+document = "theme"
+label = "Background"
+description = "Fill of an item at rest. Transparent by default."
+consumers = ["popup"]
+references = ["palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+
+[[param]]
+id = "launcher.items.hover-background"
+kind = "color"
+default = "color-mix(in srgb, {surfaces.flyout.items.background.color} 90%, {palette.semantic.text})"
+level = "simple"
+document = "theme"
+label = "Hover background"
+description = "Fill of an item under the pointer."
+consumers = ["popup"]
+references = ["surfaces.flyout.items.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+
+[[param]]
+id = "launcher.items.selected-background"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 16%, transparent)"
+level = "simple"
+document = "theme"
+label = "Selected background"
+description = "Fill of the selected item."
+consumers = ["popup"]
+references = ["palette.primary.500", "palette.primary.300", "palette.border.default", "palette.border.subtle"]
+
+[[param]]
+id = "launcher.items.selected-border"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 50%, transparent)"
+level = "simple"
+document = "theme"
+label = "Selected border"
+description = "Outline of the selected item."
+consumers = ["popup"]
+references = ["palette.primary.500", "palette.primary.300", "palette.border.default", "palette.border.subtle"]
+
+[[param]]
+id = "launcher.items.selected-title-color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "simple"
+document = "theme"
+label = "Selected title color"
+description = "Color of the name of the selected item."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+# ── launcher.tiles ──
+[[node]]
+id = "launcher.tiles"
+label = "Tiles"
+facet = "content"
+summary = ["launcher.tiles.height", "launcher.tiles.icon-size", "launcher.tiles.gap", "launcher.tiles.text-size", "launcher.tiles.padding", "launcher.tiles.icon-gap"]
+search_terms = ["grid", "empty state"]
+
+[[param]]
+id = "launcher.tiles.height"
+kind = "length"
+default = "72px"
+min = 40
+max = 160
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of a tile of the grid shown before you type."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.tiles.padding"
+kind = "length"
+default = "4px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding"
+description = "Space between the edge of a tile and its icon or its name."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.tiles.gap"
+kind = "length"
+default = "4px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Gap"
+description = "Space between two tiles, and under a row of tiles."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.tiles.icon-gap"
+kind = "length"
+default = "8px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon gap"
+description = "Space between the icon of a tile and its name."
+consumers = ["popup"]
+
+[[param]]
+id = "launcher.tiles.icon-size"
+kind = "length"
+default = "32px"
+min = 16
+max = 96
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon size"
+description = "Side of the icon of a tile."
+consumers = ["popup"]
+search_terms = ["icons"]
+
+[[param]]
+id = "launcher.tiles.text-size"
+kind = "length"
+default = "11px"
+min = 8
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Text size"
+description = "Size of the name of a tile."
+consumers = ["popup"]

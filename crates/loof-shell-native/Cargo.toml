@@ -1,0 +1,62 @@
+[package]
+name = "loof-shell-native"
+publish = false
+version.workspace = true
+edition = "2024"
+
+[dependencies]
+# The clock of the wind of Windy, shared with Settings, which plays it in its preview.
+loof-style = { path = "../loof-style" }
+windows-core = "0.62"
+windows-collections = "0.3"
+windows-numerics = "0.3.1"
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Foundation_Numerics",
+    "Graphics",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "System",
+    "UI",
+    "UI_Core",
+    "UI_Composition",
+    "UI_Composition_Desktop",
+    "Win32_Devices_Display",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Performance",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Composition",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Direct2D",
+    "Win32_System_WinRT_Graphics_Capture",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Wdk_System_SystemServices",
+] }
+
+[dev-dependencies]
+# Writes the pictures of the offscreen glass bench (`material_surface::glass_bench`).
+png = "=0.18.1"
+
+# Compiles the glass shader with the shell (`build.rs`): only a Windows host can.
+[target.'cfg(windows)'.build-dependencies]
+windows = { version = "0.62", features = ["Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D_Fxc"] }

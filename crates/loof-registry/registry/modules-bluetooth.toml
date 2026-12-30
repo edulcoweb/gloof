@@ -1,0 +1,141 @@
+# The Bluetooth Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.bluetooth"
+label = "Bluetooth"
+facet = "modules"
+description = "Bluetooth state and connected devices. Click to switch Bluetooth on or off and to see the paired devices with their battery."
+applies_to = "bar"
+
+[[param]]
+id = "modules.bluetooth.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Windows tool" }
+value_descriptions = { flyout = "Show the on/off switch, the paired devices with their battery, and a link to the Windows settings", tool = "Open the Windows Bluetooth & devices settings" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Bluetooth module opens: its details, or the Windows Bluetooth & devices settings. With the settings, a right click opens the details."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.bluetooth.show"
+kind = "enum"
+values = ["always", "connected"]
+value_labels = { always = "Always", connected = "When a device is connected" }
+value_descriptions = { always = "Whenever the computer has Bluetooth: off, on or connected", connected = "Only while a device is connected" }
+default = "always"
+level = "simple"
+document = "config"
+label = "Show"
+description = "When the module is visible. A computer without Bluetooth never shows it."
+key = "show"
+live = true
+
+[[param]]
+id = "modules.bluetooth.battery"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+label = "Battery"
+description = "Shows the lowest battery among the connected devices that report one. It turns to the warning color at 20% or less."
+key = "battery"
+live = true
+
+[[param]]
+id = "modules.bluetooth.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.bluetooth.chip.battery / modules.bluetooth.flyout.status-dot: the parts of this Module ──
+# The generic vocabulary (the chip's icon, value and label, the Flyout's rows, switch and action) is not
+# declared here: only what has no equivalent elsewhere, the battery glyph of the chip and the dot that
+# says a device is connected.
+[[node]]
+id = "modules.bluetooth.chip.battery"
+label = "Battery"
+facet = "content"
+
+[[param]]
+id = "modules.bluetooth.chip.battery.size"
+kind = "length"
+default = "15px"
+min = 8
+max = 32
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Size"
+description = "Side of the battery glyph of the Bluetooth chip."
+consumers = ["bar"]
+
+[[node]]
+id = "modules.bluetooth.chip.battery.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.bluetooth.chip.battery.text.color"
+kind = "color"
+default = "{palette.text.default}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the battery glyph of the Bluetooth chip. At 20% or less the glyph takes the warning color."
+consumers = ["bar"]
+references = ["palette.text.muted", "palette.text.default", "palette.text.strong", "palette.accent.on"]
+
+[[node]]
+id = "modules.bluetooth.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.bluetooth.flyout.status-dot"
+label = "Connected dot"
+facet = "content"
+
+[[param]]
+id = "modules.bluetooth.flyout.status-dot.size"
+kind = "length"
+default = "6px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Size"
+description = "Diameter of the dot before the state of a connected device in the Bluetooth Flyout."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.bluetooth.flyout.status-dot.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.bluetooth.flyout.status-dot.background.color"
+kind = "color"
+default = "{palette.feedback.ok}"
+level = "simple"
+document = "theme"
+label = "Fill color"
+description = "Color of the dot before the state of a connected device in the Bluetooth Flyout."
+consumers = ["popup"]
+references = ["palette.feedback.ok", "palette.semantic.text", "palette.primary.500"]

@@ -1,0 +1,174 @@
+format = 3
+id = "gloof-dock-organic-motion"
+name = "Dock organic motion"
+version = "1.1.0"
+author = "gloof"
+description = "Dock icons swell in a wave under the pointer and move with weight and spring when dragged, systray included."
+targets = ["dock"]
+zones = ["dock.icon.transform", "dock.icon.drag"]
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+# Dock magnification and Dock organic drag, merged into one Effect: two choices, Magnification
+# (the wave under the pointer, zone `dock.icon.transform`) and Drag (the reordering gesture, zone
+# `dock.icon.drag`), each of which may be `none`. `none` makes the host ignore the generic hooks the
+# Effect writes (`crates/loof-gpui-host/src/dock_theme.rs`), so that the Dock moves as it did without
+# the Effect that was; `magnification_scale` is the former Dock magnification's `magnification`.
+[parameters.magnification]
+kind = "choice"
+default = "wave"
+values = ["wave", "none"]
+labels = { wave = "Wave", none = "None" }
+
+[parameters.magnification_scale]
+kind = "number"
+default = 2.0
+min = 1.0
+max = 3.0
+step = 0.05
+
+[parameters.influence]
+kind = "length"
+default = "100px"
+min = 20.0
+max = 240.0
+step = 5.0
+
+# Whether the edge of the Dock background rises over the magnified icons so that they stay inside it. On by default: the owner validated that look on screen, and a Dock whose icons stand
+# out of its background is what this fixes. `edge_margin` is how far the edge stays above the icons,
+# `edge_smoothness` how round it is (a width in icon spacings).
+[parameters.edge_follow]
+kind = "boolean"
+default = true
+
+[parameters.edge_margin]
+kind = "length"
+default = "8px"
+min = 0.0
+max = 24.0
+step = 1.0
+
+[parameters.edge_smoothness]
+kind = "number"
+default = 0.9
+min = 0.3
+max = 2.0
+step = 0.05
+
+[parameters.drag]
+kind = "choice"
+default = "organic"
+values = ["organic", "none"]
+labels = { organic = "Organic", none = "None" }
+
+[parameters.pickup_scale]
+kind = "number"
+default = 2.0
+min = 1.0
+max = 3.0
+step = 0.05
+
+[parameters.rise]
+kind = "length"
+default = "12px"
+min = 0.0
+max = 40.0
+step = 1.0
+
+[parameters.spring]
+kind = "number"
+default = 0.18
+min = 0.05
+max = 0.5
+step = 0.01
+
+[parameters.momentum]
+kind = "number"
+default = 0.8
+min = 0.3
+max = 0.95
+step = 0.01
+
+[parameters.tilt]
+kind = "number"
+default = 0.7
+min = 0.0
+max = 2.0
+step = 0.05
+
+[parameters.tilt_limit]
+kind = "number"
+default = 20.0
+min = 0.0
+max = 45.0
+step = 1.0
+
+[parameters.relax_duration_ms]
+kind = "number"
+default = 160.0
+min = 0.0
+max = 500.0
+step = 10.0
+
+[parameters.neighbor_pop_duration_ms]
+kind = "number"
+default = 340.0
+min = 0.0
+max = 800.0
+step = 10.0
+
+# Grouping gesture: dwelling on the centre of another item while dragging forms a
+# group. These three tune its animation; the easing curve is this Effect's own literal choice.
+[parameters.group_dwell_ms]
+kind = "number"
+default = 350.0
+min = 100.0
+max = 1500.0
+step = 10.0
+
+[parameters.group_container_scale]
+kind = "number"
+default = 1.15
+min = 1.0
+max = 1.6
+step = 0.05
+
+[parameters.group_duration_ms]
+kind = "number"
+default = 260.0
+min = 0.0
+max = 800.0
+step = 10.0
+
+# Writes straight into the generic runtime hooks `dock.motion.wave.*`
+# and `dock.motion.drag.*` (loof-registry), no `--gloof-effect-*` intermediate variable, no
+# `effect.css`. The two choices target their own registry ids, which the host reads beside the hooks.
+# `organic-enabled` is this Effect's own constant (1, always on while it is active); the easing curves
+# were always its own literal choice (never tunable), carried over as-is. The historical
+# `.item.dragging .ic { filter: drop-shadow(...) }` rule is dropped: GPUI paints that silhouette
+# itself (see `dock.rs`'s own comments).
+[values]
+"effects.dock-organic-motion.magnification" = "{effects.dock-organic-motion.magnification}"
+"effects.dock-organic-motion.drag" = "{effects.dock-organic-motion.drag}"
+"dock.motion.wave.scale" = "{effects.dock-organic-motion.magnification_scale}"
+"dock.motion.wave.range" = "{effects.dock-organic-motion.influence}"
+"dock.motion.wave.follow" = "{effects.dock-organic-motion.edge_follow}"
+"dock.motion.wave.margin" = "{effects.dock-organic-motion.edge_margin}"
+"dock.motion.wave.smoothness" = "{effects.dock-organic-motion.edge_smoothness}"
+"dock.motion.drag.organic-enabled" = "1"
+"dock.motion.drag.lift" = "{effects.dock-organic-motion.pickup_scale}"
+"dock.motion.drag.rise" = "{effects.dock-organic-motion.rise}"
+"dock.motion.drag.spring" = "{effects.dock-organic-motion.spring}"
+"dock.motion.drag.damp" = "{effects.dock-organic-motion.momentum}"
+"dock.motion.drag.tilt" = "{effects.dock-organic-motion.tilt}"
+"dock.motion.drag.tilt-max" = "{effects.dock-organic-motion.tilt_limit}"
+"dock.motion.drag.relax.duration" = "calc({effects.dock-organic-motion.relax_duration_ms} * 1ms)"
+"dock.motion.drag.relax.easing" = "ease"
+"dock.motion.drag.pop.duration" = "calc({effects.dock-organic-motion.neighbor_pop_duration_ms} * 1ms)"
+"dock.motion.drag.pop.easing" = "cubic-bezier(.34, 1.56, .64, 1)"
+"dock.motion.drag.group.dwell" = "calc({effects.dock-organic-motion.group_dwell_ms} * 1ms)"
+"dock.motion.drag.group.scale" = "{effects.dock-organic-motion.group_container_scale}"
+"dock.motion.drag.group.duration" = "calc({effects.dock-organic-motion.group_duration_ms} * 1ms)"
+"dock.motion.drag.group.easing" = "cubic-bezier(.2, 1.1, .3, 1)"

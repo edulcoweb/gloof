@@ -1,0 +1,1521 @@
+# Modules registry: the base every module type inherits from (All modules, with the chip part), Separator, application icons and Tray. Its own display root.
+
+schema = 1
+domain = "modules"
+
+# ── modules ──
+[[node]]
+id = "modules"
+label = "Modules"
+facet = "activation"
+parent = "modules"
+
+# ── modules.common ──
+# Not a module type: the reserved base every type inherits from (a value set here applies to every
+# module that does not set its own). No `description`, so it is no Module catalog entry. Its facet
+# (`activation`) sorts it before the module types, which are all `modules`. It carries two families:
+# the shape and hover of a single-control Module (`radius`, `padding`, `hover`, which the Bar
+# and the Dock override under `<object>.modules.common`), and the `chip` part, which
+# every chip-bearing type inherits as `modules.<type>.chip`. Inside a chip, the chip's own radius
+# and padding apply.
+[[node]]
+id = "modules.common"
+label = "All modules"
+facet = "activation"
+# The lines of `Shared by all modules`. The chip is a part of its own (`Chip`, in a Status
+# bar), and `padding.right` stands for both sides: the funnel sets them together on one line.
+summary = ["modules.common.radius", "modules.common.padding.right", "modules.common.hover.color"]
+search_terms = ["every module", "widgets"]
+
+[[param]]
+id = "modules.common.radius"
+kind = "length"
+default = "{shape.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded a single-button module is, such as the clock, Start, the System menu or a gauge. The pointer highlight takes this shape. Inside a chip, the chip's corners apply instead."
+aliases = ["--module-radius"]
+consumers = []
+references = ["shape.radius-sm", "shape.radius", "shape.radius-lg", "shape.radius-pill"]
+objects = ["bar", "dock"]
+
+# ── modules.common.padding ──
+[[node]]
+id = "modules.common.padding"
+label = "Padding"
+facet = "frame"
+
+[[param]]
+id = "modules.common.padding.right"
+kind = "length"
+default = "{shape.spacing.2}"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding right"
+description = "Space after the content of a single-button module, inside its pointer highlight (below it on a side Dock). Inside a chip, the chip's padding applies instead."
+aliases = ["--module-padding-right"]
+consumers = []
+references = ["shape.spacing.1", "shape.spacing.2", "shape.spacing.3", "shape.spacing.4"]
+objects = ["bar", "dock"]
+
+[[param]]
+id = "modules.common.padding.left"
+kind = "length"
+default = "{shape.spacing.2}"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding left"
+description = "Space before the content of a single-button module, inside its pointer highlight (above it on a side Dock). Inside a chip, the chip's padding applies instead."
+aliases = ["--module-padding-left"]
+consumers = []
+references = ["shape.spacing.1", "shape.spacing.2", "shape.spacing.3", "shape.spacing.4"]
+objects = ["bar", "dock"]
+
+# ── modules.common.hover ──
+[[node]]
+id = "modules.common.hover"
+label = "Hover"
+facet = "background"
+
+[[param]]
+id = "modules.common.hover.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.text.default} 8%, transparent)"
+level = "simple"
+document = "theme"
+label = "Hover color"
+description = "Color that lights up a module under the pointer. Chips on a Bar light up with it too. Its transparency is part of the color."
+aliases = ["--module-hover-color"]
+consumers = []
+references = ["palette.text.default", "palette.text.strong", "palette.primary.500", "palette.plane.raised", "palette.plane.overlay"]
+objects = ["bar", "dock"]
+
+# ── modules.common.chip ──
+[[node]]
+id = "modules.common.chip"
+label = "Chip"
+facet = "content"
+toggle = "modules.common.chip.enabled"
+summary = ["modules.common.chip.enabled", "modules.common.chip.background.color", "modules.common.chip.border.color", "modules.common.chip.text.color", "modules.common.chip.radius"]
+search_terms = ["pill", "capsule", "badge"]
+
+[[param]]
+id = "modules.common.chip.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Enable chip"
+description = "Draws a chip behind the module on a Bar. Spacers and separators never have one."
+aliases = ["--bar-module-pill-enabled", "bar.modules.pill.enabled", "bar.chips.enabled"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+search_terms = ["pill", "capsule", "badge"]
+
+[[param]]
+id = "modules.common.chip.radius"
+kind = "length"
+default = "{shape.radius-pill}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Chip radius"
+description = "How rounded the chip is."
+aliases = ["--bar-module-radius", "bar.modules.pill.radius", "bar.chips.radius"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+# ── modules.common.chip.background ──
+[[node]]
+id = "modules.common.chip.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.common.chip.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.plane.raised} 82%, transparent)"
+level = "simple"
+document = "theme"
+label = "Fill color"
+description = "Fill color of the chip. Its transparency is part of the color."
+aliases = ["--bar-module-background-color", "bar.modules.pill.background.color", "bar.chips.background.color"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+references = ["palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour"]
+
+# ── modules.common.chip.border ──
+[[node]]
+id = "modules.common.chip.border"
+label = "Border"
+facet = "content"
+
+[[param]]
+id = "modules.common.chip.border.color"
+kind = "color"
+default = "{palette.border.subtle}"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the chip's border. Its transparency is part of the color."
+aliases = ["--bar-module-border-color", "bar.modules.pill.border.color", "bar.chips.border.color"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+references = ["palette.border.subtle", "palette.border.default", "palette.primary.500"]
+search_terms = ["outline", "stroke", "edge", "colour"]
+
+[[param]]
+id = "modules.common.chip.border.width"
+kind = "length"
+default = "1px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Border width"
+description = "Thickness of the chip's border. 0 draws no border."
+aliases = ["--bar-module-border-width", "bar.modules.pill.border.width", "bar.chips.border.width"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+references = ["material.border.width"]
+
+# ── modules.common.chip.shadow ──
+[[node]]
+id = "modules.common.chip.shadow"
+label = "Shadow"
+facet = "shadow"
+
+[[param]]
+id = "modules.common.chip.shadow.color"
+kind = "color"
+default = "color-mix(in srgb, #000000 24%, transparent)"
+level = "simple"
+document = "theme"
+label = "Shadow color"
+description = "Color of the shadow under the chip. Its transparency is part of the color."
+aliases = ["--bar-module-shadow-color", "bar.modules.pill.shadow.color", "bar.chips.shadow.color"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+references = ["palette.primary.500", "palette.border.subtle", "palette.border.default"]
+
+[[param]]
+id = "modules.common.chip.shadow.blur"
+kind = "length"
+default = "16px"
+min = 0
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Shadow blur"
+description = "Softness of the shadow under the chip."
+aliases = ["--bar-module-shadow-blur", "bar.modules.pill.shadow.blur", "bar.chips.shadow.blur"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+references = ["material.blur"]
+
+[[param]]
+id = "modules.common.chip.shadow.y"
+kind = "length"
+default = "4px"
+min = -100
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Shadow vertical offset"
+description = "How far the shadow drops below the chip; negative values raise it."
+aliases = ["--bar-module-shadow-y", "bar.modules.pill.shadow.y", "bar.chips.shadow.y"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+
+# ── modules.common.chip.padding ──
+[[node]]
+id = "modules.common.chip.padding"
+label = "Padding"
+facet = "frame"
+
+[[param]]
+id = "modules.common.chip.padding.left"
+kind = "length"
+default = "10px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding left"
+description = "Space between the left edge of the chip and the module."
+aliases = ["--bar-module-padding-left", "bar.modules.pill.padding.left", "bar.chips.padding.left"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+
+[[param]]
+id = "modules.common.chip.padding.right"
+kind = "length"
+default = "10px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding right"
+description = "Space between the right edge of the chip and the module."
+aliases = ["--bar-module-padding-right", "bar.modules.pill.padding.right", "bar.chips.padding.right"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+
+# ── modules.common.chip.text ──
+[[node]]
+id = "modules.common.chip.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.common.chip.text.color"
+kind = "color"
+# The Bar's text color: changing it reaches the chips that set nothing. It resolves to
+# `palette.text.default` like the former default, unless a Theme gives the Bar a text of its own.
+default = "{bar.composed.text}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the text and single-color icons inside the chip. Warning and error colors stay as they are."
+aliases = ["--bar-module-text-color", "bar.modules.pill.text-color", "bar.chips.text-color"]
+consumers = ["bar"]
+types = ["applications", "tray", "start", "system-menu", "datetime", "brand", "label", "active-window", "notifications", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+references = ["palette.text.muted", "palette.text.default", "palette.text.strong", "palette.accent.on"]
+search_terms = ["font color", "foreground", "text colour"]
+
+# ── modules.common.chip.size ──
+[[node]]
+id = "modules.common.chip.size"
+label = "Size"
+facet = "spacing"
+
+[[param]]
+id = "modules.common.chip.size.inset"
+kind = "length"
+default = "4px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Vertical inset"
+description = "Space between the chips and the top and bottom of the Bar. All chips share one height, so they follow the Bar's thickness and stay aligned."
+aliases = ["--bar-module-inset", "bar.modules.pill.inset", "bar.chips.inset"]
+consumers = ["bar"]
+
+# ── modules.applications ──
+[[node]]
+id = "modules.applications"
+label = "Applications"
+facet = "modules"
+description = "Grouped open applications in a Bar, or running and pinned applications in a Dock. Bars may contain several independent occurrences; a Dock can contain it at most once."
+applies_to = "bar,dock"
+
+# ── modules.applications.icons ──
+[[node]]
+id = "modules.applications.icons"
+label = "Icon treatment"
+facet = "modules"
+toggle = "modules.applications.icons.enabled"
+
+[[param]]
+id = "modules.applications.icons.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon treatment"
+description = "Recolors the icons of the Applications module with its own settings instead of those of the object it is on."
+aliases = ["--application-icon-color-filter-enabled"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.enabled}", dock = "{dock.app-icons.enabled}" }
+object_aliases = { bar = ["--bar-application-icon-color-filter-enabled"], dock = ["--dock-application-icon-color-filter-enabled"] }
+
+[[param]]
+id = "modules.applications.icons.tint-color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Tint color"
+description = "Color the app icons are recolored with, keeping their light and dark areas and their transparency."
+aliases = ["--application-icon-tint-color"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+references = ["palette.primary.500", "palette.text.default", "palette.text.strong", "palette.accent.on", "palette.feedback.ok", "palette.feedback.warn", "palette.feedback.danger", "palette.feedback.info"]
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.tint-color}", dock = "{dock.app-icons.tint-color}" }
+object_aliases = { bar = ["--bar-application-icon-tint-color"], dock = ["--dock-application-icon-tint-color"] }
+
+[[param]]
+id = "modules.applications.icons.tint"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Recolorize"
+description = "How much the tint color replaces the icons' own colors, from none to full."
+aliases = ["--application-icon-tint"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.tint}", dock = "{dock.app-icons.tint}" }
+object_aliases = { bar = ["--bar-application-icon-tint"], dock = ["--dock-application-icon-tint"] }
+
+[[param]]
+id = "modules.applications.icons.saturation"
+kind = "number"
+default = "100"
+min = 0
+max = 200
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Saturation"
+description = "Makes app icons more muted or more vivid before they are recolored."
+aliases = ["--application-icon-saturation"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.saturation}", dock = "{dock.app-icons.saturation}" }
+object_aliases = { bar = ["--bar-application-icon-saturation"], dock = ["--dock-application-icon-saturation"] }
+
+[[param]]
+id = "modules.applications.icons.brightness"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Brightness"
+description = "Brightens or darkens app icons, to even out icons too dark or too bright for the Theme."
+aliases = ["--application-icon-brightness"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.brightness}", dock = "{dock.app-icons.brightness}" }
+object_aliases = { bar = ["--bar-application-icon-brightness"], dock = ["--dock-application-icon-brightness"] }
+
+[[param]]
+id = "modules.applications.icons.contrast"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Contrast"
+description = "Raises or lowers the contrast of app icons after they are recolored."
+aliases = ["--application-icon-contrast"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.contrast}", dock = "{dock.app-icons.contrast}" }
+object_aliases = { bar = ["--bar-application-icon-contrast"], dock = ["--dock-application-icon-contrast"] }
+
+[[param]]
+id = "modules.applications.icons.grayscale"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Grayscale"
+description = "Turns app icons toward gray before the tint is applied."
+aliases = ["--application-icon-grayscale"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.grayscale}", dock = "{dock.app-icons.grayscale}" }
+object_aliases = { bar = ["--bar-application-icon-grayscale"], dock = ["--dock-application-icon-grayscale"] }
+
+[[param]]
+id = "modules.applications.icons.idle-opacity"
+kind = "number"
+default = "1"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Opacity when not open"
+description = "How visible the icon of a pinned app is while it has no window, so you can tell running apps from shortcuts. 1 leaves it as it is. The icon lights up under the pointer and as soon as you start the app; an app open on another screen counts as open."
+aliases = ["--application-icon-idle-opacity"]
+consumers = []
+objects = ["bar", "dock"]
+object_aliases = { bar = ["--bar-application-icon-idle-opacity"], dock = ["--dock-application-icon-idle-opacity"] }
+search_terms = ["dim", "fade", "pinned", "launched", "running", "transparency"]
+
+# ── modules.applications.adaptive-icon-contrast ──
+# Apart from `modules.applications.icons`, whose switch turns its children off: an icon stays legible
+# whether or not the Theme also recolors it.
+[[node]]
+id = "modules.applications.adaptive-icon-contrast"
+label = "Adaptive icon contrast"
+facet = "modules"
+toggle = "modules.applications.adaptive-icon-contrast.enabled"
+
+[[param]]
+id = "modules.applications.adaptive-icon-contrast.enabled"
+kind = "bool"
+default = "1"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Adaptive icon contrast"
+description = "Redraws a single-color app icon in the text color when it would vanish into what is behind it. Colored icons stay as they are."
+aliases = ["--application-icon-adaptive-contrast"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.adaptive-icon-contrast.enabled}", dock = "{dock.adaptive-icon-contrast.enabled}" }
+object_aliases = { bar = ["--bar-application-icon-adaptive-contrast"], dock = ["--dock-application-icon-adaptive-contrast"] }
+
+# ── modules.applications.previews ──
+# The window previews of the Applications Module, a GPUI popup on the Flyout of the
+# Theme, Bar and Dock alike. `previews`, plural: `modules.applications.preview` is the config option
+# that turns them on. The former `dock.preview.*` ids are kept as aliases, so a Theme follows them.
+[[node]]
+id = "modules.applications.previews"
+label = "Window list on hover"
+facet = "content"
+
+[[param]]
+id = "modules.applications.previews.height"
+kind = "length"
+default = "200px"
+min = 60
+max = 600
+# Minimum kept: a popup narrower or shorter than this cannot show its content.
+step = 1
+level = "simple"
+document = "theme"
+label = "Thumbnail height"
+description = "Height of a window thumbnail in the Row, Column and Grid layouts. Thumbnails shrink when they do not fit on the screen."
+aliases = ["--preview-height", "dock.preview.height"]
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.gap"
+kind = "length"
+default = "{shape.spacing.2}"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Gap"
+description = "Space between two thumbnails in the Row, Column and Grid layouts."
+aliases = ["--preview-gap", "dock.preview.gap"]
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.margin"
+kind = "length"
+default = "{shape.spacing.2}"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Margin"
+description = "Space between the icon under the pointer and its window list."
+aliases = ["--preview-margin", "dock.preview.margin"]
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.inset"
+kind = "length"
+default = "{shape.spacing.3}"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Inset"
+description = "Space between the edge of the window list and its lines or thumbnails."
+aliases = ["--preview-inset", "dock.preview.inset"]
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.band"
+kind = "length"
+default = "6px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Hover band"
+description = "Width of the highlight around a thumbnail under the pointer or the keyboard focus."
+aliases = ["--preview-hot-pad", "dock.preview.hot-padding"]
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.radius"
+kind = "length"
+default = "{shape.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded a line of the list, and the highlight around a thumbnail, are."
+aliases = ["--preview-hot-radius", "dock.preview.hot-radius"]
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.hover-color"
+kind = "color"
+default = "{modules.common.hover.color}"
+level = "simple"
+document = "theme"
+label = "Hover color"
+description = "Fill of a line of the list, or of the highlight around a thumbnail, under the pointer. Its transparency is part of the color."
+aliases = ["--preview-hot", "dock.preview.hot"]
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.focus-color"
+kind = "color"
+default = "{palette.accent.hover}"
+level = "simple"
+document = "theme"
+label = "Focus color"
+description = "Color of the ring that shows the keyboard focus."
+aliases = []
+consumers = ["bar", "dock"]
+
+[[param]]
+id = "modules.applications.previews.active-color"
+kind = "color"
+default = "{palette.feedback.info}"
+level = "simple"
+document = "theme"
+label = "Active window color"
+description = "Color of the line under the window you are using."
+aliases = []
+consumers = ["bar", "dock"]
+
+# ── modules.separator ──
+[[node]]
+id = "modules.separator"
+label = "Separator"
+facet = "modules"
+description = "Visual divider between neighbouring modules. Its dimensions, border and shadow come from the Separator settings of the Theme."
+applies_to = "bar,dock"
+summary = ["modules.separator.width", "modules.separator.height", "modules.separator.radius", "modules.separator.background.color"]
+search_terms = ["divider", "line"]
+
+[[param]]
+id = "modules.separator.width"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Width"
+description = "Width of the separator."
+aliases = ["--separator-width"]
+consumers = []
+references = ["material.border.width"]
+objects = ["bar", "dock"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "modules.separator.height"
+kind = "length"
+default = "24px"
+min = 0
+max = 128
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the separator."
+aliases = ["--separator-height"]
+consumers = []
+objects = ["bar", "dock"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "modules.separator.radius"
+kind = "length"
+default = "{shape.radius-pill}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the separator is."
+aliases = ["--separator-radius"]
+consumers = []
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+objects = ["bar", "dock"]
+search_terms = ["corners", "rounded", "roundness"]
+
+# ── modules.separator.background ──
+[[node]]
+id = "modules.separator.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.separator.background.color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Fill color of the separator."
+aliases = ["--separator-background-color"]
+consumers = []
+references = ["palette.primary.200", "palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.primary.700", "palette.border.subtle", "palette.border.default"]
+objects = ["bar", "dock"]
+search_terms = ["tint", "fill", "colour"]
+
+# ── modules.separator.border ──
+[[node]]
+id = "modules.separator.border"
+label = "Border"
+facet = "content"
+
+[[param]]
+id = "modules.separator.border.color"
+kind = "color"
+default = "{palette.border.subtle}"
+level = "simple"
+document = "theme"
+label = "Outline color"
+description = "Color of the separator's outline."
+aliases = ["--separator-border-color"]
+consumers = []
+references = ["palette.border.subtle", "palette.border.default", "palette.primary.300", "palette.primary.400", "palette.primary.500"]
+objects = ["bar", "dock"]
+
+[[param]]
+id = "modules.separator.border.width"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Outline width"
+description = "Thickness of the separator's outline. 0 draws none."
+aliases = ["--separator-border-width"]
+consumers = []
+references = ["material.border.width"]
+objects = ["bar", "dock"]
+
+# ── modules.separator.shadow ──
+[[node]]
+id = "modules.separator.shadow"
+label = "Shadow"
+facet = "shadow"
+
+[[param]]
+id = "modules.separator.shadow.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 0%, transparent)"
+level = "simple"
+document = "theme"
+label = "Shadow color"
+description = "Color of the glow around the separator."
+aliases = ["--separator-shadow-color"]
+consumers = []
+references = ["palette.primary.200", "palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.primary.700"]
+objects = ["bar", "dock"]
+
+[[param]]
+id = "modules.separator.shadow.blur"
+kind = "length"
+default = "6px"
+min = 0
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Shadow blur"
+description = "Softness of the glow around the separator."
+aliases = ["--separator-shadow-blur"]
+consumers = []
+references = ["material.blur"]
+objects = ["bar", "dock"]
+
+# ── modules.tray.icons ──
+# The Tray module's own icon treatment. It follows the object it is on: each variation defaults to its object's `app-icons`, and points at this root
+# once the module has its own.
+[[node]]
+id = "modules.tray.icons"
+label = "Icon treatment"
+facet = "modules"
+toggle = "modules.tray.icons.enabled"
+
+[[param]]
+id = "modules.tray.icons.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon treatment"
+description = "Recolors the app icons of the Tray module with its own settings instead of those of the object it is on."
+aliases = ["--tray-icon-enabled"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.enabled}", dock = "{dock.app-icons.enabled}" }
+object_aliases = { bar = ["--bar-tray-icon-enabled"], dock = ["--dock-tray-icon-enabled"] }
+
+[[param]]
+id = "modules.tray.icons.tint-color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Tint color"
+description = "Color the app icons are recolored with, keeping their light and dark areas and their transparency."
+aliases = ["--tray-icon-tint-color"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.tint-color}", dock = "{dock.app-icons.tint-color}" }
+object_aliases = { bar = ["--bar-tray-icon-tint-color"], dock = ["--dock-tray-icon-tint-color"] }
+references = ["palette.primary.500", "palette.text.default", "palette.text.strong", "palette.accent.on", "palette.feedback.ok", "palette.feedback.warn", "palette.feedback.danger", "palette.feedback.info"]
+
+[[param]]
+id = "modules.tray.icons.tint"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Recolorize"
+description = "How much the tint color replaces the icons' own colors, from none to full."
+aliases = ["--tray-icon-tint"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.tint}", dock = "{dock.app-icons.tint}" }
+object_aliases = { bar = ["--bar-tray-icon-tint"], dock = ["--dock-tray-icon-tint"] }
+
+[[param]]
+id = "modules.tray.icons.saturation"
+kind = "number"
+default = "100"
+min = 0
+max = 200
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Saturation"
+description = "Makes app icons more muted or more vivid before they are recolored."
+aliases = ["--tray-icon-saturation"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.saturation}", dock = "{dock.app-icons.saturation}" }
+object_aliases = { bar = ["--bar-tray-icon-saturation"], dock = ["--dock-tray-icon-saturation"] }
+
+[[param]]
+id = "modules.tray.icons.brightness"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Brightness"
+description = "Brightens or darkens app icons, to even out icons too dark or too bright for the Theme."
+aliases = ["--tray-icon-brightness"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.brightness}", dock = "{dock.app-icons.brightness}" }
+object_aliases = { bar = ["--bar-tray-icon-brightness"], dock = ["--dock-tray-icon-brightness"] }
+
+[[param]]
+id = "modules.tray.icons.contrast"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Contrast"
+description = "Raises or lowers the contrast of app icons after they are recolored."
+aliases = ["--tray-icon-contrast"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.contrast}", dock = "{dock.app-icons.contrast}" }
+object_aliases = { bar = ["--bar-tray-icon-contrast"], dock = ["--dock-tray-icon-contrast"] }
+
+[[param]]
+id = "modules.tray.icons.grayscale"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Grayscale"
+description = "Turns app icons toward gray before the tint is applied."
+aliases = ["--tray-icon-grayscale"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.app-icons.grayscale}", dock = "{dock.app-icons.grayscale}" }
+object_aliases = { bar = ["--bar-tray-icon-grayscale"], dock = ["--dock-tray-icon-grayscale"] }
+
+# ── modules.tray.adaptive-icon-contrast ──
+[[node]]
+id = "modules.tray.adaptive-icon-contrast"
+label = "Adaptive icon contrast"
+facet = "modules"
+toggle = "modules.tray.adaptive-icon-contrast.enabled"
+
+[[param]]
+id = "modules.tray.adaptive-icon-contrast.enabled"
+kind = "bool"
+default = "1"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Adaptive icon contrast"
+description = "Redraws a single-color app icon of the Tray module in the text color when it would vanish into what is behind it. Colored icons stay as they are."
+aliases = ["--tray-icon-adaptive-contrast"]
+consumers = []
+unused = "The module's own value: read once the module has its own, when a Theme points the variations at it. Until then they follow their object."
+objects = ["bar", "dock"]
+object_defaults = { bar = "{bar.adaptive-icon-contrast.enabled}", dock = "{dock.adaptive-icon-contrast.enabled}" }
+object_aliases = { bar = ["--bar-tray-icon-adaptive-contrast"], dock = ["--dock-tray-icon-adaptive-contrast"] }
+
+# ── modules.active-window.icons ──
+# The Active window module's own icon treatment. It follows the object it is on (`bar.app-icons`)
+# until the module has its own.
+[[node]]
+id = "modules.active-window.icons"
+label = "Icon treatment"
+facet = "modules"
+toggle = "modules.active-window.icons.enabled"
+
+[[param]]
+id = "modules.active-window.icons.enabled"
+kind = "bool"
+default = "{bar.app-icons.enabled}"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon treatment"
+description = "Recolors the app icons of the Active window module with its own settings instead of those of the object it is on."
+aliases = ["--active-window-icon-enabled"]
+consumers = ["bar"]
+
+[[param]]
+id = "modules.active-window.icons.tint-color"
+kind = "color"
+default = "{bar.app-icons.tint-color}"
+level = "simple"
+document = "theme"
+label = "Tint color"
+description = "Color the app icons are recolored with, keeping their light and dark areas and their transparency."
+aliases = ["--active-window-icon-tint-color"]
+consumers = ["bar"]
+references = ["palette.primary.500", "palette.text.default", "palette.text.strong", "palette.accent.on", "palette.feedback.ok", "palette.feedback.warn", "palette.feedback.danger", "palette.feedback.info"]
+
+[[param]]
+id = "modules.active-window.icons.tint"
+kind = "number"
+default = "{bar.app-icons.tint}"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Recolorize"
+description = "How much the tint color replaces the icons' own colors, from none to full."
+aliases = ["--active-window-icon-tint"]
+consumers = ["bar"]
+
+[[param]]
+id = "modules.active-window.icons.saturation"
+kind = "number"
+default = "{bar.app-icons.saturation}"
+min = 0
+max = 200
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Saturation"
+description = "Makes app icons more muted or more vivid before they are recolored."
+aliases = ["--active-window-icon-saturation"]
+consumers = ["bar"]
+
+[[param]]
+id = "modules.active-window.icons.brightness"
+kind = "number"
+default = "{bar.app-icons.brightness}"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Brightness"
+description = "Brightens or darkens app icons, to even out icons too dark or too bright for the Theme."
+aliases = ["--active-window-icon-brightness"]
+consumers = ["bar"]
+
+[[param]]
+id = "modules.active-window.icons.contrast"
+kind = "number"
+default = "{bar.app-icons.contrast}"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Contrast"
+description = "Raises or lowers the contrast of app icons after they are recolored."
+aliases = ["--active-window-icon-contrast"]
+consumers = ["bar"]
+
+[[param]]
+id = "modules.active-window.icons.grayscale"
+kind = "number"
+default = "{bar.app-icons.grayscale}"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Grayscale"
+description = "Turns app icons toward gray before the tint is applied."
+aliases = ["--active-window-icon-grayscale"]
+consumers = ["bar"]
+
+# ── modules.active-window.adaptive-icon-contrast ──
+[[node]]
+id = "modules.active-window.adaptive-icon-contrast"
+label = "Adaptive icon contrast"
+facet = "modules"
+toggle = "modules.active-window.adaptive-icon-contrast.enabled"
+
+[[param]]
+id = "modules.active-window.adaptive-icon-contrast.enabled"
+kind = "bool"
+default = "{bar.adaptive-icon-contrast.enabled}"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Adaptive icon contrast"
+description = "Redraws a single-color app icon of the Active window module in the text color when it would vanish into what is behind it. Colored icons stay as they are."
+aliases = ["--active-window-icon-adaptive-contrast"]
+consumers = ["bar"]
+
+# ── modules.tray ──
+# `key = "systray"`: the node's canonical id stays `modules.
+# tray` (established by this Theme subtree first), but the real Module type in `loof.toml`/the
+# module JSON is `"systray"` — carried here rather than renamed, so this one node's config
+# children (below) resolve against the right occurrences without renaming the Theme id everyone
+# else already aliases against.
+[[node]]
+id = "modules.tray"
+label = "Tray"
+facet = "modules"
+description = "Native notification-area icons with shared pinning, ordering and inline overflow in a Bar or Dock."
+applies_to = "bar,dock"
+key = "systray"
+
+
+# ── modules.tray.composed ──
+[[node]]
+id = "modules.tray.composed"
+label = "Composed"
+facet = "modules"
+
+# ── modules.<type>.icon-color: the colour a module paints its icon in ──
+# One parent for every module whose glyph is drawn in one ink, and one value per module that follows
+# it unless it is set (the type axis). It is `icon-color` and not `icon.color`: the axis
+# would generate a node `modules.<type>.icon` between the type and the parameter, and the modules that
+# have a free icon already hold a parameter of that name. `auto` is today's look: a pack's icon, a free
+# icon and gloof's monochrome glyphs keep the ink they have, gloof's drawings keep the Theme primary.
+# The Windows mark keeps its blue and the actions of the System menu keep the text color of the menu.
+# Media paints its controls and Date & time its icon: the cover and the timer ring are not in one
+# ink. The Systray has none: its icons, gloof's included, are bitmaps that Icon treatment recolors.
+# The Bar and the Dock both read it (the Dock draws the Start and System menu buttons).
+
+# ── modules.common.icon-color ──
+[[param]]
+id = "modules.common.icon-color"
+kind = "color"
+value_type = "auto-color"
+default = "auto"
+level = "simple"
+document = "theme"
+label = "Icon color"
+description = "Color of the module's icon. Auto keeps each icon's own look: the text color for most icons, the Theme's main color for gloof's drawings such as Gloofy's eye. On Media it colors the playback buttons and on Date & time its icon. The blue Windows logo, and warning, error and unread colors, stay as they are."
+aliases = ["--module-icon-color"]
+consumers = ["bar", "dock"]
+types = ["start", "system-menu", "notifications", "cpu", "ram", "disk", "net", "vol", "mic", "gpu", "bluetooth", "brightness", "weather", "language", "media", "datetime"]
+references = ["palette.text.muted", "palette.text.default", "palette.text.strong", "palette.accent.rest"]
+search_terms = ["icon colour", "glyph color", "tint", "ink"]
+
+# ── modules.common.text-size ──
+# The size of a module's text in a Bar, which the Bar drew at a constant 13 px. Like
+# `icon-color`, it is `text-size` and not `text.size`: the axis would generate a node
+# `modules.<type>.text`, and Brand and Label already hold a parameter of that name (their text, in
+# the configuration). The types are the modules that draw text; their small labels (`CPU`), badges
+# and popups keep their own sizes. The maximum keeps the line inside a chip of the default Bar
+# (44 px thick, a 34 px chip), with GPUI's default line height of about 1.6 times the font size.
+[[param]]
+id = "modules.common.text-size"
+kind = "length"
+default = "13px"
+min = 8
+max = 20
+step = 1
+unit = "px"
+level = "simple"
+document = "theme"
+label = "Text size"
+description = "Size of the module's text on a Bar, up to 20 px. On a thin Bar a large text may be cut. Small labels and badges keep their size."
+aliases = ["--module-text-size"]
+consumers = ["bar"]
+types = ["datetime", "brand", "label", "active-window", "cpu", "ram", "disk", "net", "bat", "vol", "media", "windows-update", "privacy", "language", "mic", "gpu", "bluetooth", "brightness", "weather"]
+search_terms = ["font size", "bigger text", "larger text", "smaller text", "scale"]
+
+# ── modules.<type>.icon: the icon pack of a Bar module's glyph ──
+# Each inherits `icons.pack` by a pure alias and is read by the Bar slice, once per
+# `ToUi::Style`. The `modules.<type>` nodes themselves are declared in `config.toml`.
+
+# ── modules.cpu.icon ──
+[[param]]
+id = "modules.cpu.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:cpu), that the CPU module shows in every state instead of the icons of its set. Leave empty to use the set. The picker searches Lucide, Phosphor and Fluent."
+consumers = ["bar"]
+keywords = ["cpu", "processor", "chip", "microchip", "speed", "gauge", "activity"]
+
+[[param]]
+id = "modules.cpu.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the CPU module's processor icons. Unless set here, the Theme's icon set is used."
+consumers = ["bar"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.ram.icon ──
+[[param]]
+id = "modules.ram.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:memory-stick), that the Memory module shows in every state instead of the icons of its set. Leave empty to use the set. The picker searches Lucide, Phosphor and Fluent."
+consumers = ["bar"]
+keywords = ["ram", "memory", "chip", "memory-stick", "microchip", "database"]
+
+[[param]]
+id = "modules.ram.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the Memory module's memory icons. Unless set here, the Theme's icon set is used."
+consumers = ["bar"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.disk.icon ──
+[[param]]
+id = "modules.disk.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:hard-drive), that the Disk module shows in every state instead of the icons of its set. Leave empty to use the set. The picker searches Lucide, Phosphor and Fluent."
+consumers = ["bar"]
+keywords = ["disk", "drive", "storage", "hard-drive", "database", "save"]
+
+[[param]]
+id = "modules.disk.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the Disk module's drive icons. Unless set here, the Theme's icon set is used."
+consumers = ["bar"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.net.icon ──
+[[param]]
+id = "modules.net.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:wifi), that the Network module shows in every state instead of the icons of its set. Leave empty to use the set. The picker searches Lucide, Phosphor and Fluent."
+consumers = ["bar"]
+keywords = ["wifi", "network", "signal", "ethernet", "globe", "internet", "wireless", "cell"]
+
+[[param]]
+id = "modules.net.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the Network module's network: Wi-Fi levels, Ethernet, airplane mode and offline icons. Unless set here, the Theme's icon set is used."
+consumers = ["bar"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.vol.icon ──
+[[param]]
+id = "modules.vol.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:volume-2), that the Volume module shows in every state instead of the icons of its set. Leave empty to use the set. The picker searches Lucide, Phosphor and Fluent."
+aliases = ["--vol-icon"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["volume", "speaker", "sound", "audio", "mute"]
+
+[[param]]
+id = "modules.vol.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the Volume module's speaker: full, low and muted icons. Unless set here, the Theme's icon set is used."
+aliases = ["--vol-icon-pack"]
+consumers = []
+objects = ["bar", "dock"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.notifications.icon ──
+[[param]]
+id = "modules.notifications.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:bell), that the Notifications module shows in every state instead of the icons of its set. Leave empty to use the set. The picker searches Lucide, Phosphor and Fluent."
+consumers = ["bar"]
+keywords = ["bell", "notification", "alert", "message", "inbox"]
+
+[[param]]
+id = "modules.notifications.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the Notifications module's bell, with and without unread notifications icons. Unless set here, the Theme's icon set is used."
+consumers = ["bar"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.system-menu.icon: the System menu's button and its actions ──
+# The button draws its own free icon, else the `power` role of its pack; each action draws its own free
+# icon, else the `system.<id>` role of the same pack. Read by the Bar and the Dock slices.
+
+# ── modules.system-menu.icon ──
+[[param]]
+id = "modules.system-menu.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:power) or gloof:name (gloof:gloofy), that the System menu button shows. Leave empty for the power icon of its set. The picker searches Lucide, Phosphor, Fluent and gloof's own drawings."
+aliases = ["--system-menu-icon"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["settings", "sliders", "toggle", "menu", "cog", "gear", "options", "switch", "door", "log-out", "power"]
+
+[[param]]
+id = "modules.system-menu.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the System menu: its button's power icon and the icons of its actions. Unless set here, the Theme's icon set is used."
+aliases = ["--system-menu-icon-pack"]
+consumers = []
+objects = ["bar", "dock"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.start.icon ──
+[[param]]
+id = "modules.start.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "One icon, written as pack:name (lucide:layout-grid) or gloof:name (gloof:windows), that the Start button shows. Leave empty for the Windows logo in the Theme's color. Icon sets never change the Start button."
+aliases = ["--start-icon"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["layout-grid", "grid", "apps", "app-window", "squares", "house", "home", "rocket", "circle-dot", "windows", "start"]
+
+# ── modules.system-menu.action-icon.<action> ──
+[[node]]
+id = "modules.system-menu.action-icon"
+label = "Action icons"
+facet = "modules"
+
+[[param]]
+id = "modules.system-menu.action-icon.lock"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Lock"
+description = "One icon, written as pack:name (lucide:lock) or gloof:name (gloof:lock), for the Lock action of the System menu. Leave empty for the Lock icon of the menu's set."
+aliases = ["--system-menu-action-icon-lock"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["lock", "padlock", "key", "shield", "fingerprint", "user-lock"]
+
+[[param]]
+id = "modules.system-menu.action-icon.sleep"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Sleep"
+description = "One icon, written as pack:name (lucide:moon) or gloof:name (gloof:sleep), for the Sleep action of the System menu. Leave empty for the Sleep icon of the menu's set."
+aliases = ["--system-menu-action-icon-sleep"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["moon", "sleep", "bed", "weather-moon", "zzz", "sun-moon"]
+
+[[param]]
+id = "modules.system-menu.action-icon.sign-out"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Sign out"
+description = "One icon, written as pack:name (lucide:log-out) or gloof:name (gloof:sign-out), for the Sign out action of the System menu. Leave empty for the Sign out icon of the menu's set."
+aliases = ["--system-menu-action-icon-sign-out"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["log-out", "sign-out", "door", "arrow-exit", "exit", "person-arrow"]
+
+[[param]]
+id = "modules.system-menu.action-icon.restart"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Restart"
+description = "One icon, written as pack:name (lucide:rotate-cw) or gloof:name (gloof:restart), for the Restart action of the System menu. Leave empty for the Restart icon of the menu's set."
+aliases = ["--system-menu-action-icon-restart"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["rotate-cw", "arrow-clockwise", "refresh", "arrow-sync", "repeat", "redo"]
+
+[[param]]
+id = "modules.system-menu.action-icon.shutdown"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Shut down"
+description = "One icon, written as pack:name (lucide:power) or gloof:name (gloof:shutdown), for the Shut down action of the System menu. Leave empty for the Shut down icon of the menu's set."
+aliases = ["--system-menu-action-icon-shutdown"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["power", "plug", "toggle", "circle-off", "prohibit", "stop"]
+
+# ── modules.media.icon / modules.weather.icon ──
+# A pack only: the controls and the conditions are several icons each, never one free icon.
+[[node]]
+id = "modules.media.icon"
+label = "Icons"
+facet = "modules"
+
+[[param]]
+id = "modules.media.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the Media module's play, pause, previous and next buttons, on the Bar, the Dock and in its details. Unless set here, the Theme's icon set is used."
+aliases = ["--media-icon-pack"]
+consumers = []
+objects = ["bar", "dock"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+[[node]]
+id = "modules.weather.icon"
+label = "Icons"
+facet = "modules"
+
+[[param]]
+id = "modules.weather.icon.pack"
+kind = "enum"
+value_type = "icon-pack"
+default = "{icons.pack}"
+level = "simple"
+document = "theme"
+label = "Icon pack"
+description = "Icon set of the Weather module's conditions (sun, clouds, rain, snow, fog, storm), on the Bar, the Dock and in its details. Unless set here, the Theme's icon set is used."
+aliases = ["--weather-icon-pack"]
+consumers = []
+objects = ["bar", "dock"]
+values = ["gloof", "lucide", "fluent", "phosphor"]
+value_labels = { gloof = "gloof", lucide = "Lucide", fluent = "Fluent", phosphor = "Phosphor" }
+
+# ── modules.datetime.icon ──
+# One optional icon before the text, none by default: Date & time has no glyph of its own, so it has
+# no pack either.
+[[param]]
+id = "modules.datetime.icon"
+kind = "text"
+value_type = "icon-key"
+default = ""
+level = "simple"
+document = "theme"
+label = "Icon"
+description = "An icon, written as pack:name (lucide:clock), shown before the date and time, like the other modules' icons. Leave empty for the text alone."
+aliases = ["--datetime-icon"]
+consumers = []
+objects = ["bar", "dock"]
+keywords = ["clock", "calendar", "time", "date", "watch", "alarm", "timer"]
+
+[[param]]
+id = "modules.datetime.icon.gap"
+kind = "length"
+default = "6px"
+min = 0
+max = 24
+step = 1
+level = "advanced"
+document = "theme"
+label = "Icon gap"
+description = "The space between the Date and time icon and its text."
+aliases = ["--datetime-icon-gap"]
+consumers = []
+objects = ["bar", "dock"]

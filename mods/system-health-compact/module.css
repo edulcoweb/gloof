@@ -1,0 +1,95 @@
+:scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--muted, var(--text-muted, #8a8f9e));
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+:scope .health-reading,
+:scope .health-network-group {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+:scope .health-reading {
+  position: relative;
+  gap: 4px;
+  padding: 2px 0 5px;
+}
+
+:scope .health-label {
+  color: var(--muted, var(--text-muted, #8a8f9e));
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+:scope .health-value {
+  min-width: 3ch;
+  overflow: hidden;
+  color: var(--fg, var(--text, #c9cdd8));
+  font-size: 11px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:scope .health-meter {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg, #c9cdd8) 14%, transparent);
+}
+
+:scope .health-meter::after {
+  content: "";
+  display: block;
+  width: var(--usage, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, var(--primary, #b853ca));
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+:scope .health-reading.is-warning .health-value {
+  color: var(--danger, #eb5757);
+}
+
+:scope .health-reading.is-warning .health-meter::after {
+  background: var(--danger, #eb5757);
+}
+
+:scope .health-network .health-value {
+  max-width: 14ch;
+  min-width: 5ch;
+}
+
+:scope .health-network.is-offline .health-value {
+  color: var(--danger, #eb5757);
+}
+
+:scope .health-separator {
+  width: 1px;
+  height: 12px;
+  margin: 0 7px;
+  background: color-mix(in srgb, var(--fg, #c9cdd8) 16%, transparent);
+}
+
+:scope [hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :scope .health-meter::after {
+    transition: none;
+  }
+}

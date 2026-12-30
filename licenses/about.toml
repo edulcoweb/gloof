@@ -1,0 +1,27 @@
+# cargo-about configuration: the crates compiled into the shipped binaries, for the Windows
+# target only. Build and dev dependencies ship nothing in the product. The accepted list is the one
+# of deny.toml; scripts/licenses.mjs reads this file for both workspaces.
+targets = ["x86_64-pc-windows-msvc"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# Order is preference: for a crate offered under several licences, the first one accepted here is
+# the one gloof complies with (MIT before Apache-2.0: same freedom, fewer obligations).
+accepted = [
+    "MIT",
+    "MIT-0",
+    "0BSD",
+    "Unlicense",
+    "Zlib",
+    "ISC",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "Apache-2.0",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "MPL-2.0",
+]
+
+[private]
+ignore = true

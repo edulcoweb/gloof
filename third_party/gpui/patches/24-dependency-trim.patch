@@ -1,0 +1,119 @@
+--- a/vendor/gpui-0.2.2/Cargo.toml
++++ b/vendor/gpui-0.2.2/Cargo.toml
+@@ -280,6 +280,15 @@
+ 
+ [dependencies.image]
+ version = "0.25.1"
++features = [
++    "bmp",
++    "gif",
++    "ico",
++    "jpeg",
++    "png",
++    "webp",
++]
++default-features = false
+ 
+ [dependencies.inventory]
+ version = "0.3.19"
+--- a/vendor/gpui_http_client-0.2.2/Cargo.toml
++++ b/vendor/gpui_http_client-0.2.2/Cargo.toml
+@@ -61,19 +61,6 @@
+ [dependencies.parking_lot]
+ version = "0.12.1"
+ 
+-[dependencies.reqwest]
+-version = "=0.12.28"
+-features = [
+-    "charset",
+-    "http2",
+-    "macos-system-configuration",
+-    "multipart",
+-    "rustls-tls-native-roots",
+-    "socks",
+-    "stream",
+-]
+-default-features = false
+-
+ [dependencies.serde]
+ version = "1.0.221"
+ features = [
+--- a/vendor/gpui_http_client-0.2.2/src/http_client.rs
++++ b/vendor/gpui_http_client-0.2.2/src/http_client.rs
+@@ -7,10 +7,7 @@
+ use http::HeaderValue;
+ pub use http::{self, Method, Request, Response, StatusCode, Uri, request::Builder};
+ 
+-use futures::{
+-    FutureExt as _,
+-    future::{self, BoxFuture},
+-};
++use futures::future::BoxFuture;
+ use parking_lot::Mutex;
+ #[cfg(feature = "test-support")]
+ use std::fmt;
+@@ -110,14 +107,6 @@
+     fn as_fake(&self) -> &FakeHttpClient {
+         panic!("called as_fake on {}", type_name::<Self>())
+     }
+-
+-    fn send_multipart_form<'a>(
+-        &'a self,
+-        _url: &str,
+-        _request: reqwest::multipart::Form,
+-    ) -> BoxFuture<'a, anyhow::Result<Response<AsyncBody>>> {
+-        future::ready(Err(anyhow!("not implemented"))).boxed()
+-    }
+ }
+ 
+ /// An [`HttpClient`] that may have a proxy.
+@@ -168,14 +157,6 @@
+     #[cfg(feature = "test-support")]
+     fn as_fake(&self) -> &FakeHttpClient {
+         self.client.as_fake()
+-    }
+-
+-    fn send_multipart_form<'a>(
+-        &'a self,
+-        url: &str,
+-        form: reqwest::multipart::Form,
+-    ) -> BoxFuture<'a, anyhow::Result<Response<AsyncBody>>> {
+-        self.client.send_multipart_form(url, form)
+     }
+ }
+ 
+@@ -309,14 +290,6 @@
+     #[cfg(feature = "test-support")]
+     fn as_fake(&self) -> &FakeHttpClient {
+         self.client.as_fake()
+-    }
+-
+-    fn send_multipart_form<'a>(
+-        &'a self,
+-        url: &str,
+-        request: reqwest::multipart::Form,
+-    ) -> BoxFuture<'a, anyhow::Result<Response<AsyncBody>>> {
+-        self.client.send_multipart_form(url, request)
+     }
+ }
+ 
+--- a/vendor/gpui_http_client-0.2.2/src/async_body.rs
++++ b/vendor/gpui_http_client-0.2.2/src/async_body.rs
+@@ -88,17 +88,6 @@
+     }
+ }
+ 
+-impl TryFrom<reqwest::Body> for AsyncBody {
+-    type Error = anyhow::Error;
+-
+-    fn try_from(value: reqwest::Body) -> Result<Self, Self::Error> {
+-        value
+-            .as_bytes()
+-            .ok_or_else(|| anyhow::anyhow!("Underlying data is a stream"))
+-            .map(|bytes| Self::from_bytes(Bytes::copy_from_slice(bytes)))
+-    }
+-}
+-
+ impl<T: Into<Self>> From<Option<T>> for AsyncBody {
+     fn from(body: Option<T>) -> Self {
+         match body {

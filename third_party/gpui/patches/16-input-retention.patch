@@ -1,0 +1,488 @@
+--- a/vendor/gpui-0.2.2/src/window.rs
++++ b/vendor/gpui-0.2.2/src/window.rs
+@@ -669,7 +669,7 @@
+     pub(crate) window_active: bool,
+     pub(crate) element_states: FxHashMap<(GlobalElementId, TypeId), ElementStateBox>,
+     accessed_element_states: Vec<(GlobalElementId, TypeId)>,
+-    pub(crate) mouse_listeners: Vec<Option<AnyMouseListener>>,
++    pub(crate) mouse_listeners: Vec<Option<crate::loof_input_scene::Shared<AnyMouseListener>>>,
+     pub(crate) dispatch_tree: DispatchTree,
+     pub(crate) scene: Scene,
+     pub(crate) hitboxes: Vec<Hitbox>,
+@@ -735,6 +735,44 @@
+             inspector_hitboxes: FxHashMap::default(),
+             tab_stops: TabStopMap::default(),
+         }
++    }
++
++    pub(crate) fn loof_headless_fixture(offset: f32, owner: std::rc::Rc<()>) -> Self {
++        let mut frame = Self::new(DispatchTree::new(Default::default(), Default::default()));
++        frame.hitboxes.push(Hitbox {
++            id: HitboxId(1),
++            bounds: Bounds {
++                origin: point(px(offset), px(0.)),
++                size: size(px(10.), px(10.)),
++            },
++            content_mask: ContentMask {
++                bounds: Bounds {
++                    origin: point(px(offset), px(0.)),
++                    size: size(px(10.), px(10.)),
++                },
++            },
++            behavior: HitboxBehavior::BlockMouse,
++        });
++        let callback: AnyMouseListener = Box::new(move |_, _, _, _| {
++            let _ = &owner;
++        });
++        frame
++            .mouse_listeners
++            .push(Some(crate::loof_input_scene::Shared::new(callback)));
++        frame
++    }
++
++    pub(crate) fn retain_input(&self) -> Self {
++        let mut retained = Self::new(self.dispatch_tree.clone());
++        retained.focus = self.focus;
++        retained.window_active = self.window_active;
++        retained.mouse_listeners = self.mouse_listeners.clone();
++        retained.input_handlers = self.input_handlers.clone();
++        retained.hitboxes = self.hitboxes.clone();
++        retained.window_control_hitboxes = self.window_control_hitboxes.clone();
++        retained.cursor_styles = self.cursor_styles.clone();
++        retained.tab_stops = self.tab_stops.clone();
++        retained
+     }
+ 
+     pub(crate) fn clear(&mut self) {
+@@ -1926,6 +1964,19 @@
+         self.dirty_views.clear();
+         self.next_frame.window_active = self.active.get();
+ 
++        // Capture BEFORE pop/transfer/reuse of mutable callbacks and handlers.
++        #[cfg(target_os = "windows")]
++        {
++            self.next_frame.scene.loof_input_scene = crate::loof_input_scene::InputScene::capture(
++                &self.next_frame,
++                self.scale_factor,
++                self.viewport_size,
++            );
++            if self.next_frame.scene.loof_input_scene.is_none() {
++                log::error!("BRIDGE_INPUT_SNAPSHOT_UNAVAILABLE invalid_scale_or_exhausted_id");
++            }
++        }
++
+         // Register requested input handler with the platform window.
+         if let Some(input_handler) = self.next_frame.input_handlers.pop() {
+             self.platform_window
+@@ -3431,13 +3482,15 @@
+     ) {
+         self.invalidator.debug_assert_paint();
+ 
+-        self.next_frame.mouse_listeners.push(Some(Box::new(
+-            move |event: &dyn Any, phase: DispatchPhase, window: &mut Window, cx: &mut App| {
+-                if let Some(event) = event.downcast_ref() {
+-                    handler(event, phase, window, cx)
+-                }
+-            },
+-        )));
++        self.next_frame
++            .mouse_listeners
++            .push(Some(crate::loof_input_scene::Shared::new(Box::new(
++                move |event: &dyn Any, phase: DispatchPhase, window: &mut Window, cx: &mut App| {
++                    if let Some(event) = event.downcast_ref() {
++                        handler(event, phase, window, cx)
++                    }
++                },
++            ))));
+     }
+ 
+     /// Register a key event listener on the window for the next frame. The type of event
+@@ -3701,7 +3754,13 @@
+         // special purposes, such as detecting events outside of a given Bounds.
+         for listener in &mut mouse_listeners {
+             let listener = listener.as_mut().unwrap();
+-            listener(event, DispatchPhase::Capture, self, cx);
++            match listener.try_borrow_mut() {
++                Ok(mut callback) => callback(event, DispatchPhase::Capture, self, cx),
++                Err(_) => {
++                    log::error!("BRIDGE_INPUT_REENTRANT mouse");
++                    cx.propagate_event = false;
++                }
++            }
+             if !cx.propagate_event {
+                 break;
+             }
+@@ -3711,7 +3770,13 @@
+         if cx.propagate_event {
+             for listener in mouse_listeners.iter_mut().rev() {
+                 let listener = listener.as_mut().unwrap();
+-                listener(event, DispatchPhase::Bubble, self, cx);
++                match listener.try_borrow_mut() {
++                    Ok(mut callback) => callback(event, DispatchPhase::Bubble, self, cx),
++                    Err(_) => {
++                        log::error!("BRIDGE_INPUT_REENTRANT mouse");
++                        cx.propagate_event = false;
++                    }
++                }
+                 if !cx.propagate_event {
+                     break;
+                 }
+--- a/vendor/gpui-0.2.2/src/platform.rs
++++ b/vendor/gpui-0.2.2/src/platform.rs
+@@ -850,9 +850,10 @@
+     }
+ }
+ 
++#[derive(Clone)]
+ pub(crate) struct PlatformInputHandler {
+     cx: AsyncWindowContext,
+-    handler: Box<dyn InputHandler>,
++    handler: crate::loof_input_scene::Shared<Box<dyn InputHandler>>,
+ }
+ 
+ #[cfg_attr(
+@@ -864,23 +865,31 @@
+ )]
+ impl PlatformInputHandler {
+     pub fn new(cx: AsyncWindowContext, handler: Box<dyn InputHandler>) -> Self {
+-        Self { cx, handler }
++        Self {
++            cx,
++            handler: crate::loof_input_scene::Shared::new(handler),
++        }
+     }
+ 
+     fn selected_text_range(&mut self, ignore_disabled_input: bool) -> Option<UTF16Selection> {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT selected_text_range");
++            return None;
++        };
+         self.cx
+-            .update(|window, cx| {
+-                self.handler
+-                    .selected_text_range(ignore_disabled_input, window, cx)
+-            })
++            .update(|window, cx| handler.selected_text_range(ignore_disabled_input, window, cx))
+             .ok()
+             .flatten()
+     }
+ 
+     #[cfg_attr(target_os = "windows", allow(dead_code))]
+     fn marked_text_range(&mut self) -> Option<Range<usize>> {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT marked_text_range");
++            return None;
++        };
+         self.cx
+-            .update(|window, cx| self.handler.marked_text_range(window, cx))
++            .update(|window, cx| handler.marked_text_range(window, cx))
+             .ok()
+             .flatten()
+     }
+@@ -894,20 +903,24 @@
+         range_utf16: Range<usize>,
+         adjusted: &mut Option<Range<usize>>,
+     ) -> Option<String> {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT text_for_range");
++            return None;
++        };
++        self.cx
++            .update(|window, cx| handler.text_for_range(range_utf16, adjusted, window, cx))
++            .ok()
++            .flatten()
++    }
++
++    fn replace_text_in_range(&mut self, replacement_range: Option<Range<usize>>, text: &str) {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT replace_text_in_range");
++            return;
++        };
+         self.cx
+             .update(|window, cx| {
+-                self.handler
+-                    .text_for_range(range_utf16, adjusted, window, cx)
+-            })
+-            .ok()
+-            .flatten()
+-    }
+-
+-    fn replace_text_in_range(&mut self, replacement_range: Option<Range<usize>>, text: &str) {
+-        self.cx
+-            .update(|window, cx| {
+-                self.handler
+-                    .replace_text_in_range(replacement_range, text, window, cx);
++                handler.replace_text_in_range(replacement_range, text, window, cx);
+             })
+             .ok();
+     }
+@@ -918,9 +931,13 @@
+         new_text: &str,
+         new_selected_range: Option<Range<usize>>,
+     ) {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT replace_and_mark_text_in_range");
++            return;
++        };
+         self.cx
+             .update(|window, cx| {
+-                self.handler.replace_and_mark_text_in_range(
++                handler.replace_and_mark_text_in_range(
+                     range_utf16,
+                     new_text,
+                     new_selected_range,
+@@ -933,30 +950,50 @@
+ 
+     #[cfg_attr(target_os = "windows", allow(dead_code))]
+     fn unmark_text(&mut self) {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT unmark_text");
++            return;
++        };
+         self.cx
+-            .update(|window, cx| self.handler.unmark_text(window, cx))
++            .update(|window, cx| handler.unmark_text(window, cx))
+             .ok();
+     }
+ 
+     fn bounds_for_range(&mut self, range_utf16: Range<usize>) -> Option<Bounds<Pixels>> {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT bounds_for_range");
++            return None;
++        };
+         self.cx
+-            .update(|window, cx| self.handler.bounds_for_range(range_utf16, window, cx))
++            .update(|window, cx| handler.bounds_for_range(range_utf16, window, cx))
+             .ok()
+             .flatten()
+     }
+ 
+     #[allow(dead_code)]
+     fn apple_press_and_hold_enabled(&mut self) -> bool {
+-        self.handler.apple_press_and_hold_enabled()
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT apple_press_and_hold_enabled");
++            return false;
++        };
++        handler.apple_press_and_hold_enabled()
+     }
+ 
+     pub(crate) fn dispatch_input(&mut self, input: &str, window: &mut Window, cx: &mut App) {
+-        self.handler.replace_text_in_range(None, input, window, cx);
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT dispatch_input");
++            return;
++        };
++        handler.replace_text_in_range(None, input, window, cx);
+     }
+ 
+     pub fn selected_bounds(&mut self, window: &mut Window, cx: &mut App) -> Option<Bounds<Pixels>> {
+-        let selection = self.handler.selected_text_range(true, window, cx)?;
+-        self.handler.bounds_for_range(
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT selected_bounds");
++            return None;
++        };
++        let selection = handler.selected_text_range(true, window, cx)?;
++        handler.bounds_for_range(
+             if selection.reversed {
+                 selection.range.start..selection.range.start
+             } else {
+@@ -969,8 +1006,12 @@
+ 
+     #[allow(unused)]
+     pub fn character_index_for_point(&mut self, point: Point<Pixels>) -> Option<usize> {
++        let Ok(mut handler) = self.handler.try_borrow_mut() else {
++            log::error!("BRIDGE_INPUT_REENTRANT character_index_for_point");
++            return None;
++        };
+         self.cx
+-            .update(|window, cx| self.handler.character_index_for_point(point, window, cx))
++            .update(|window, cx| handler.character_index_for_point(point, window, cx))
+             .ok()
+             .flatten()
+     }
+--- a/vendor/gpui-0.2.2/src/key_dispatch.rs
++++ b/vendor/gpui-0.2.2/src/key_dispatch.rs
+@@ -68,6 +68,7 @@
+ #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
+ pub(crate) struct DispatchNodeId(usize);
+ 
++#[derive(Clone)]
+ pub(crate) struct DispatchTree {
+     node_stack: Vec<DispatchNodeId>,
+     pub(crate) context_stack: Vec<KeyContext>,
+@@ -79,7 +80,7 @@
+     action_registry: Rc<ActionRegistry>,
+ }
+ 
+-#[derive(Default)]
++#[derive(Clone, Default)]
+ pub(crate) struct DispatchNode {
+     pub key_listeners: Vec<KeyListener>,
+     pub action_listeners: Vec<DispatchActionListener>,
+--- a/vendor/gpui-0.2.2/src/tab_stop.rs
++++ b/vendor/gpui-0.2.2/src/tab_stop.rs
+@@ -7,7 +7,7 @@
+ use crate::{FocusHandle, FocusId};
+ 
+ /// Represents a collection of focus handles using the tab-index APIs.
+-#[derive(Debug)]
++#[derive(Clone, Debug)]
+ pub(crate) struct TabStopMap {
+     current_path: TabStopPath,
+     pub(crate) insertion_history: Vec<TabStopOperation>,
+--- a/vendor/gpui-0.2.2/src/scene.rs
++++ b/vendor/gpui-0.2.2/src/scene.rs
+@@ -24,6 +24,8 @@
+ pub(crate) struct Scene {
+     #[cfg(target_os = "windows")]
+     pub(crate) loof_frame_sample: Option<crate::loof_bridge_contract::SceneSample>,
++    #[cfg(target_os = "windows")]
++    pub(crate) loof_input_scene: Option<std::rc::Rc<crate::loof_input_scene::InputScene>>,
+     pub(crate) paint_operations: Vec<PaintOperation>,
+     primitive_bounds: BoundsTree<ScaledPixels>,
+     layer_stack: Vec<DrawOrder>,
+@@ -39,7 +41,10 @@
+ impl Scene {
+     pub fn clear(&mut self) {
+         #[cfg(target_os = "windows")]
+-        { self.loof_frame_sample = None; }
++        {
++            self.loof_frame_sample = None;
++            self.loof_input_scene = None;
++        }
+         self.paint_operations.clear();
+         self.primitive_bounds.clear();
+         self.layer_stack.clear();
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
+@@ -1,9 +1,7 @@
+-use std::{
+-    sync::{Arc, OnceLock},
+-};
+-
++use std::sync::{Arc, OnceLock};
++
++use crate::loof_resource_slot::ResourceSlot;
+ use ::util::ResultExt;
+-use crate::loof_resource_slot::ResourceSlot;
+ use anyhow::{Context, Result};
+ use windows::{
+     Win32::{
+@@ -91,7 +89,9 @@
+     sampler: [Option<ID3D11SamplerState>; 1],
+ }
+ 
+-struct DirectComposition { session: crate::loof_presentation::Session }
++struct DirectComposition {
++    session: crate::loof_presentation::Session,
++}
+ 
+ impl DirectXRendererDevices {
+     pub(crate) fn new(
+@@ -171,8 +171,16 @@
+     }
+ 
+     fn pre_draw(&self) -> Result<()> {
+-        anyhow::ensure!(self.direct_composition.as_ref().is_none_or(|c| c.session.is_attached()), "presentation target unavailable after failure");
+-        anyhow::ensure!(self.resources.is_present() && self.resources.render_target.is_present(), "renderer resources unavailable after failure");
++        anyhow::ensure!(
++            self.direct_composition
++                .as_ref()
++                .is_none_or(|c| c.session.is_attached()),
++            "presentation target unavailable after failure"
++        );
++        anyhow::ensure!(
++            self.resources.is_present() && self.resources.render_target.is_present(),
++            "renderer resources unavailable after failure"
++        );
+         update_buffer(
+             &self.devices.device_context,
+             self.globals.global_params_buffer[0].as_ref().unwrap(),
+@@ -204,16 +212,26 @@
+     #[inline]
+     fn present(&mut self, scene: &Scene) -> Result<()> {
+         if let Some(composition) = &self.direct_composition {
+-            if composition.session.present(scene.loof_frame_sample)? {
++            if composition
++                .session
++                .present_input(scene.loof_frame_sample, scene.loof_input_scene.clone())?
++            {
+                 return Ok(());
+             }
+         }
+-        let probe = self.direct_composition.as_ref()
++        let probe = self
++            .direct_composition
++            .as_ref()
+             .filter(|composition| composition.session.frame_probe_enabled());
+         let before = probe.map(|_| crate::loof_presentation::qpc());
+         let result = unsafe { self.resources.swap_chain.Present(0, DXGI_PRESENT(0)) };
+         if let (Some(composition), Some(before)) = (probe, before) {
+-            composition.session.observe_present(&self.resources.swap_chain, result.0, before, scene.loof_frame_sample);
++            composition.session.observe_present(
++                &self.resources.swap_chain,
++                result.0,
++                before,
++                scene.loof_frame_sample,
++            );
+         }
+         result.ok().context("Presenting swap chain failed")
+     }
+@@ -292,7 +310,11 @@
+     }
+ 
+     pub(crate) fn draw(&mut self, scene: &Scene) -> Result<()> {
+-        if self.direct_composition.as_ref().is_some_and(|c| c.session.take_renderer_loss()) {
++        if self
++            .direct_composition
++            .as_ref()
++            .is_some_and(|c| c.session.take_renderer_loss())
++        {
+             // Isolated diagnostic: new D3D objects for this renderer, no driver reset.
+             // The real cycle below keeps the session and the capture generation.
+             let replacement = DirectXDevices::new().context("Bridge renderer fault injection")?;
+@@ -330,12 +352,20 @@
+     }
+ 
+     pub(crate) fn resize(&mut self, new_size: Size<DevicePixels>) -> Result<()> {
+-        anyhow::ensure!(self.resources.is_present(), "renderer recovery required before resize");
++        anyhow::ensure!(
++            self.resources.is_present(),
++            "renderer recovery required before resize"
++        );
+         let width = new_size.width.0.max(1) as u32;
+         let height = new_size.height.0.max(1) as u32;
+-        if self.resources.width == width && self.resources.height == height && self.resources.render_target.is_present() {
++        if self.resources.width == width
++            && self.resources.height == height
++            && self.resources.render_target.is_present()
++        {
+             if let Some(c) = &self.direct_composition {
+-                if !c.session.is_attached() { c.set_swap_chain(&self.resources.swap_chain)?; }
++                if !c.session.is_attached() {
++                    c.set_swap_chain(&self.resources.swap_chain)?;
++                }
+             }
+             return Ok(());
+         }
+@@ -814,7 +844,9 @@
+ 
+ impl DirectComposition {
+     pub fn new(_device: &IDXGIDevice, hwnd: HWND) -> Result<Self> {
+-        Ok(Self { session: crate::loof_presentation::Session::open(hwnd.0 as isize)? })
++        Ok(Self {
++            session: crate::loof_presentation::Session::open(hwnd.0 as isize)?,
++        })
+     }
+     pub fn set_swap_chain(&self, chain: &IDXGISwapChain1) -> Result<()> {
+         Ok(self.session.attach(chain)?)
+@@ -1019,7 +1051,6 @@
+         // partially constructed locals on every error return.
+     }
+ }
+-
+ 
+ fn create_swap_chain_for_composition(
+     dxgi_factory: &IDXGIFactory6,

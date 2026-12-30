@@ -1,0 +1,52 @@
+# In-house GPUI widget kit, shared by GPUI Settings and, eventually, the shell.
+#
+# Member of the `loof-gpui-host` GPUI workspace (same lock, same patched GPUI): every cargo command
+# runs from `crates/loof-gpui-host` with `--workspace` (or `-p loof-gpui-kit`).
+[package]
+name = "loof-gpui-kit"
+version = "0.2.0"
+edition = "2024"
+publish = false
+workspace = "../loof-gpui-host"
+
+[dependencies]
+gpui = { version = "=0.2.2", default-features = false }
+# Grapheme and word boundaries of the text field (movement, deletion, double-click).
+unicode-segmentation = "1"
+log = "0.4"
+# Multicolour SVG drawings of the choice grids (`svg_image` module), rasterized at physical size:
+# GPUI's version, already in the graph.
+resvg = { version = "=0.48.1", default-features = false }
+# HWND of a GPUI window, for the in-process capture (`capture` module).
+raw-window-handle = "0.6"
+# DirectComposition presentation provider of the application windows (`presentation` module),
+# and readback of its swap chain for captures (Direct3D 11, never a screen copy).
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+# Capture no-leak test (`tests/capture_leak.rs`): decoding of the PNG written by the application
+# and solid-colour windows (the overlap).
+png = "=0.18.1"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# For the gallery: Windows manifest (DPI, common controls) like GPUI Settings.
+gpui = { version = "=0.2.2", default-features = false, features = ["windows-manifest"] }
+
+# The gallery lives in the library (`src/gallery/`, openable from Settings); the example is only its
+# command-line shell: the kit's visual test bench.
+[[example]]
+name = "gallery"
+path = "examples/gallery/main.rs"

@@ -1,0 +1,10 @@
+# loof-rank -- fuzzy matching and usage-aware ranking for the Launcher. Pure,
+# no dependency, no GPUI, no I/O: the core owns the catalog and the history, this crate only
+# scores and orders. Reusable by the Settings palette later.
+[package]
+name = "loof-rank"
+publish = false
+version.workspace = true
+edition = "2024"
+
+[dependencies]

@@ -1,0 +1,578 @@
+# The parts that the timer adds to the Date & time Module: the ring of its chip, and the
+# tabs, quick durations, ring, stopwatch, alarms and chooser of the Timer tab of its Flyout. The
+# Module's options (blocks, click, week numbers, first day, and the six of the timer) are in
+# config.toml, with the node `modules.datetime`. The generic vocabulary (the chip, the header, rows,
+# captions, rule, action) is not declared here.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.datetime.chip.ring"
+label = "Ring"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.chip.ring.size"
+kind = "length"
+default = "14px"
+min = 8
+max = 32
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Size"
+description = "Side of the ring that counts a timer or a Pomodoro after the clock in the Date & time chip."
+consumers = ["bar"]
+
+[[node]]
+id = "modules.datetime.chip.ring.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.datetime.chip.ring.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 22%, transparent)"
+level = "simple"
+document = "theme"
+label = "Track color"
+description = "Color of the part of the ring that is spent, in the Date & time chip."
+consumers = ["bar"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.chip.ring.text"
+label = "Progress"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.chip.ring.text.color"
+kind = "color"
+default = "{palette.text.default}"
+level = "simple"
+document = "theme"
+label = "Progress color"
+description = "Color of the part of the ring that is left, in the Date & time chip."
+consumers = ["bar"]
+references = ["palette.text.muted", "palette.text.default", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.chip.ring.rest"
+label = "Break"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.chip.ring.rest.text"
+label = "Progress"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.chip.ring.rest.text.color"
+kind = "color"
+default = "{palette.feedback.ok}"
+level = "simple"
+document = "theme"
+label = "Break color"
+description = "Color of the ring during the break of a Pomodoro, in the Date & time chip."
+consumers = ["bar"]
+references = ["palette.feedback.ok", "palette.feedback.warn", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.chip.remaining"
+label = "Remaining time"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.chip.remaining.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.chip.remaining.text.color"
+kind = "color"
+default = "{palette.text.default}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the remaining time after the clock in the Date & time chip."
+consumers = ["bar"]
+references = ["palette.text.muted", "palette.text.default", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.tabs"
+label = "Tabs"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.tabs.radius"
+kind = "length"
+default = "10px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the strip of the Calendar and Timer tabs in the Date & time Flyout."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.datetime.flyout.tabs.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "modules.datetime.flyout.tabs.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 10%, transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the outline of the strip of tabs in the Date & time Flyout."
+consumers = ["popup"]
+references = ["palette.border.subtle", "palette.border.default", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.tab"
+label = "Tab"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.tab.radius"
+kind = "length"
+default = "7px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the selected tab in the Date & time Flyout."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.datetime.flyout.tab.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.tab.text.color"
+kind = "color"
+default = "{palette.semantic.text-muted}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the name of a tab that is not selected in the Date & time Flyout."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.tab.selected"
+label = "Selected tab"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.tab.selected.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.datetime.flyout.tab.selected.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 16%, transparent)"
+level = "simple"
+document = "theme"
+label = "Fill color"
+description = "Background of the selected tab in the Date & time Flyout."
+consumers = ["popup"]
+references = ["palette.primary.500", "palette.primary.300", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.tab.selected.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "modules.datetime.flyout.tab.selected.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 50%, transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Outline of the selected tab in the Date & time Flyout."
+consumers = ["popup"]
+references = ["palette.primary.500", "palette.primary.300", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.tab.selected.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.tab.selected.text.color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the name of the selected tab in the Date & time Flyout."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.preset"
+label = "Quick duration"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.preset.size"
+kind = "length"
+default = "28px"
+min = 20
+max = 48
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of a quick duration of the Timer tab (1 min, 5 min...)."
+consumers = ["popup"]
+
+[[param]]
+id = "modules.datetime.flyout.preset.radius"
+kind = "length"
+default = "8px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of a quick duration of the Timer tab."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.datetime.flyout.preset.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "modules.datetime.flyout.preset.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 10%, transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Outline of a quick duration of the Timer tab."
+consumers = ["popup"]
+references = ["palette.border.subtle", "palette.border.default", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.preset.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.preset.text.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of a quick duration of the Timer tab."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.ring"
+label = "Ring"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.ring.size"
+kind = "length"
+default = "124px"
+min = 64
+max = 200
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 2
+level = "simple"
+document = "theme"
+label = "Size"
+description = "Side of the ring that counts the timer or the Pomodoro in the Timer tab. The remaining time is written inside it."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.datetime.flyout.ring.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.datetime.flyout.ring.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 50%, transparent)"
+level = "simple"
+document = "theme"
+label = "Track color"
+description = "Color of the part of the ring that is spent, in the Timer tab."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.ring.text"
+label = "Progress"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.ring.text.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Progress color"
+description = "Color of the part of the ring that is left, in the Timer tab."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.ring.rest"
+label = "Break"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.ring.rest.text"
+label = "Progress"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.ring.rest.text.color"
+kind = "color"
+default = "{palette.feedback.ok}"
+level = "simple"
+document = "theme"
+label = "Break color"
+description = "Color of the ring during the break of a Pomodoro, in the Timer tab."
+consumers = ["popup"]
+references = ["palette.feedback.ok", "palette.feedback.warn", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.remaining"
+label = "Remaining time"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.remaining.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.remaining.text.color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the remaining time inside the ring of the Timer tab."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.status"
+label = "Status"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.status.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.status.text.color"
+kind = "color"
+default = "{palette.semantic.text-muted}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the line under the remaining time (Timer, Focus and the round of a Pomodoro)."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.stopwatch"
+label = "Stopwatch"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.stopwatch.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.stopwatch.text.color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the large figure of the stopwatch in the Timer tab."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.alarm"
+label = "Alarm"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.alarm.time"
+label = "Time"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.alarm.time.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.alarm.time.text.color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the time of an alarm in the Timer tab."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.alarm.repeat"
+label = "Repeat"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.alarm.repeat.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.alarm.repeat.text.color"
+kind = "color"
+default = "{palette.semantic.text-muted}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the repeat of an alarm (Once, Weekdays, Daily) in the Timer tab."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.datetime.flyout.segmented"
+label = "Repeat chooser"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.segmented.radius"
+kind = "length"
+default = "10px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the chooser of how an alarm repeats."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.datetime.flyout.segmented.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "modules.datetime.flyout.segmented.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 10%, transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Outline of the chooser of how an alarm repeats."
+consumers = ["popup"]
+references = ["palette.border.subtle", "palette.border.default", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.segment"
+label = "Segment"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.segment.radius"
+kind = "length"
+default = "7px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the selected choice of how an alarm repeats."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.datetime.flyout.segment.selected"
+label = "Selected segment"
+facet = "content"
+
+[[node]]
+id = "modules.datetime.flyout.segment.selected.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.datetime.flyout.segment.selected.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 16%, transparent)"
+level = "simple"
+document = "theme"
+label = "Fill color"
+description = "Background of the selected choice of how an alarm repeats."
+consumers = ["popup"]
+references = ["palette.primary.500", "palette.primary.300", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.segment.selected.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "modules.datetime.flyout.segment.selected.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 50%, transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Outline of the selected choice of how an alarm repeats."
+consumers = ["popup"]
+references = ["palette.primary.500", "palette.primary.300", "palette.semantic.text"]
+
+[[node]]
+id = "modules.datetime.flyout.segment.selected.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.datetime.flyout.segment.selected.text.color"
+kind = "color"
+default = "{palette.text.strong}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the selected choice of how an alarm repeats."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]

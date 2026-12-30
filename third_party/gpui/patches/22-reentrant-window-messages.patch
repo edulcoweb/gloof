@@ -1,0 +1,157 @@
+--- a/vendor/gpui-0.2.2/src/window.rs
++++ b/vendor/gpui-0.2.2/src/window.rs
+@@ -91,6 +91,40 @@
+     }
+ }
+ 
++/// loof: a window message can arrive during an update of the App, when a Win32 or COM call made
++/// under the borrow dispatches it synchronously (the COM wait of an STA apartment,
++/// `SetWindowPos`). The App cannot be borrowed then: the error is not a failure.
++fn app_busy(error: &anyhow::Error) -> bool {
++    error.is::<std::cell::BorrowMutError>()
++}
++
++/// loof: applies `update` right away, or just after the current update if the App is
++/// busy, instead of dropping the change (size, position, activation).
++fn update_or_defer(
++    handle: AnyWindowHandle,
++    cx: &mut crate::AsyncApp,
++    update: impl Fn(&mut Window, &mut App) + 'static,
++) {
++    let update = Rc::new(update);
++    let now = update.clone();
++    match handle.update(cx, move |_, window, cx| now(window, cx)) {
++        Ok(()) => {}
++        Err(error) if app_busy(&error) => {
++            let mut later = cx.clone();
++            cx.foreground_executor()
++                .spawn(async move {
++                    handle
++                        .update(&mut later, |_, window, cx| update(window, cx))
++                        .log_err();
++                })
++                .detach();
++        }
++        Err(error) => {
++            Err::<(), _>(error).log_err();
++        }
++    }
++}
++
+ struct WindowInvalidatorInner {
+     pub dirty: bool,
+     pub draw_phase: DrawPhase,
+@@ -1089,15 +1123,24 @@
+             let pending_present = needs_present.clone();
+             let pending_callbacks = next_frame_callbacks.clone();
+             move |request_frame_options| {
+-                let next_frame_callbacks = next_frame_callbacks.take();
+-                if !next_frame_callbacks.is_empty() {
+-                    handle
+-                        .update(&mut cx, |_, window, cx| {
+-                            for callback in next_frame_callbacks {
+-                                callback(window, cx);
+-                            }
+-                        })
+-                        .log_err();
++                // loof: the callbacks are only taken out with the App borrowed. When it is busy,
++                // they and the request are kept for the next frame, instead of being lost.
++                if let Err(error) = handle.update(&mut cx, |_, window, cx| {
++                    for callback in next_frame_callbacks.take() {
++                        callback(window, cx);
++                    }
++                }) {
++                    if app_busy(&error) {
++                        if request_frame_options.force_render
++                            || request_frame_options.require_presentation
++                        {
++                            invalidator.set_dirty(true);
++                        } else {
++                            invalidator.wake();
++                        }
++                        return;
++                    }
++                    Err::<(), _>(error).log_err();
+                 }
+ 
+                 // Keep presenting the current scene for 1 extra second since the
+@@ -1142,58 +1185,42 @@
+         }));
+         platform_window.on_resize(Box::new({
+             let mut cx = cx.to_async();
+-            move |_, _| {
+-                handle
+-                    .update(&mut cx, |_, window, cx| window.bounds_changed(cx))
+-                    .log_err();
+-            }
++            move |_, _| update_or_defer(handle, &mut cx, |window, cx| window.bounds_changed(cx))
+         }));
+         platform_window.on_moved(Box::new({
+             let mut cx = cx.to_async();
+-            move || {
+-                handle
+-                    .update(&mut cx, |_, window, cx| window.bounds_changed(cx))
+-                    .log_err();
+-            }
++            move || update_or_defer(handle, &mut cx, |window, cx| window.bounds_changed(cx))
+         }));
+         platform_window.on_appearance_changed(Box::new({
+             let mut cx = cx.to_async();
+-            move || {
+-                handle
+-                    .update(&mut cx, |_, window, cx| window.appearance_changed(cx))
+-                    .log_err();
+-            }
++            move || update_or_defer(handle, &mut cx, |window, cx| window.appearance_changed(cx))
+         }));
+         platform_window.on_active_status_change(Box::new({
+             let mut cx = cx.to_async();
+             move |active| {
+-                handle
+-                    .update(&mut cx, |_, window, cx| {
+-                        window.active.set(active);
+-                        window.modifiers = window.platform_window.modifiers();
+-                        window.capslock = window.platform_window.capslock();
+-                        window
+-                            .activation_observers
+-                            .clone()
+-                            .retain(&(), |callback| callback(window, cx));
+-
+-                        window.bounds_changed(cx);
+-                        window.refresh();
+-
+-                        SystemWindowTabController::update_last_active(cx, window.handle.id);
+-                    })
+-                    .log_err();
++                update_or_defer(handle, &mut cx, move |window, cx| {
++                    window.active.set(active);
++                    window.modifiers = window.platform_window.modifiers();
++                    window.capslock = window.platform_window.capslock();
++                    window
++                        .activation_observers
++                        .clone()
++                        .retain(&(), |callback| callback(window, cx));
++
++                    window.bounds_changed(cx);
++                    window.refresh();
++
++                    SystemWindowTabController::update_last_active(cx, window.handle.id);
++                })
+             }
+         }));
+         platform_window.on_hover_status_change(Box::new({
+             let mut cx = cx.to_async();
+             move |active| {
+-                handle
+-                    .update(&mut cx, |_, window, _| {
+-                        window.hovered.set(active);
+-                        window.refresh();
+-                    })
+-                    .log_err();
++                update_or_defer(handle, &mut cx, move |window, _| {
++                    window.hovered.set(active);
++                    window.refresh();
++                })
+             }
+         }));
+         platform_window.on_input({

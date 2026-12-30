@@ -1,0 +1,19 @@
+[package]
+name = "loof-settings-model"
+publish = false
+version.workspace = true
+edition = "2024"
+
+# Settings model without GPUI: registry engine, drafts, cost, `settings.save`
+# requests and routes. No view, no network: it produces requests and consumes responses.
+[dependencies]
+loof-ipc = { path = "../loof-ipc" }
+# The "token · alpha" form of a colour, read by the Library miniature: pure text, no GPUI.
+loof-style = { path = "../loof-style" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+# The tests read the real compiled registry (`Registry::to_json`, feature `json`) to check that
+# the model accepts its JSON and that every `Kind` has a widget.
+loof-registry = { path = "../loof-registry", features = ["json"] }

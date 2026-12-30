@@ -1,0 +1,1491 @@
+# Surfaces registry: the shared Flyout/Panel/Overlay transient surfaces.
+
+schema = 1
+domain = "surfaces"
+
+# ── surfaces ──
+[[node]]
+id = "surfaces"
+label = "Popups"
+facet = "content"
+parent = "surfaces"
+summary = ["surfaces.common.background.material", "surfaces.common.background.color", "surfaces.common.composed.text", "surfaces.common.frame.radius"]
+search_terms = ["popup", "flyout", "menu", "dialog"]
+
+# ── surfaces.common ──
+[[node]]
+id = "surfaces.common"
+label = "All popups"
+facet = "activation"
+summary = ["surfaces.common.background.material", "surfaces.common.background.color", "surfaces.common.composed.text", "surfaces.common.frame.radius"]
+search_terms = ["every popup", "shared popup"]
+
+# ── surfaces.common.composed ──
+# The ink of the popups, the same three colors as the Bar's (`bar.composed.*`): it follows the
+# palette by default, and the Flyout, the Panel and the Overlay follow it (`surfaces.<surface>.composed`).
+# As on the Bar, `text` alone is a setting of the page (listed in the `summary` of `surfaces.common`);
+# `muted-text` and `accent` are advanced settings, listed in All settings. Separators and the hover of
+# the items stay derived from the text. The other keys of the node left the registry.
+[[node]]
+id = "surfaces.common.composed"
+label = "Composed"
+facet = "activation"
+
+[[param]]
+id = "surfaces.common.composed.text"
+kind = "color"
+default = "{palette.semantic.text}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the text in every popup, such as the names and values in the rows of a Flyout. By default it follows the palette's text color."
+aliases = ["--popup-fg"]
+consumers = []
+references = ["palette.semantic.text", "palette.semantic.text-muted", "palette.text.strong"]
+search_terms = ["font color", "foreground", "text colour", "font colour"]
+
+[[param]]
+id = "surfaces.common.composed.muted-text"
+kind = "color"
+default = "{palette.semantic.text-muted}"
+level = "advanced"
+document = "theme"
+label = "Muted text"
+description = "The softer text color of every popup, used for secondary text such as captions and states. By default it follows the palette's muted text color."
+aliases = ["--popup-muted"]
+consumers = []
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "surfaces.common.composed.accent"
+kind = "color"
+default = "{palette.primary.500}"
+level = "advanced"
+document = "theme"
+label = "Accent"
+description = "The accent color of every popup, such as a switch that is on. By default it follows the palette's accent. Change it here to give the popups their own accent."
+aliases = ["--popup-accent"]
+consumers = []
+references = ["palette.primary.500", "palette.primary.300", "palette.primary.400", "palette.primary.600"]
+
+# ── surfaces.common.background ──
+[[node]]
+id = "surfaces.common.background"
+label = "Background"
+facet = "background"
+link = "shell.background"
+summary = ["surfaces.common.background.material", "surfaces.common.background.color", "surfaces.common.background.blur-radius"]
+
+[[param]]
+id = "surfaces.common.background.material"
+kind = "material"
+default = "{shell.background.material}"
+level = "simple"
+document = "theme"
+widget = "custom:material-grid"
+label = "Material"
+description = "What shows through every popup: a Windows material, a blur of what is behind it, or Glass."
+aliases = ["--popup-surface-background-material"]
+consumers = []
+values = ["off", "wallpaper", "blur", "custom-glass", "acrylic", "thin", "mica", "mica-alt"]
+value_labels = { off = "No material", wallpaper = "Windows Blur", blur = "Blur", custom-glass = "Glass", acrylic = "Acrylic", thin = "Thin", mica = "Mica", mica-alt = "Mica Alt" }
+references = ["shell.background.material"]
+search_terms = ["glass", "blur", "acrylic", "mica", "backdrop"]
+
+# ── surfaces.common.background.veil ──
+[[node]]
+id = "surfaces.common.background.veil"
+label = "Veil"
+facet = "background"
+link = "shell.background.veil"
+
+[[param]]
+id = "surfaces.common.background.veil.color"
+kind = "color"
+default = "{shell.background.veil.color}"
+level = "simple"
+document = "theme"
+label = "Veil color"
+description = "Color Windows lays over the Acrylic and Thin materials of every popup, under the background color."
+aliases = ["--popup-surface-background-veil-color"]
+consumers = []
+references = ["shell.background.veil.color"]
+when = "surfaces.common.background.material in [acrylic, thin]"
+search_terms = ["veil", "acrylic", "mica", "tint"]
+
+[[param]]
+id = "surfaces.common.background.veil.strength"
+kind = "number"
+default = "{shell.background.veil.strength}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil strength"
+description = "How much the veil color covers the material of every popup. At 0 the veil is gone."
+aliases = ["--popup-surface-background-veil-strength"]
+consumers = []
+references = ["shell.background.veil.strength"]
+when = "surfaces.common.background.material in [acrylic, thin]"
+search_terms = ["veil", "transparency", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.common.background.veil.depth"
+kind = "number"
+default = "{shell.background.veil.depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil depth"
+description = "How deeply the veil color soaks into the blur of every popup. At 0 the blur is left as it is."
+aliases = ["--popup-surface-background-veil-depth"]
+consumers = []
+references = ["shell.background.veil.depth"]
+when = "surfaces.common.background.material in [acrylic, thin]"
+search_terms = ["veil", "luminosity", "darkness", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.common.background.color"
+kind = "color"
+default = "{shell.background.color}"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Color laid over the material of every popup. The more transparent it is, the more the material shows through."
+aliases = ["--popup-surface-background-color"]
+consumers = []
+references = ["shell.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour", "transparency", "alpha", "see-through"]
+
+[[param]]
+id = "surfaces.common.background.blur-radius"
+kind = "length"
+default = "{shell.background.blur-radius}"
+min = 0
+max = 250
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Blur radius"
+description = "How strongly what is behind every popup is blurred."
+aliases = ["--popup-surface-background-blur-radius"]
+consumers = []
+references = ["shell.background.blur-radius"]
+when = "surfaces.common.background.material in [blur, custom-glass]"
+search_terms = ["frosted", "softness", "frost"]
+
+# ── surfaces.common.background.grain ──
+[[node]]
+id = "surfaces.common.background.grain"
+label = "Grain"
+facet = "background"
+link = "shell.background.grain"
+
+[[param]]
+id = "surfaces.common.background.grain.opacity"
+kind = "number"
+default = "{shell.background.grain.opacity}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Grain opacity"
+description = "Strength of the fine grain texture over the material of every popup."
+aliases = ["--popup-surface-background-grain-opacity"]
+consumers = []
+references = ["shell.background.grain.opacity"]
+when = "surfaces.common.background.material != off"
+
+[[param]]
+id = "surfaces.common.background.grain.size"
+kind = "length"
+default = "{shell.background.grain.size}"
+min = 8
+max = 320
+step = 8
+level = "simple"
+document = "theme"
+label = "Grain size"
+description = "Size of the grain over every popup: lower values give a finer grain."
+aliases = ["--popup-surface-background-grain-size"]
+consumers = []
+references = ["shell.background.grain.size"]
+when = "surfaces.common.background.material != off"
+
+# ── surfaces.common.frame ──
+[[node]]
+id = "surfaces.common.frame"
+label = "Frame"
+facet = "frame"
+summary = ["surfaces.common.frame.radius", "surfaces.common.frame.border.color", "surfaces.common.frame.border.width.top"]
+
+[[param]]
+id = "surfaces.common.frame.radius"
+kind = "length"
+default = "{shape.radius-lg}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the corners of the Flyouts and Panels are."
+aliases = ["--popup-surface-frame-radius"]
+consumers = []
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+# ── surfaces.common.frame.border ──
+[[node]]
+id = "surfaces.common.frame.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "surfaces.common.frame.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} calc({material.border.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the border of the Flyouts and Panels."
+aliases = ["--popup-surface-frame-border-color"]
+consumers = []
+references = ["palette.primary.500", "palette.border.default", "palette.border.subtle"]
+
+[[node]]
+id = "surfaces.common.frame.border.width"
+label = "Border width"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "surfaces.common.frame.border.width.top"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Thickness of the border of the Flyouts and Panels along their top edge."
+aliases = ["--popup-surface-frame-border-top-width"]
+consumers = []
+references = ["material.border.width"]
+
+[[param]]
+id = "surfaces.common.frame.border.width.right"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Thickness of the border of the Flyouts and Panels along their right edge."
+aliases = ["--popup-surface-frame-border-right-width"]
+consumers = []
+references = ["material.border.width"]
+
+[[param]]
+id = "surfaces.common.frame.border.width.bottom"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Thickness of the border of the Flyouts and Panels along their bottom edge."
+aliases = ["--popup-surface-frame-border-bottom-width"]
+consumers = []
+references = ["material.border.width"]
+
+[[param]]
+id = "surfaces.common.frame.border.width.left"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Thickness of the border of the Flyouts and Panels along their left edge."
+aliases = ["--popup-surface-frame-border-left-width"]
+consumers = []
+references = ["material.border.width"]
+
+# ── surfaces.common.items ──
+[[node]]
+id = "surfaces.common.items"
+label = "Items"
+facet = "content"
+
+# ── surfaces.common.items.background ──
+[[node]]
+id = "surfaces.common.items.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "surfaces.common.items.background.color"
+kind = "color"
+default = "{palette.plane.raised}"
+level = "simple"
+document = "theme"
+label = "Background"
+description = "Fill of the items inside every popup, such as rows and buttons."
+aliases = ["--popup-surface-items-background-color"]
+consumers = []
+references = ["palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+
+# ── surfaces.flyout ──
+[[node]]
+id = "surfaces.flyout"
+label = "Flyout"
+facet = "activation"
+summary = ["surfaces.flyout.frame.radius", "surfaces.flyout.background.material", "surfaces.flyout.background.color", "surfaces.flyout.composed.text", "surfaces.flyout.background.blur-radius", "surfaces.flyout.geometry.max-width", "surfaces.flyout.geometry.anchor-gap"]
+
+# ── surfaces.flyout.background ──
+[[node]]
+id = "surfaces.flyout.background"
+label = "Background"
+facet = "background"
+summary = ["surfaces.flyout.background.material", "surfaces.flyout.background.blur-radius", "surfaces.flyout.background.color"]
+
+[[param]]
+id = "surfaces.flyout.background.material"
+kind = "material"
+default = "{surfaces.common.background.material}"
+level = "simple"
+document = "theme"
+widget = "custom:material-grid"
+label = "Material"
+description = "What shows through the Flyouts: a Windows material, a blur of what is behind it, or Glass."
+aliases = ["--flyout-background-material"]
+consumers = ["popup"]
+values = ["off", "wallpaper", "blur", "custom-glass", "acrylic", "thin", "mica", "mica-alt"]
+value_labels = { off = "No material", wallpaper = "Windows Blur", blur = "Blur", custom-glass = "Glass", acrylic = "Acrylic", thin = "Thin", mica = "Mica", mica-alt = "Mica Alt" }
+references = ["surfaces.common.background.material"]
+search_terms = ["glass", "blur", "acrylic", "mica", "backdrop"]
+
+# ── surfaces.flyout.background.veil ──
+[[node]]
+id = "surfaces.flyout.background.veil"
+label = "Veil"
+facet = "background"
+link = "surfaces.common.background.veil"
+
+[[param]]
+id = "surfaces.flyout.background.veil.color"
+kind = "color"
+default = "{surfaces.common.background.veil.color}"
+level = "simple"
+document = "theme"
+label = "Veil color"
+description = "Color Windows lays over the Acrylic and Thin materials of the Flyouts, under the background color."
+aliases = ["--flyout-background-veil-color"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.color"]
+when = "surfaces.flyout.background.material in [acrylic, thin]"
+search_terms = ["veil", "acrylic", "mica", "tint"]
+
+[[param]]
+id = "surfaces.flyout.background.veil.strength"
+kind = "number"
+default = "{surfaces.common.background.veil.strength}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil strength"
+description = "How much the veil color covers the material of the Flyouts. At 0 the veil is gone."
+aliases = ["--flyout-background-veil-strength"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.strength"]
+when = "surfaces.flyout.background.material in [acrylic, thin]"
+search_terms = ["veil", "transparency", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.flyout.background.veil.depth"
+kind = "number"
+default = "{surfaces.common.background.veil.depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil depth"
+description = "How deeply the veil color soaks into the blur of the Flyouts. At 0 the blur is left as it is."
+aliases = ["--flyout-background-veil-depth"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.depth"]
+when = "surfaces.flyout.background.material in [acrylic, thin]"
+search_terms = ["veil", "luminosity", "darkness", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.flyout.background.blur-radius"
+kind = "length"
+default = "{surfaces.common.background.blur-radius}"
+min = 0
+max = 250
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Blur radius"
+description = "How strongly what is behind the Flyouts is blurred."
+aliases = ["--flyout-background-blur-radius"]
+consumers = ["popup"]
+references = ["surfaces.common.background.blur-radius"]
+when = "surfaces.flyout.background.material in [blur, custom-glass]"
+search_terms = ["frosted", "softness", "frost"]
+
+[[param]]
+id = "surfaces.flyout.background.color"
+kind = "color"
+default = "{surfaces.common.background.color}"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Color laid over the material of the Flyouts, the small popups sized to their content."
+aliases = ["--flyout-background-color"]
+consumers = ["popup"]
+references = ["surfaces.common.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour", "transparency", "alpha", "see-through"]
+
+# ── surfaces.flyout.background.grain ──
+[[node]]
+id = "surfaces.flyout.background.grain"
+label = "Grain"
+facet = "background"
+link = "surfaces.common.background.grain"
+
+[[param]]
+id = "surfaces.flyout.background.grain.opacity"
+kind = "number"
+default = "{surfaces.common.background.grain.opacity}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Glass grain"
+description = "Strength of the fine grain texture over the material of the Flyouts."
+aliases = ["--flyout-glass-grain-opacity"]
+consumers = ["popup"]
+references = ["surfaces.common.background.grain.opacity"]
+when = "surfaces.flyout.background.material != off"
+
+[[param]]
+id = "surfaces.flyout.background.grain.size"
+kind = "length"
+default = "{surfaces.common.background.grain.size}"
+min = 8
+max = 320
+step = 8
+level = "simple"
+document = "theme"
+label = "Grain scale"
+description = "Size of the grain over the Flyouts: lower values give a finer grain."
+aliases = ["--flyout-glass-grain-size"]
+consumers = ["popup"]
+references = ["surfaces.common.background.grain.size"]
+when = "surfaces.flyout.background.material != off"
+
+# ── surfaces.flyout.frame ──
+[[node]]
+id = "surfaces.flyout.frame"
+label = "Frame"
+facet = "frame"
+summary = ["surfaces.flyout.frame.radius", "surfaces.flyout.frame.border.color", "surfaces.flyout.frame.border.width.top"]
+
+[[param]]
+id = "surfaces.flyout.frame.radius"
+kind = "length"
+default = "{surfaces.common.frame.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the corners of the Flyouts are."
+aliases = ["--flyout-radius"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.radius", "shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+# ── surfaces.flyout.frame.border ──
+[[node]]
+id = "surfaces.flyout.frame.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "surfaces.flyout.frame.border.color"
+kind = "color"
+default = "{surfaces.common.frame.border.color}"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the border of the Flyouts."
+aliases = ["--flyout-border-color"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.color", "palette.primary.500", "palette.border.default", "palette.border.subtle"]
+
+[[node]]
+id = "surfaces.flyout.frame.border.width"
+label = "Border width"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "surfaces.flyout.frame.border.width.top"
+kind = "length"
+default = "{surfaces.common.frame.border.width.top}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Thickness of the border of the Flyouts along their top edge."
+aliases = ["--flyout-border-top-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.top", "material.border.width"]
+
+[[param]]
+id = "surfaces.flyout.frame.border.width.right"
+kind = "length"
+default = "{surfaces.common.frame.border.width.right}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Thickness of the border of the Flyouts along their right edge."
+aliases = ["--flyout-border-right-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.right", "material.border.width"]
+
+[[param]]
+id = "surfaces.flyout.frame.border.width.bottom"
+kind = "length"
+default = "{surfaces.common.frame.border.width.bottom}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Thickness of the border of the Flyouts along their bottom edge."
+aliases = ["--flyout-border-bottom-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.bottom", "material.border.width"]
+
+[[param]]
+id = "surfaces.flyout.frame.border.width.left"
+kind = "length"
+default = "{surfaces.common.frame.border.width.left}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Thickness of the border of the Flyouts along their left edge."
+aliases = ["--flyout-border-left-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.left", "material.border.width"]
+
+# ── surfaces.flyout.geometry ──
+[[node]]
+id = "surfaces.flyout.geometry"
+label = "Geometry"
+facet = "spacing"
+summary = ["surfaces.flyout.geometry.max-width", "surfaces.flyout.geometry.anchor-gap", "surfaces.flyout.geometry.screen-margin"]
+
+[[param]]
+id = "surfaces.flyout.geometry.max-width"
+kind = "length"
+default = "420px"
+min = 240
+max = 1200
+# Minimum kept: a popup narrower or shorter than this cannot show its content.
+step = 1
+level = "simple"
+document = "theme"
+label = "Maximum width"
+description = "Widest a Flyout may be. Otherwise its size follows its content."
+aliases = ["--flyout-max-width"]
+consumers = ["popup"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "surfaces.flyout.geometry.anchor-gap"
+kind = "length"
+default = "8px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Anchor gap"
+description = "Distance between a Flyout and the module that opened it."
+aliases = ["--flyout-anchor-gap"]
+consumers = ["popup"]
+search_terms = ["spacing", "space", "distance"]
+
+[[param]]
+id = "surfaces.flyout.geometry.screen-margin"
+kind = "length"
+default = "8px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Screen margin"
+description = "Closest a Flyout comes to the screen edge, such as when it opens from the last module of a Bar, whatever its alignment."
+aliases = ["--flyout-screen-margin"]
+consumers = ["popup"]
+search_terms = ["spacing", "space", "distance", "edge"]
+
+# ── surfaces.flyout.items ──
+[[node]]
+id = "surfaces.flyout.items"
+label = "Items"
+facet = "content"
+
+# ── surfaces.flyout.items.background ──
+[[node]]
+id = "surfaces.flyout.items.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "surfaces.flyout.items.background.color"
+kind = "color"
+default = "{surfaces.common.items.background.color}"
+level = "simple"
+document = "theme"
+label = "Background"
+description = "Fill of the items inside the Flyouts."
+aliases = ["--flyout-item-background-color"]
+consumers = ["popup"]
+references = ["surfaces.common.items.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+
+# ── surfaces.flyout.composed ──
+[[node]]
+id = "surfaces.flyout.composed"
+label = "Composed"
+facet = "activation"
+link = "surfaces.common.composed"
+
+[[param]]
+id = "surfaces.flyout.composed.text"
+kind = "color"
+default = "{surfaces.common.composed.text}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the text in the Flyouts. By default it is the text color of every popup."
+aliases = ["--flyout-text-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.text", "palette.semantic.text", "palette.semantic.text-muted", "palette.text.strong"]
+search_terms = ["font color", "foreground", "text colour", "font colour"]
+
+[[param]]
+id = "surfaces.flyout.composed.muted-text"
+kind = "color"
+default = "{surfaces.common.composed.muted-text}"
+level = "advanced"
+document = "theme"
+label = "Muted text"
+description = "The softer text color of the Flyouts, used for secondary text. By default it is the muted text of every popup."
+aliases = ["--flyout-muted-text-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.muted-text", "palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "surfaces.flyout.composed.accent"
+kind = "color"
+default = "{surfaces.common.composed.accent}"
+level = "advanced"
+document = "theme"
+label = "Accent"
+description = "The accent color of the Flyouts. By default it is the accent of every popup."
+aliases = ["--flyout-accent-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.accent", "palette.primary.500", "palette.primary.300", "palette.primary.400", "palette.primary.600"]
+
+# ── surfaces.overlay ──
+[[node]]
+id = "surfaces.overlay"
+label = "Overlay"
+facet = "activation"
+summary = ["surfaces.overlay.frame.radius", "surfaces.overlay.background.material", "surfaces.overlay.background.color", "surfaces.overlay.composed.text", "surfaces.overlay.geometry.inset", "surfaces.overlay.geometry.content-max-width"]
+
+# ── surfaces.overlay.background ──
+[[node]]
+id = "surfaces.overlay.background"
+label = "Background"
+facet = "background"
+summary = ["surfaces.overlay.background.material", "surfaces.overlay.background.blur-radius", "surfaces.overlay.background.color"]
+
+[[param]]
+id = "surfaces.overlay.background.material"
+kind = "material"
+default = "{surfaces.common.background.material}"
+level = "simple"
+document = "theme"
+widget = "custom:material-grid"
+label = "Material"
+description = "What shows through the Overlays: a Windows material, a blur of what is behind it, or Glass."
+aliases = ["--overlay-background-material"]
+consumers = ["popup"]
+values = ["off", "wallpaper", "blur", "custom-glass", "acrylic", "thin", "mica", "mica-alt"]
+value_labels = { off = "No material", wallpaper = "Windows Blur", blur = "Blur", custom-glass = "Glass", acrylic = "Acrylic", thin = "Thin", mica = "Mica", mica-alt = "Mica Alt" }
+references = ["surfaces.common.background.material"]
+search_terms = ["glass", "blur", "acrylic", "mica", "backdrop"]
+
+# ── surfaces.overlay.background.veil ──
+[[node]]
+id = "surfaces.overlay.background.veil"
+label = "Veil"
+facet = "background"
+link = "surfaces.common.background.veil"
+
+[[param]]
+id = "surfaces.overlay.background.veil.color"
+kind = "color"
+default = "{surfaces.common.background.veil.color}"
+level = "simple"
+document = "theme"
+label = "Veil color"
+description = "Color Windows lays over the Acrylic and Thin materials of the Overlays, under the background color."
+aliases = ["--overlay-background-veil-color"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.color"]
+when = "surfaces.overlay.background.material in [acrylic, thin]"
+search_terms = ["veil", "acrylic", "mica", "tint"]
+
+[[param]]
+id = "surfaces.overlay.background.veil.strength"
+kind = "number"
+default = "{surfaces.common.background.veil.strength}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil strength"
+description = "How much the veil color covers the material of the Overlays. At 0 the veil is gone."
+aliases = ["--overlay-background-veil-strength"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.strength"]
+when = "surfaces.overlay.background.material in [acrylic, thin]"
+search_terms = ["veil", "transparency", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.overlay.background.veil.depth"
+kind = "number"
+default = "{surfaces.common.background.veil.depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil depth"
+description = "How deeply the veil color soaks into the blur of the Overlays. At 0 the blur is left as it is."
+aliases = ["--overlay-background-veil-depth"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.depth"]
+when = "surfaces.overlay.background.material in [acrylic, thin]"
+search_terms = ["veil", "luminosity", "darkness", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.overlay.background.blur-radius"
+kind = "length"
+default = "{surfaces.common.background.blur-radius}"
+min = 0
+max = 250
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Blur radius"
+description = "How strongly what is behind the Overlays is blurred."
+aliases = ["--overlay-background-blur-radius"]
+consumers = ["popup"]
+references = ["surfaces.common.background.blur-radius"]
+when = "surfaces.overlay.background.material in [blur, custom-glass]"
+search_terms = ["frosted", "softness", "frost"]
+
+[[param]]
+id = "surfaces.overlay.background.color"
+kind = "color"
+default = "{surfaces.common.background.color}"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Color laid over the material of the Overlays, the popups that cover the whole screen."
+aliases = ["--overlay-background-color"]
+consumers = ["popup"]
+references = ["surfaces.common.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour", "transparency", "alpha", "see-through"]
+
+# ── surfaces.overlay.background.grain ──
+[[node]]
+id = "surfaces.overlay.background.grain"
+label = "Grain"
+facet = "background"
+link = "surfaces.common.background.grain"
+
+[[param]]
+id = "surfaces.overlay.background.grain.opacity"
+kind = "number"
+default = "{surfaces.common.background.grain.opacity}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Glass grain"
+description = "Strength of the fine grain texture over the material of the Overlays."
+aliases = ["--overlay-glass-grain-opacity"]
+consumers = ["popup"]
+references = ["surfaces.common.background.grain.opacity"]
+when = "surfaces.overlay.background.material != off"
+
+[[param]]
+id = "surfaces.overlay.background.grain.size"
+kind = "length"
+default = "{surfaces.common.background.grain.size}"
+min = 8
+max = 320
+step = 8
+level = "simple"
+document = "theme"
+label = "Grain scale"
+description = "Size of the grain over the Overlays: lower values give a finer grain."
+aliases = ["--overlay-glass-grain-size"]
+consumers = ["popup"]
+references = ["surfaces.common.background.grain.size"]
+when = "surfaces.overlay.background.material != off"
+
+# ── surfaces.overlay.frame ──
+[[node]]
+id = "surfaces.overlay.frame"
+label = "Frame"
+facet = "frame"
+summary = ["surfaces.overlay.frame.radius", "surfaces.overlay.frame.border.color", "surfaces.overlay.frame.border.width.top"]
+
+[[param]]
+id = "surfaces.overlay.frame.radius"
+kind = "length"
+default = "0px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the corners of the Overlays are."
+aliases = ["--overlay-radius"]
+consumers = ["popup"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+# ── surfaces.overlay.frame.border ──
+[[node]]
+id = "surfaces.overlay.frame.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "surfaces.overlay.frame.border.color"
+kind = "color"
+default = "rgba(0, 0, 0, 0)"
+level = "simple"
+document = "theme"
+label = "Border"
+description = "Color of the border of the Overlays. Transparent by default."
+aliases = ["--overlay-border-color"]
+consumers = ["popup"]
+references = ["palette.border.default", "palette.border.subtle", "palette.primary.500"]
+
+[[node]]
+id = "surfaces.overlay.frame.border.width"
+label = "Border width"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "surfaces.overlay.frame.border.width.top"
+kind = "length"
+default = "0px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Thickness of the border of the Overlays along their top edge."
+aliases = ["--overlay-border-top-width"]
+consumers = ["popup"]
+
+[[param]]
+id = "surfaces.overlay.frame.border.width.right"
+kind = "length"
+default = "0px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Thickness of the border of the Overlays along their right edge."
+aliases = ["--overlay-border-right-width"]
+consumers = ["popup"]
+
+[[param]]
+id = "surfaces.overlay.frame.border.width.bottom"
+kind = "length"
+default = "0px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Thickness of the border of the Overlays along their bottom edge."
+aliases = ["--overlay-border-bottom-width"]
+consumers = ["popup"]
+
+[[param]]
+id = "surfaces.overlay.frame.border.width.left"
+kind = "length"
+default = "0px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Thickness of the border of the Overlays along their left edge."
+aliases = ["--overlay-border-left-width"]
+consumers = ["popup"]
+
+# ── surfaces.overlay.geometry ──
+[[node]]
+id = "surfaces.overlay.geometry"
+label = "Geometry"
+facet = "spacing"
+summary = ["surfaces.overlay.geometry.inset", "surfaces.overlay.geometry.content-max-width"]
+
+[[param]]
+id = "surfaces.overlay.geometry.inset"
+kind = "length"
+default = "32px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Content inset"
+description = "Space between the screen edges and the content of an Overlay."
+aliases = ["--overlay-inset"]
+consumers = ["popup"]
+search_terms = ["padding", "margin", "spacing"]
+
+[[param]]
+id = "surfaces.overlay.geometry.content-max-width"
+kind = "length"
+default = "960px"
+min = 320
+max = 2400
+# Minimum kept: a popup narrower or shorter than this cannot show its content.
+step = 1
+level = "simple"
+document = "theme"
+label = "Content max width"
+description = "Widest the centered content of an Overlay may be."
+aliases = ["--overlay-content-max-width"]
+consumers = ["popup"]
+search_terms = ["size", "dimension"]
+
+# ── surfaces.overlay.items ──
+[[node]]
+id = "surfaces.overlay.items"
+label = "Items"
+facet = "content"
+
+# ── surfaces.overlay.items.background ──
+[[node]]
+id = "surfaces.overlay.items.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "surfaces.overlay.items.background.color"
+kind = "color"
+default = "{surfaces.common.items.background.color}"
+level = "simple"
+document = "theme"
+label = "Background"
+description = "Fill of the items inside the Overlays."
+aliases = ["--overlay-item-background-color"]
+consumers = ["popup"]
+references = ["surfaces.common.items.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+
+# ── surfaces.overlay.composed ──
+[[node]]
+id = "surfaces.overlay.composed"
+label = "Composed"
+facet = "activation"
+link = "surfaces.common.composed"
+
+[[param]]
+id = "surfaces.overlay.composed.text"
+kind = "color"
+default = "{surfaces.common.composed.text}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the text in the Overlays. By default it is the text color of every popup."
+aliases = ["--overlay-text-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.text", "palette.semantic.text", "palette.semantic.text-muted", "palette.text.strong"]
+search_terms = ["font color", "foreground", "text colour", "font colour"]
+
+[[param]]
+id = "surfaces.overlay.composed.muted-text"
+kind = "color"
+default = "{surfaces.common.composed.muted-text}"
+level = "advanced"
+document = "theme"
+label = "Muted text"
+description = "The softer text color of the Overlays, used for secondary text. By default it is the muted text of every popup."
+aliases = ["--overlay-muted-text-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.muted-text", "palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "surfaces.overlay.composed.accent"
+kind = "color"
+default = "{surfaces.common.composed.accent}"
+level = "advanced"
+document = "theme"
+label = "Accent"
+description = "The accent color of the Overlays. By default it is the accent of every popup."
+aliases = ["--overlay-accent-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.accent", "palette.primary.500", "palette.primary.300", "palette.primary.400", "palette.primary.600"]
+
+# ── surfaces.panel ──
+[[node]]
+id = "surfaces.panel"
+label = "Panel"
+facet = "activation"
+summary = ["surfaces.panel.frame.radius", "surfaces.panel.background.material", "surfaces.panel.background.color", "surfaces.panel.composed.text", "surfaces.panel.geometry.width", "surfaces.panel.geometry.height", "surfaces.panel.geometry.anchor-gap"]
+
+# ── surfaces.panel.background ──
+[[node]]
+id = "surfaces.panel.background"
+label = "Background"
+facet = "background"
+summary = ["surfaces.panel.background.material", "surfaces.panel.background.blur-radius", "surfaces.panel.background.color"]
+
+[[param]]
+id = "surfaces.panel.background.material"
+kind = "material"
+default = "{surfaces.common.background.material}"
+level = "simple"
+document = "theme"
+widget = "custom:material-grid"
+label = "Material"
+description = "What shows through the Panels: a Windows material, a blur of what is behind it, or Glass."
+aliases = ["--panel-background-material"]
+consumers = ["popup"]
+values = ["off", "wallpaper", "blur", "custom-glass", "acrylic", "thin", "mica", "mica-alt"]
+value_labels = { off = "No material", wallpaper = "Windows Blur", blur = "Blur", custom-glass = "Glass", acrylic = "Acrylic", thin = "Thin", mica = "Mica", mica-alt = "Mica Alt" }
+references = ["surfaces.common.background.material"]
+search_terms = ["glass", "blur", "acrylic", "mica", "backdrop"]
+
+# ── surfaces.panel.background.veil ──
+[[node]]
+id = "surfaces.panel.background.veil"
+label = "Veil"
+facet = "background"
+link = "surfaces.common.background.veil"
+
+[[param]]
+id = "surfaces.panel.background.veil.color"
+kind = "color"
+default = "{surfaces.common.background.veil.color}"
+level = "simple"
+document = "theme"
+label = "Veil color"
+description = "Color Windows lays over the Acrylic and Thin materials of the Panels, under the background color."
+aliases = ["--panel-background-veil-color"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.color"]
+when = "surfaces.panel.background.material in [acrylic, thin]"
+search_terms = ["veil", "acrylic", "mica", "tint"]
+
+[[param]]
+id = "surfaces.panel.background.veil.strength"
+kind = "number"
+default = "{surfaces.common.background.veil.strength}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil strength"
+description = "How much the veil color covers the material of the Panels. At 0 the veil is gone."
+aliases = ["--panel-background-veil-strength"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.strength"]
+when = "surfaces.panel.background.material in [acrylic, thin]"
+search_terms = ["veil", "transparency", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.panel.background.veil.depth"
+kind = "number"
+default = "{surfaces.common.background.veil.depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil depth"
+description = "How deeply the veil color soaks into the blur of the Panels. At 0 the blur is left as it is."
+aliases = ["--panel-background-veil-depth"]
+consumers = ["popup"]
+references = ["surfaces.common.background.veil.depth"]
+when = "surfaces.panel.background.material in [acrylic, thin]"
+search_terms = ["veil", "luminosity", "darkness", "acrylic", "mica"]
+
+[[param]]
+id = "surfaces.panel.background.blur-radius"
+kind = "length"
+default = "{surfaces.common.background.blur-radius}"
+min = 0
+max = 250
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Blur radius"
+description = "How strongly what is behind the Panels is blurred."
+aliases = ["--panel-background-blur-radius"]
+consumers = ["popup"]
+references = ["surfaces.common.background.blur-radius"]
+when = "surfaces.panel.background.material in [blur, custom-glass]"
+search_terms = ["frosted", "softness", "frost"]
+
+[[param]]
+id = "surfaces.panel.background.color"
+kind = "color"
+default = "{surfaces.common.background.color}"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Color laid over the material of the Panels, the fixed-size popups next to their button."
+aliases = ["--panel-background-color"]
+consumers = ["popup"]
+references = ["surfaces.common.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour", "transparency", "alpha", "see-through"]
+
+# ── surfaces.panel.background.grain ──
+[[node]]
+id = "surfaces.panel.background.grain"
+label = "Grain"
+facet = "background"
+link = "surfaces.common.background.grain"
+
+[[param]]
+id = "surfaces.panel.background.grain.opacity"
+kind = "number"
+default = "{surfaces.common.background.grain.opacity}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Glass grain"
+description = "Strength of the fine grain texture over the material of the Panels."
+aliases = ["--panel-glass-grain-opacity"]
+consumers = ["popup"]
+references = ["surfaces.common.background.grain.opacity"]
+when = "surfaces.panel.background.material != off"
+
+[[param]]
+id = "surfaces.panel.background.grain.size"
+kind = "length"
+default = "{surfaces.common.background.grain.size}"
+min = 8
+max = 320
+step = 8
+level = "simple"
+document = "theme"
+label = "Grain scale"
+description = "Size of the grain over the Panels: lower values give a finer grain."
+aliases = ["--panel-glass-grain-size"]
+consumers = ["popup"]
+references = ["surfaces.common.background.grain.size"]
+when = "surfaces.panel.background.material != off"
+
+# ── surfaces.panel.frame ──
+[[node]]
+id = "surfaces.panel.frame"
+label = "Frame"
+facet = "frame"
+summary = ["surfaces.panel.frame.radius", "surfaces.panel.frame.border.color", "surfaces.panel.frame.border.width.top"]
+
+[[param]]
+id = "surfaces.panel.frame.radius"
+kind = "length"
+default = "{surfaces.common.frame.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the corners of the Panels are."
+aliases = ["--panel-radius"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.radius", "shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+# ── surfaces.panel.frame.border ──
+[[node]]
+id = "surfaces.panel.frame.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "surfaces.panel.frame.border.color"
+kind = "color"
+default = "{surfaces.common.frame.border.color}"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the border of the Panels."
+aliases = ["--panel-border-color"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.color", "palette.primary.500", "palette.border.default", "palette.border.subtle"]
+
+[[node]]
+id = "surfaces.panel.frame.border.width"
+label = "Border width"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "surfaces.panel.frame.border.width.top"
+kind = "length"
+default = "{surfaces.common.frame.border.width.top}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Thickness of the border of the Panels along their top edge."
+aliases = ["--panel-border-top-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.top", "material.border.width"]
+
+[[param]]
+id = "surfaces.panel.frame.border.width.right"
+kind = "length"
+default = "{surfaces.common.frame.border.width.right}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Thickness of the border of the Panels along their right edge."
+aliases = ["--panel-border-right-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.right", "material.border.width"]
+
+[[param]]
+id = "surfaces.panel.frame.border.width.bottom"
+kind = "length"
+default = "{surfaces.common.frame.border.width.bottom}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Thickness of the border of the Panels along their bottom edge."
+aliases = ["--panel-border-bottom-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.bottom", "material.border.width"]
+
+[[param]]
+id = "surfaces.panel.frame.border.width.left"
+kind = "length"
+default = "{surfaces.common.frame.border.width.left}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Thickness of the border of the Panels along their left edge."
+aliases = ["--panel-border-left-width"]
+consumers = ["popup"]
+references = ["surfaces.common.frame.border.width.left", "material.border.width"]
+
+# ── surfaces.panel.geometry ──
+[[node]]
+id = "surfaces.panel.geometry"
+label = "Geometry"
+facet = "spacing"
+summary = ["surfaces.panel.geometry.width", "surfaces.panel.geometry.height", "surfaces.panel.geometry.anchor-gap", "surfaces.panel.geometry.screen-margin"]
+
+[[param]]
+id = "surfaces.panel.geometry.width"
+kind = "length"
+default = "480px"
+min = 320
+max = 1200
+# Minimum kept: a popup narrower or shorter than this cannot show its content.
+step = 1
+level = "simple"
+document = "theme"
+label = "Width"
+description = "Width of the Panels."
+aliases = ["--panel-width"]
+consumers = ["popup"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "surfaces.panel.geometry.height"
+kind = "length"
+default = "720px"
+min = 320
+max = 1600
+# Minimum kept: a popup narrower or shorter than this cannot show its content.
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the Panels."
+aliases = ["--panel-height"]
+consumers = ["popup"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "surfaces.panel.geometry.anchor-gap"
+kind = "length"
+default = "20px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Anchor gap"
+description = "Distance between a Panel and the module that opened it."
+aliases = ["--panel-anchor-gap"]
+consumers = ["popup"]
+search_terms = ["spacing", "space", "distance"]
+
+[[param]]
+id = "surfaces.panel.geometry.screen-margin"
+kind = "length"
+default = "8px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Screen margin"
+description = "Closest a Panel comes to the screen edge, such as when it opens from the last module of a Bar, whatever its alignment."
+aliases = ["--panel-screen-margin"]
+consumers = ["popup"]
+search_terms = ["spacing", "space", "distance", "edge"]
+
+# ── surfaces.panel.items ──
+[[node]]
+id = "surfaces.panel.items"
+label = "Items"
+facet = "content"
+
+# ── surfaces.panel.items.background ──
+[[node]]
+id = "surfaces.panel.items.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "surfaces.panel.items.background.color"
+kind = "color"
+default = "{surfaces.common.items.background.color}"
+level = "simple"
+document = "theme"
+label = "Background"
+description = "Fill of the items inside the Panels."
+aliases = ["--panel-item-background-color"]
+consumers = ["popup"]
+references = ["surfaces.common.items.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+
+# ── surfaces.panel.composed ──
+[[node]]
+id = "surfaces.panel.composed"
+label = "Composed"
+facet = "activation"
+link = "surfaces.common.composed"
+
+[[param]]
+id = "surfaces.panel.composed.text"
+kind = "color"
+default = "{surfaces.common.composed.text}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the text in the Panels. By default it is the text color of every popup."
+aliases = ["--panel-text-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.text", "palette.semantic.text", "palette.semantic.text-muted", "palette.text.strong"]
+search_terms = ["font color", "foreground", "text colour", "font colour"]
+
+[[param]]
+id = "surfaces.panel.composed.muted-text"
+kind = "color"
+default = "{surfaces.common.composed.muted-text}"
+level = "advanced"
+document = "theme"
+label = "Muted text"
+description = "The softer text color of the Panels, used for secondary text. By default it is the muted text of every popup."
+aliases = ["--panel-muted-text-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.muted-text", "palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[param]]
+id = "surfaces.panel.composed.accent"
+kind = "color"
+default = "{surfaces.common.composed.accent}"
+level = "advanced"
+document = "theme"
+label = "Accent"
+description = "The accent color of the Panels. By default it is the accent of every popup."
+aliases = ["--panel-accent-color"]
+consumers = ["popup"]
+references = ["surfaces.common.composed.accent", "palette.primary.500", "palette.primary.300", "palette.primary.400", "palette.primary.600"]

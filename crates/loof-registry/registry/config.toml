@@ -1,0 +1,2229 @@
+# Config registry: the former config schema's 87
+# `[[param]]`/17 `[[module]]` entries, ported into the canonical registry as `document = "config"`
+# params. `key` on every param carries the real `loof.toml` field/option name (dotted path for a
+# root-level default, bare option name for a Module occurrence — resolved against the surface/
+# occurrence in scope by the caller); the canonical `id` only orders and places the param in the
+# editing tree. A param has `live = false` (a restart applies it) unless a running shell applies it
+# on its own: the Launcher's settings, the six module-list zones (`bar|dock.start|center|end`:
+# adding, removing, reordering or moving Modules, `loof_ipc::live_config`), the Dock's
+# auto-hide and handle (`dock.auto-hide*`, `dock.collapsed-hint*`), its place above or under the
+# windows (`dock.on-top`), with their `dock.defaults.*` twins, the edge, thickness and reserved space of a Bar or a Dock (`bar|dock.edge`, `.thickness`,
+# `.reserved`, `dock.reserves-space`, with their `defaults` twins: the window moves at the preview,
+# the band follows once the gesture is still), the name, presence and screen of a Bar or a Dock
+# (`bar|dock.name`, `.enabled`, `.monitor`: applied at Save by relaunching the host alone with the
+# new set of surfaces, never at a preview), `behavior.fullscreen-saving`,
+# `behavior.hide-taskbar` and `behavior.customize-modifier`, and the inert ones a running shell has nothing to apply of
+# (`behavior.version`, and `dock.pinned`, read by a migration at startup). No param is left with `live = false`: the flag stays for an installed Module's options.
+# `loof-core` tests keep this flag and `live_config` in step. All have `level = "simple"` (config has
+# no simple/advanced split yet).
+#
+# Placement:
+# - `behavior.*` — app-wide settings with no Theme sibling (version, taskbar, fullscreen saving,
+#   the key that opens a module's Customize menu).
+# - `bar.defaults.*` / `dock.defaults.*` — the former `[defaults.bar]`/`[defaults.dock]` tables,
+#   one param per inheritable key (the two former `scope = "root", type = "table"` container rows
+#   are dropped: they documented a table, not a setting — replaced by these two nodes). A key
+#   documented once with a type-contextual default (`"44 (bar) / 110 (dock)"`) becomes one param
+#   per surface type, each with its own scalar default — `bar.defaults.height` / `dock.defaults.
+#   height`, not a `{bar}`/`{dock}` alias (this isn't Theme structural inheritance).
+# - `bar.*` / `dock.*` (direct children of the existing Theme nodes) — the former
+#   `scope = "surface"` occurrence fields, split the same way when the source key has no
+#   `applies_to` (implicitly both) or `applies_to = "bar,dock"`. The former `key = "type"` has no
+#   param here: which file/node a param lives in already says whether the surface is a bar or a
+#   dock, so a redundant editable "type" field would never make sense — its 87-param slot is spent
+#   here as a documented, deliberate exclusion, not folded into the 1:1 count elsewhere.
+# - `modules.<type>.*` — the former `scope = "module"` options, one param per option, `key` the
+#   option's own snake_case name. `modules.applications`, `modules.separator` and `modules.tray`
+#   already exist as Theme nodes (`modules.toml`) and gain config children here (for
+#   example, `modules.tray` for the pre-registry schema's `systray`:
+#   the node keeps the Theme id, `key = "systray"` on the node itself carries the real
+#   Module type name). Every other module type gets a new, config-only node, so a
+#   later Theme appearance for it has a place to attach to.
+# - The former "compatibility input" params (`notifications`/`system_menu`'s pre-Panel
+#   `width`/`height`/`gap`, superseded by the matching Theme Surface) are not declared: like every option nothing reads any more, they left the registry, and `loof-core`
+#   takes them out of a file that still holds one (`Config::remove_former_module_options`).
+#
+# Grouping: a `modules.<type>.*` param may carry `group = "<Title>"`, the short English title of
+# the Settings section it is shown in (Module defaults and a Module's inspector alike). Sections
+# follow the first appearance of their group in this file and the params of one group stay
+# contiguous (`build.rs` checks it); options without a group open the page under "Options".
+
+schema = 1
+domain = "config"
+
+# ── behavior ──────────────────────────────────────────────────────────────────
+
+[[node]]
+id = "behavior"
+label = "Behavior"
+facet = "activation"
+parent = "foundations"
+
+[[param]]
+id = "behavior.version"
+kind = "integer"
+default = "8"
+level = "simple"
+document = "config"
+label = "Config document version"
+description = "Version of the settings file format, kept up to date by gloof. An older file is updated automatically, with a backup. Do not change it by hand."
+key = "version"
+live = true
+
+[[param]]
+id = "behavior.hide-taskbar"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Hide the native taskbar"
+description = "Hides the Windows taskbar once your Bars and Docks are on screen. gloof shows it again when it stops; restarting Windows Explorer also brings it back."
+key = "hide_taskbar"
+live = true
+
+[[param]]
+id = "behavior.fullscreen-saving"
+kind = "enum"
+values = ["normal", "economy", "standby"]
+value_labels = { normal = "Keep running", economy = "Slow down", standby = "Pause" }
+value_descriptions = { normal = "Nothing changes: Blur and Glass stay live and Gloofy keeps moving.", economy = "Blur and Glass refresh 4 times a second; Gloofy holds still.", standby = "Blur and Glass freeze on their last image; Gloofy holds still." }
+default = "economy"
+level = "simple"
+document = "config"
+label = "While an app is fullscreen"
+description = "What the Bars and Docks still in view do while an app runs fullscreen: those on other screens, and a Dock that stays over the app. Those on the fullscreen screen always pause. Modules keep updating in every mode."
+key = "fullscreen_saving"
+live = true
+
+[[param]]
+id = "behavior.customize-modifier"
+kind = "enum"
+values = ["shift", "ctrl"]
+value_labels = { shift = "Shift", ctrl = "Ctrl" }
+default = "shift"
+level = "simple"
+document = "config"
+label = "Customize with right-click plus"
+description = "The key to hold while you right-click a Bar or a Dock to open its customization menu, on a module (customize it, remove it, add another) or on the free background. A right-click alone only does what the module does."
+key = "customize_modifier"
+live = true
+search_terms = ["right-click", "context menu", "modifier", "customize", "shift", "ctrl"]
+
+# ── launcher ──────────────────────────────────────────────────────────────────
+# The keyboard Launcher: a root `[launcher]` table of gloof.toml, not part of
+# `behavior.*`. Off by default, no default shortcut: Settings captures it. Its look (the Theme
+# params of the search field, the items, the frame) is in launcher.toml, under the same node.
+
+[[node]]
+id = "launcher"
+label = "Launcher"
+facet = "activation"
+parent = "objects"
+summary = ["launcher.background.color", "launcher.frame.radius", "launcher.items.radius", "launcher.items.selected-background"]
+search_terms = ["search box", "spotlight", "run"]
+
+[[param]]
+id = "launcher.enabled"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Enable the Launcher"
+description = "Turns on the Launcher: a search box, opened with a keyboard shortcut, that starts an app or a gloof command. It does not replace the Start menu or Windows search, and never takes over the Windows key."
+key = "enabled"
+live = true
+
+[[param]]
+id = "launcher.shortcut"
+kind = "string"
+default = ""
+when = "launcher.enabled = true"
+level = "simple"
+document = "config"
+label = "Shortcut"
+description = "The keys that open and close the Launcher: Ctrl, Alt or Shift (Win may be added) plus one key, such as Ctrl+Alt+Space. If another program already uses them, gloof tells you."
+key = "shortcut"
+max_length = 40
+live = true
+
+[[param]]
+id = "launcher.presentation"
+kind = "enum"
+values = ["flyout", "fullscreen"]
+value_labels = { flyout = "Flyout", fullscreen = "Fullscreen" }
+value_descriptions = { flyout = "A card on the desktop, the rest of the screen left as it is", fullscreen = "Over the whole screen, with the look of the Theme's Overlay" }
+default = "flyout"
+when = "launcher.enabled = true"
+level = "simple"
+document = "config"
+label = "Presentation"
+description = "How the Launcher appears: as a card on the desktop, or over the whole screen. Each takes its look from the matching popup of the Theme."
+key = "presentation"
+live = true
+
+[[param]]
+id = "launcher.width"
+kind = "integer"
+unit = "px"
+min = 400
+max = 960
+step = 10
+default = "560"
+when = "launcher.enabled = true"
+level = "simple"
+document = "config"
+label = "Width"
+description = "Width of the Launcher card. Its position and number of rows do not change."
+key = "width"
+live = true
+
+[[param]]
+id = "launcher.fullscreen"
+kind = "enum"
+values = ["ignore", "open"]
+value_labels = { ignore = "Ignore", open = "Open anyway" }
+value_descriptions = { ignore = "The shortcut does nothing over a fullscreen app", open = "The Launcher opens over the fullscreen app" }
+default = "ignore"
+when = "launcher.enabled = true"
+level = "simple"
+document = "config"
+label = "While an app is fullscreen"
+description = "What the shortcut does while an app runs fullscreen."
+key = "fullscreen"
+live = true
+
+# ── bar.defaults / dock.defaults ─────────────────────────────────────────────
+# The former [defaults.bar]/[defaults.dock] tables: one param per inheritable key, an individual
+# [[surface]] value always wins over it.
+
+[[node]]
+id = "bar.defaults"
+label = "Defaults"
+facet = "activation"
+
+[[param]]
+id = "bar.defaults.edge"
+kind = "enum"
+widget = "visual"
+values = ["top", "bottom"]
+value_labels = { top = "Top", bottom = "Bottom" }
+value_descriptions = { top = "Along the top edge of the screen", bottom = "Along the bottom edge of the screen" }
+default = "top"
+level = "simple"
+document = "config"
+label = "Default anchor edge"
+description = "The screen edge every Bar sits on, unless a Bar sets its own."
+key = "edge"
+live = true
+
+[[param]]
+id = "bar.defaults.thickness"
+kind = "number"
+unit = "px"
+min = 1
+max = 4096
+step = 1
+slider_max = 160
+default = "44"
+level = "simple"
+document = "config"
+label = "Default bar thickness"
+description = "How thick every Bar is, from its screen edge, unless a Bar sets its own."
+key = "thickness"
+live = true
+
+
+[[param]]
+id = "bar.defaults.reserved"
+kind = "number"
+unit = "px"
+min = 0
+max = 4096
+step = 1
+slider_max = 160
+default = "44"
+level = "simple"
+document = "config"
+label = "Default reserved space"
+description = "How much of the screen edge maximized windows leave free for every Bar, unless a Bar sets its own. 0 lets Bars float over windows. An auto-hiding Bar reserves nothing."
+when = "bar.defaults.auto-hide = false"
+key = "reserved"
+live = true
+
+[[param]]
+id = "bar.defaults.auto-hide"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Default auto-hide"
+description = "Hides every Bar until the pointer rests on its screen edge, unless a Bar sets its own. An auto-hiding Bar comes out above the windows and reserves nothing."
+key = "auto_hide"
+live = true
+search_terms = ["visibility", "hide bar", "autohide", "hide automatically"]
+
+[[param]]
+id = "bar.defaults.auto-hide-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 3000
+slider_step = 50
+default = "800"
+when = "bar.defaults.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Default auto-hide delay"
+description = "How long every auto-hiding Bar waits, once the pointer leaves it, before it hides, unless a Bar sets its own."
+key = "auto_hide_delay"
+live = true
+
+[[param]]
+id = "bar.defaults.auto-hide-wake"
+kind = "integer"
+unit = "px"
+min = 1
+max = 1024
+step = 1
+slider_max = 32
+default = "4"
+when = "bar.defaults.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Default wake-zone thickness"
+description = "How thick the strip along the screen edge is where resting the pointer brings an auto-hiding Bar back, unless a Bar sets its own. It runs along the whole edge of the screen."
+key = "auto_hide_wake"
+live = true
+
+[[param]]
+id = "bar.defaults.auto-hide-wake-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 500
+slider_step = 10
+default = "50"
+when = "bar.defaults.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Default wake dwell time"
+description = "How long the pointer must rest on the screen edge before an auto-hiding Bar comes back, unless a Bar sets its own, so that passing over to another screen does not wake it."
+key = "auto_hide_wake_delay"
+live = true
+
+[[node]]
+id = "dock.defaults"
+label = "Defaults"
+facet = "activation"
+
+[[param]]
+id = "dock.defaults.edge"
+kind = "enum"
+widget = "visual"
+values = ["top", "bottom", "left", "right"]
+value_labels = { top = "Top", bottom = "Bottom", left = "Left", right = "Right" }
+value_descriptions = { top = "Along the top edge of the screen", bottom = "Along the bottom edge of the screen", left = "Down the left edge of the screen", right = "Down the right edge of the screen" }
+default = "bottom"
+level = "simple"
+document = "config"
+label = "Default anchor edge"
+description = "The screen edge every Dock sits on, unless a Dock sets its own."
+key = "edge"
+live = true
+
+[[param]]
+id = "dock.defaults.thickness"
+kind = "number"
+unit = "px"
+min = 1
+max = 4096
+step = 1
+slider_max = 400
+default = "110"
+level = "simple"
+document = "config"
+label = "Default minimum thickness"
+description = "The smallest thickness of every Dock, from its screen edge, unless a Dock sets its own. A Dock grows when its magnified or dragged icons need more room."
+key = "thickness"
+live = true
+
+[[param]]
+id = "dock.defaults.reserved"
+kind = "number"
+unit = "px"
+min = 1
+max = 4096
+step = 1
+slider_max = 400
+default = "64"
+when = "dock.defaults.reserves-space = true"
+level = "simple"
+document = "config"
+label = "Default reserved space"
+description = "How much of the screen edge maximized windows leave free for every Dock that reserves screen space, unless a Dock sets its own."
+key = "reserved"
+live = true
+
+[[param]]
+id = "dock.defaults.reserves-space"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Default reserve screen space"
+description = "Keeps maximized windows out of every Dock's strip of screen, unless a Dock sets its own. Off, maximized windows use the whole screen. An auto-hiding Dock reserves nothing."
+when = "dock.defaults.auto-hide = false"
+key = "reserves_space"
+live = true
+search_terms = ["reserve screen space", "reserve space", "reserved space", "maximized windows", "work area", "appbar"]
+
+[[param]]
+id = "dock.defaults.on-top"
+kind = "bool"
+default = "true"
+when = "dock.defaults.auto-hide = false"
+level = "simple"
+document = "config"
+label = "Default stay above windows"
+description = "Keeps every Dock above the windows, unless a Dock sets its own. Off, windows can cover the Docks, which show again with the desktop."
+key = "on_top"
+live = true
+search_terms = ["stay above windows", "visibility", "always on top", "windows can cover", "above windows", "below windows", "topmost"]
+
+[[param]]
+id = "dock.defaults.auto-hide"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Default auto-hide"
+description = "Hides every Dock until the pointer rests on its screen edge, unless a Dock sets its own. An auto-hiding Dock comes out above the windows and reserves nothing."
+key = "auto_hide"
+live = true
+search_terms = ["visibility", "hide dock", "autohide", "hide automatically"]
+
+[[param]]
+id = "dock.defaults.auto-hide-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 3000
+slider_step = 50
+default = "800"
+when = "dock.defaults.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Default auto-hide delay"
+description = "How long every auto-hiding Dock waits, once the pointer leaves it, before it hides, unless a Dock sets its own."
+key = "auto_hide_delay"
+live = true
+
+[[param]]
+id = "dock.defaults.auto-hide-wake"
+kind = "integer"
+unit = "px"
+min = 1
+max = 1024
+step = 1
+slider_max = 32
+default = "4"
+when = "dock.defaults.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Default wake-zone thickness"
+description = "How thick the strip along the screen edge is where resting the pointer brings an auto-hiding Dock back, unless a Dock sets its own."
+key = "auto_hide_wake"
+live = true
+
+[[param]]
+id = "dock.defaults.auto-hide-wake-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 500
+slider_step = 10
+default = "50"
+when = "dock.defaults.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Default wake dwell time"
+description = "How long the pointer must rest on the screen edge before an auto-hiding Dock comes back, unless a Dock sets its own."
+key = "auto_hide_wake_delay"
+live = true
+
+[[param]]
+id = "dock.defaults.collapsed-hint"
+kind = "enum"
+values = ["handle", "none"]
+value_labels = { handle = "Handle", none = "Nothing" }
+value_descriptions = { handle = "Leave a thin rounded handle at the screen edge while the Dock is hidden.", none = "Leave nothing on screen while the Dock is hidden." }
+default = "handle"
+when = "dock.defaults.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Default collapsed hint"
+description = "What stays at the screen edge while an auto-hiding Dock is hidden, unless a Dock sets its own."
+key = "collapsed_hint"
+live = true
+
+[[param]]
+id = "dock.defaults.collapsed-hint-width"
+kind = "enum"
+values = ["dock", "fixed"]
+value_labels = { dock = "Dock length", fixed = "Fixed" }
+value_descriptions = { dock = "The handle is as long as the Dock and sits where the Dock comes back.", fixed = "The handle has a fixed length, centred on the Dock." }
+default = "dock"
+when = "dock.defaults.collapsed-hint = handle"
+level = "simple"
+document = "config"
+label = "Default handle width"
+description = "How long the handle of a hidden Dock is along the screen edge, unless a Dock sets its own."
+key = "collapsed_hint_width"
+live = true
+
+[[param]]
+id = "dock.defaults.collapsed-hint-fixed-width"
+kind = "integer"
+unit = "px"
+min = 8
+max = 4096
+step = 1
+slider_max = 256
+default = "36"
+when = "dock.defaults.collapsed-hint-width = fixed"
+level = "simple"
+document = "config"
+label = "Default fixed handle width"
+description = "Length of a fixed-length handle, unless a Dock sets its own. On a side edge it is a height."
+key = "collapsed_hint_fixed_width"
+live = true
+
+# ── bar.* / dock.* — surface occurrence fields ───────────────────────────────
+# Direct children of the existing Theme nodes `bar`/`dock`: the former
+# `scope = "surface"` fields of one [[surface]] declaration. `key = "type"` has no param (see the
+# file header) — which file/node this lives in already says bar or dock.
+
+[[param]]
+id = "bar.name"
+kind = "string"
+default = "(required, unique)"
+level = "simple"
+document = "config"
+label = "Name"
+description = "The Bar's name, unique among your Bars and Docks: up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or a digit. Capitals are turned into lowercase."
+key = "name"
+live = true
+
+[[param]]
+id = "dock.name"
+kind = "string"
+default = "(required, unique)"
+level = "simple"
+document = "config"
+label = "Name"
+description = "The Dock's name, unique among your Bars and Docks: up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or a digit. Capitals are turned into lowercase."
+key = "name"
+live = true
+
+[[param]]
+id = "bar.enabled"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+label = "On the desktop"
+description = "Whether the Bar is on the desktop. Turned off, it keeps its settings, modules and pinned apps but takes no room on screen. At least one Bar or Dock always stays on."
+key = "enabled"
+live = true
+
+[[param]]
+id = "dock.enabled"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+label = "On the desktop"
+description = "Whether the Dock is on the desktop. Turned off, it keeps its settings, modules and pinned apps but takes no room on screen. At least one Bar or Dock always stays on."
+key = "enabled"
+live = true
+
+[[param]]
+id = "bar.edge"
+kind = "enum"
+widget = "visual"
+values = ["top", "bottom"]
+value_labels = { top = "Top", bottom = "Bottom" }
+value_descriptions = { top = "Along the top edge of the screen", bottom = "Along the bottom edge of the screen" }
+default = "top"
+level = "simple"
+document = "config"
+label = "Anchor edge"
+description = "The screen edge the Bar sits on."
+key = "edge"
+live = true
+
+[[param]]
+id = "dock.edge"
+kind = "enum"
+widget = "visual"
+values = ["top", "bottom", "left", "right"]
+value_labels = { top = "Top", bottom = "Bottom", left = "Left", right = "Right" }
+value_descriptions = { top = "Along the top edge of the screen", bottom = "Along the bottom edge of the screen", left = "Down the left edge of the screen", right = "Down the right edge of the screen" }
+default = "bottom"
+level = "simple"
+document = "config"
+label = "Anchor edge"
+description = "The screen edge the Dock sits on."
+key = "edge"
+live = true
+
+[[param]]
+id = "dock.thickness"
+kind = "number"
+unit = "px"
+min = 1
+max = 4096
+step = 1
+slider_max = 400
+default = "110"
+level = "simple"
+document = "config"
+label = "Minimum thickness"
+description = "The smallest thickness of the Dock, from its screen edge. The Dock grows when its magnified or dragged icons need more room. It does not change the space kept free for the Dock."
+key = "thickness"
+live = true
+
+[[param]]
+id = "bar.thickness"
+kind = "number"
+unit = "px"
+min = 1
+max = 4096
+step = 1
+slider_max = 160
+default = "44"
+level = "simple"
+document = "config"
+label = "Bar thickness"
+description = "How thick the Bar is, from its screen edge. Thinner than the reserved space leaves a gap between the Bar and maximized windows; thicker lets the Bar cover their edge."
+key = "thickness"
+live = true
+
+
+[[param]]
+id = "bar.reserved"
+kind = "number"
+unit = "px"
+min = 0
+max = 4096
+step = 1
+slider_max = 160
+default = "44"
+level = "simple"
+document = "config"
+label = "Reserved space"
+description = "How much of the screen edge maximized windows leave free for the Bar. 0 reserves nothing: the Bar floats over windows. An auto-hiding Bar reserves nothing."
+when = "bar.auto-hide = false"
+key = "reserved"
+live = true
+
+[[param]]
+id = "bar.auto-hide"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Auto-hide"
+description = "Hides the Bar until the pointer rests on its screen edge, and hides it again once the pointer has left it for a moment. It comes out above the windows and reserves nothing."
+key = "auto_hide"
+live = true
+search_terms = ["visibility", "hide bar", "autohide", "hide automatically"]
+
+[[param]]
+id = "bar.auto-hide-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 3000
+slider_step = 50
+default = "800"
+when = "bar.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Auto-hide delay"
+description = "How long the Bar waits, once the pointer leaves it, before it hides."
+key = "auto_hide_delay"
+live = true
+
+[[param]]
+id = "bar.auto-hide-wake"
+kind = "integer"
+unit = "px"
+min = 1
+max = 1024
+step = 1
+slider_max = 32
+default = "4"
+when = "bar.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Wake-zone thickness"
+description = "How thick the strip along the screen edge is where resting the pointer brings the Bar back. It runs along the whole edge of the screen."
+key = "auto_hide_wake"
+live = true
+
+[[param]]
+id = "bar.auto-hide-wake-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 500
+slider_step = 10
+default = "50"
+when = "bar.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Wake dwell time"
+description = "How long the pointer must rest on the screen edge before the Bar comes back, so that passing over to another screen does not wake it."
+key = "auto_hide_wake_delay"
+live = true
+
+[[param]]
+id = "dock.reserved"
+kind = "number"
+unit = "px"
+min = 1
+max = 4096
+step = 1
+slider_max = 400
+default = "64"
+when = "dock.reserves-space = true"
+level = "simple"
+document = "config"
+label = "Reserved space"
+description = "How much of the screen edge maximized windows leave free for the Dock. It does not change the Dock's thickness."
+key = "reserved"
+live = true
+
+[[param]]
+id = "dock.reserves-space"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Reserve screen space"
+description = "Keeps maximized windows out of the Dock's strip of screen. Off, maximized windows use the whole screen. An auto-hiding Dock reserves nothing. A Bar has no such switch: it keeps its space unless its reserved space is 0 or it auto-hides."
+when = "dock.auto-hide = false"
+key = "reserves_space"
+live = true
+search_terms = ["reserve space", "reserved space", "maximized windows", "work area", "appbar"]
+
+[[param]]
+id = "dock.on-top"
+kind = "bool"
+default = "true"
+when = "dock.auto-hide = false"
+level = "simple"
+document = "config"
+label = "Stay above windows"
+description = "Keeps the Dock above the windows. Off, any window can cover the Dock, and it shows again with the desktop."
+key = "on_top"
+live = true
+search_terms = ["visibility", "always on top", "windows can cover", "above windows", "below windows", "topmost"]
+
+[[param]]
+id = "bar.monitor"
+kind = "string"
+default = "primary"
+level = "simple"
+document = "config"
+label = "Monitor"
+description = "The screen the Bar is on: the main screen, or a given screen. If that screen is unplugged, the Bar comes back when it is plugged in again; if no Bar is left on screen, the first Bar moves to the main screen so that Settings stays within reach."
+key = "monitor"
+live = true
+
+[[param]]
+id = "dock.monitor"
+kind = "string"
+default = "primary"
+level = "simple"
+document = "config"
+label = "Monitor"
+description = "The screen the Dock is on: the main screen, or a given screen. If that screen is unplugged, the Dock comes back when it is plugged in again; if no Bar is left on screen, the first Bar moves to the main screen so that Settings stays within reach."
+key = "monitor"
+live = true
+
+[[param]]
+id = "dock.auto-hide"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Auto-hide"
+description = "Hides the Dock until the pointer rests on its screen edge, and hides it again once the pointer has left it for a moment. It comes out above the windows and reserves nothing."
+key = "auto_hide"
+live = true
+search_terms = ["visibility", "hide dock", "autohide", "hide automatically"]
+
+[[param]]
+id = "dock.auto-hide-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 3000
+slider_step = 50
+default = "800"
+when = "dock.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Auto-hide delay"
+description = "How long the Dock waits, once the pointer leaves it, before it hides."
+key = "auto_hide_delay"
+live = true
+
+[[param]]
+id = "dock.auto-hide-wake"
+kind = "integer"
+unit = "px"
+min = 1
+max = 1024
+step = 1
+slider_max = 32
+default = "4"
+when = "dock.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Wake-zone thickness"
+description = "How thick the strip along the screen edge is where resting the pointer brings the Dock back. It runs along the whole edge of the screen."
+key = "auto_hide_wake"
+live = true
+
+[[param]]
+id = "dock.auto-hide-wake-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 60000
+step = 1
+slider_max = 500
+slider_step = 10
+default = "50"
+when = "dock.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Wake dwell time"
+description = "How long the pointer must rest on the screen edge before the Dock comes back, so that passing over to another screen does not wake it."
+key = "auto_hide_wake_delay"
+live = true
+
+[[param]]
+id = "dock.collapsed-hint"
+kind = "enum"
+values = ["handle", "none"]
+value_labels = { handle = "Handle", none = "Nothing" }
+value_descriptions = { handle = "Leave a thin rounded handle at the screen edge while the Dock is hidden.", none = "Leave nothing on screen while the Dock is hidden." }
+default = "handle"
+when = "dock.auto-hide = true"
+level = "simple"
+document = "config"
+label = "Collapsed hint"
+description = "What stays at the screen edge while the Dock is hidden. The handle lets clicks through, takes the accent color, brightens as the pointer comes near and disappears under a fullscreen app."
+key = "collapsed_hint"
+live = true
+
+[[param]]
+id = "dock.collapsed-hint-width"
+kind = "enum"
+values = ["dock", "fixed"]
+value_labels = { dock = "Dock length", fixed = "Fixed" }
+value_descriptions = { dock = "The handle is as long as the Dock and sits where the Dock comes back.", fixed = "The handle has a fixed length, centred on the Dock." }
+default = "dock"
+when = "dock.collapsed-hint = handle"
+level = "simple"
+document = "config"
+label = "Handle width"
+description = "How long the handle of the hidden Dock is along the screen edge: as long as the Dock, or a fixed length."
+key = "collapsed_hint_width"
+live = true
+
+[[param]]
+id = "dock.collapsed-hint-fixed-width"
+kind = "integer"
+unit = "px"
+min = 8
+max = 4096
+step = 1
+slider_max = 256
+default = "36"
+when = "dock.collapsed-hint-width = fixed"
+level = "simple"
+document = "config"
+label = "Fixed handle width"
+description = "Length of the handle, centred on the Dock. On a side edge it is a height."
+key = "collapsed_hint_fixed_width"
+live = true
+
+[[param]]
+id = "bar.start"
+kind = "module list"
+default = "[]"
+level = "simple"
+document = "config"
+label = "Start zone"
+description = "The modules at the left end of the Bar, in order."
+key = "start"
+live = true
+
+[[param]]
+id = "dock.start"
+kind = "module list"
+default = "[]"
+level = "simple"
+document = "config"
+label = "Start zone"
+description = "The modules at the start of the Dock: on the left, or at the top of a Dock on a side edge."
+key = "start"
+live = true
+
+[[param]]
+id = "bar.center"
+kind = "module list"
+default = "[]"
+level = "simple"
+document = "config"
+label = "Centre zone"
+description = "The modules in the middle of the Bar, in order."
+key = "center"
+live = true
+
+[[param]]
+id = "dock.center"
+kind = "module list"
+default = "[]"
+level = "simple"
+document = "config"
+label = "Centre zone"
+description = "The modules in the middle of the Dock, in order: those listed before the apps come before them, the others after."
+key = "center"
+live = true
+
+[[param]]
+id = "bar.end"
+kind = "module list"
+default = "[]"
+level = "simple"
+document = "config"
+label = "End zone"
+description = "The modules at the right end of the Bar, in order."
+key = "end"
+live = true
+
+[[param]]
+id = "dock.end"
+kind = "module list"
+default = "[]"
+level = "simple"
+document = "config"
+label = "End zone"
+description = "The modules at the end of the Dock: on the right, or at the bottom of a Dock on a side edge."
+key = "end"
+live = true
+
+[[param]]
+id = "dock.pinned"
+kind = "pinned list"
+default = "[]"
+level = "simple"
+document = "config"
+label = "Pinned apps (migration only)"
+description = "Only read to bring pinned apps over from an older file: gloof moves them to the Dock's own list, then removes them from here. Pin and unpin apps from the Dock itself."
+key = "pinned"
+live = true
+
+# ── modules.applications (config; Theme node already declared in modules.toml) ──
+
+[[param]]
+id = "modules.applications.show"
+kind = "enum"
+widget = "visual"
+values = ["all", "pinned", "running"]
+value_labels = { all = "Pinned and running", pinned = "Pinned only", running = "Running only" }
+value_descriptions = { all = "List pinned apps and every running app.", pinned = "List pinned apps only: the module works as a launcher.", running = "List running apps only, pinned or not." }
+default = "all"
+level = "simple"
+document = "config"
+group = "Listing"
+label = "Listed applications"
+description = "Which apps the list shows: pinned and running apps, pinned apps only (a launcher), or running apps only. On a Bar, pinned apps come first, in the order they were pinned."
+key = "show"
+live = true
+
+[[param]]
+id = "modules.applications.group-pinned"
+kind = "enum"
+widget = "visual"
+values = ["start", "end", "ungrouped"]
+value_labels = { start = "Group at start", end = "Group at end", ungrouped = "Keep drag order" }
+value_descriptions = { start = "Keep pinned apps together at the start.", end = "Keep pinned apps together at the end.", ungrouped = "Keep pinned and running apps in the order you dragged them into." }
+default = "start"
+applies_to = "dock"
+when = "modules.applications.show = all"
+level = "simple"
+document = "config"
+group = "Listing"
+label = "Pinned apps"
+description = "Where pinned apps sit among running apps: together at the start, together at the end, or in the order you dragged them into."
+key = "group_pinned"
+live = true
+
+[[param]]
+id = "modules.applications.separator"
+kind = "bool"
+default = "true"
+applies_to = "dock"
+when = "modules.applications.group-pinned = start or end"
+level = "simple"
+document = "config"
+group = "Listing"
+label = "Separator"
+description = "Draws a separator between the pinned apps and the running apps that are not pinned, when there are both."
+key = "separator"
+live = true
+
+[[param]]
+id = "modules.applications.windows"
+kind = "enum"
+widget = "visual"
+values = ["all", "this_monitor"]
+value_labels = { all = "All monitors", this_monitor = "This monitor only" }
+value_descriptions = { all = "Show windows from every screen.", this_monitor = "Show only windows on the screen of this Bar or Dock." }
+default = "all"
+when = "modules.applications.show != pinned"
+level = "simple"
+document = "config"
+group = "Listing"
+label = "Window scope"
+description = "Whose windows the list shows: those on every screen, or only those on the screen of this Bar or Dock. Unless you choose, a Dock shows every screen and a Bar only its own."
+key = "windows"
+live = true
+
+[[param]]
+id = "modules.applications.max-visible"
+kind = "integer"
+unit = "apps"
+min = 0
+max = 64
+step = 1
+default = "0"
+applies_to = "bar"
+level = "simple"
+document = "config"
+group = "Listing"
+label = "Visible applications"
+description = "How many apps the Bar shows before the others go into an overflow popup. 0 shows as many as fit: pinned apps stay, and the apps you used least recently go first."
+key = "max_visible"
+live = true
+
+[[param]]
+id = "modules.applications.preview"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+group = "Window list"
+label = "Window list on hover"
+description = "Shows the windows of a running app when the pointer rests on its icon, as a list of titles or as thumbnails."
+key = "preview"
+live = true
+
+[[param]]
+id = "modules.applications.preview-layout"
+kind = "enum"
+widget = "visual"
+values = ["list", "row", "column", "grid"]
+value_labels = { list = "List", row = "Row", column = "Column", grid = "Grid" }
+value_descriptions = { list = "One line per window, with its icon and title, led by a small thumbnail when Thumbnails is on", row = "Thumbnails side by side", column = "Thumbnails stacked", grid = "Thumbnails in a roughly square grid" }
+default = "list"
+level = "simple"
+document = "config"
+group = "Window list"
+label = "Layout"
+description = "How the windows of an app are shown when the pointer rests on its icon: a list, or thumbnails in a row, a column or a grid."
+key = "preview_layout"
+live = true
+
+[[param]]
+id = "modules.applications.preview-thumbnails"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+group = "Window list"
+label = "Thumbnails"
+description = "Adds a small live thumbnail at the start of each line of the List layout. Row, Column and Grid always show thumbnails."
+when = "modules.applications.preview-layout = list"
+key = "preview_thumbnails"
+live = true
+
+[[param]]
+id = "modules.applications.show-window-counter"
+kind = "bool"
+default = "true"
+applies_to = "dock"
+level = "simple"
+document = "config"
+group = "Indicators"
+# The name of its part in `Appearance`: the option is the switch of that part's title, like `Open window`.
+label = "Counter"
+search_terms = ["window counter", "dots", "badge"]
+description = "Shows how many windows an app has open, on its icon. Off, no app shows a number or dots."
+key = "show_window_counter"
+live = true
+
+[[param]]
+id = "modules.applications.window-counter"
+kind = "enum"
+when = "modules.applications.show-window-counter = true"
+widget = "visual"
+values = ["number", "dots"]
+value_labels = { number = "Number", dots = "Dots" }
+value_descriptions = { number = "Show the number of windows of the app.", dots = "Show one dot for each window of the app." }
+default = "dots"
+applies_to = "dock"
+level = "simple"
+document = "config"
+group = "Indicators"
+label = "Window counter"
+description = "How the number of windows of an app is shown: a number, or one dot per window. It appears from two windows, or from one with Counter from one window."
+key = "window_counter"
+live = true
+
+[[param]]
+id = "modules.applications.window-counter-from-one"
+kind = "bool"
+when = "modules.applications.show-window-counter = true"
+default = "true"
+applies_to = "dock"
+level = "simple"
+document = "config"
+group = "Indicators"
+label = "Counter from one window"
+description = "Shows the window counter as soon as an app has one window, instead of from two."
+key = "window_counter_from_one"
+live = true
+
+[[param]]
+id = "modules.applications.show-open-indicator"
+kind = "bool"
+default = "false"
+applies_to = "dock"
+level = "simple"
+document = "config"
+group = "Indicators"
+# The name of its part in `Appearance`: the option is the switch of that part's title, and
+# reads the same wherever Settings names it (`On desktop`, the `Hidden:` note, the search).
+label = "Open window"
+search_terms = ["open window indicator", "running app"]
+description = "Shows a small mark on the icon of every app that has a window open."
+key = "show_open_indicator"
+live = true
+
+[[param]]
+id = "modules.applications.hide-open-indicator-when-focused"
+kind = "bool"
+default = "true"
+when = "modules.applications.show-open-indicator = true"
+level = "simple"
+document = "config"
+group = "Indicators"
+label = "Hide when focused"
+description = "Hides that mark on the app you are using, so it does not overlap the focus indicator."
+key = "hide_open_indicator_when_focused"
+live = true
+
+[[param]]
+id = "modules.applications.unpin-distance"
+kind = "integer"
+unit = "px"
+min = 0
+max = 400
+step = 4
+default = "64"
+applies_to = "dock"
+when = "modules.applications.show = all or pinned"
+level = "simple"
+document = "config"
+group = "Unpinning"
+label = "Drag out to unpin"
+description = "How far you drag an icon away from the Dock to unpin it when you let go. A running app stays among the open windows; a group dragged out is taken apart and its apps stay pinned. 0 turns the gesture off."
+key = "unpin_distance"
+live = true
+
+[[param]]
+id = "modules.applications.unpin-delay"
+kind = "integer"
+unit = "ms"
+min = 0
+max = 1000
+step = 10
+default = "60"
+applies_to = "dock"
+when = "modules.applications.show = all or pinned"
+level = "simple"
+document = "config"
+group = "Unpinning"
+label = "Unpin delay"
+description = "How long an icon dragged off the Dock waits before letting go unpins it, so that a quick swing past the edge unpins nothing. 0 makes it immediate."
+key = "unpin_delay"
+live = true
+
+# ── modules.cpu / modules.ram / modules.disk / modules.net / modules.vol ────────
+
+[[node]]
+id = "modules.cpu"
+label = "CPU"
+facet = "modules"
+description = "Current processor usage."
+applies_to = "bar"
+
+[[param]]
+id = "modules.cpu.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Windows tool" }
+value_descriptions = { flyout = "A popup with the processor load, the three busiest apps and a 90-second curve", tool = "The Windows tool chosen below" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the CPU module opens: its details, or a Windows tool."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.cpu.manager"
+kind = "enum"
+values = ["task_manager", "resource_monitor"]
+value_labels = { task_manager = "Task Manager", resource_monitor = "Resource Monitor" }
+value_descriptions = { task_manager = "Open Windows Task Manager", resource_monitor = "Open Windows Resource Monitor" }
+default = "task_manager"
+level = "simple"
+document = "config"
+label = "Windows tool"
+description = "The Windows tool a click opens, directly or from the bottom of the details."
+key = "manager"
+live = true
+
+[[param]]
+id = "modules.cpu.leading"
+kind = "enum"
+widget = "visual"
+values = ["label", "icon"]
+value_labels = { label = "CPU label", icon = "Processor icon" }
+value_descriptions = { label = "The CPU text", icon = "A processor icon" }
+default = "icon"
+level = "simple"
+document = "config"
+label = "Leading"
+description = "What the module shows before the processor usage. A click works the same either way."
+key = "leading"
+live = true
+
+[[param]]
+id = "modules.cpu.value-display"
+kind = "enum"
+widget = "visual"
+values = ["percentage", "radial_gauge", "vertical_gauge", "graph"]
+value_labels = { percentage = "Percentage", radial_gauge = "Circular gauge", vertical_gauge = "Vertical gauge", graph = "Graph" }
+value_descriptions = { percentage = "The usage as a number", radial_gauge = "A circular gauge", vertical_gauge = "A gauge that fills from the bottom", graph = "A curve of the last 90 seconds" }
+default = "radial_gauge"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the processor usage is shown."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.cpu.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+[[node]]
+id = "modules.ram"
+label = "Memory"
+facet = "modules"
+description = "Current memory usage."
+applies_to = "bar"
+
+[[param]]
+id = "modules.ram.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Windows tool" }
+value_descriptions = { flyout = "A popup with the used and committed memory, the three largest apps and a 90-second curve", tool = "The Windows tool chosen below" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Memory module opens: its details, or a Windows tool."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.ram.manager"
+kind = "enum"
+values = ["task_manager", "resource_monitor"]
+value_labels = { task_manager = "Task Manager", resource_monitor = "Resource Monitor" }
+value_descriptions = { task_manager = "Open Windows Task Manager", resource_monitor = "Open Windows Resource Monitor" }
+default = "task_manager"
+level = "simple"
+document = "config"
+label = "Windows tool"
+description = "The Windows tool a click opens, directly or from the bottom of the details."
+key = "manager"
+live = true
+
+[[param]]
+id = "modules.ram.leading"
+kind = "enum"
+widget = "visual"
+values = ["label", "icon"]
+value_labels = { label = "RAM label", icon = "Memory icon" }
+value_descriptions = { label = "The RAM text", icon = "A memory icon" }
+default = "icon"
+level = "simple"
+document = "config"
+label = "Leading"
+description = "What the module shows before the memory usage. A click works the same either way."
+key = "leading"
+live = true
+
+[[param]]
+id = "modules.ram.value-display"
+kind = "enum"
+widget = "visual"
+values = ["percentage", "radial_gauge", "vertical_gauge", "graph"]
+value_labels = { percentage = "Percentage", radial_gauge = "Circular gauge", vertical_gauge = "Vertical gauge", graph = "Graph" }
+value_descriptions = { percentage = "The usage as a number", radial_gauge = "A circular gauge", vertical_gauge = "A gauge that fills from the bottom", graph = "A curve of the last 90 seconds" }
+default = "radial_gauge"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the memory usage is shown."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.ram.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+[[node]]
+id = "modules.disk"
+label = "Disk"
+facet = "modules"
+description = "Used space on the Windows system drive. Click to see every local volume."
+applies_to = "bar"
+
+[[param]]
+id = "modules.disk.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Windows tool" }
+value_descriptions = { flyout = "A popup with every drive, each one opening in File Explorer", tool = "The Windows storage settings" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Disk module opens: its details, or the Windows storage settings."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.disk.leading"
+kind = "enum"
+widget = "visual"
+values = ["label", "icon"]
+value_labels = { label = "DISK label", icon = "Storage icon" }
+value_descriptions = { label = "The DISK text", icon = "A drive icon" }
+default = "icon"
+level = "simple"
+document = "config"
+label = "Leading"
+description = "What the module shows before the space used on the Windows drive. A click works the same either way."
+key = "leading"
+live = true
+
+[[param]]
+id = "modules.disk.value-display"
+kind = "enum"
+widget = "visual"
+values = ["percentage", "radial_gauge", "vertical_gauge"]
+value_labels = { percentage = "Percentage", radial_gauge = "Circular gauge", vertical_gauge = "Vertical gauge" }
+value_descriptions = { percentage = "The used space as a number", radial_gauge = "A circular gauge", vertical_gauge = "A gauge that fills from the bottom" }
+default = "radial_gauge"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the space used on the Windows drive is shown."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.disk.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+[[node]]
+id = "modules.net"
+label = "Network"
+facet = "modules"
+description = "Current network throughput and connectivity."
+applies_to = "bar"
+
+[[param]]
+id = "modules.net.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Windows tool" }
+value_descriptions = { flyout = "A popup with the speeds, the connection, its IPv4 address and a 90-second curve", tool = "The Windows quick settings" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Network module opens: its details, or the Windows quick settings."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.net.leading"
+kind = "enum"
+widget = "visual"
+values = ["label", "icon"]
+value_labels = { label = "NET label", icon = "Network icon" }
+value_descriptions = { label = "The NET text, followed by the connection state when there is no internet", icon = "The connection: Ethernet, Wi-Fi with its signal, offline or airplane mode" }
+default = "icon"
+level = "simple"
+document = "config"
+label = "Leading"
+description = "What the module shows before the network value. The icon follows the connection like the Windows network icon, with a dot when there is no internet. A click works the same either way."
+key = "leading"
+live = true
+
+[[param]]
+id = "modules.net.value-display"
+kind = "enum"
+widget = "visual"
+values = ["rate", "percentage", "radial_gauge", "vertical_gauge", "graph"]
+value_labels = { rate = "Transfer rate", percentage = "Percentage", radial_gauge = "Circular gauge", vertical_gauge = "Vertical gauge", graph = "Graph" }
+value_descriptions = { rate = "The speed of the busier direction, in KB/s or MB/s", percentage = "The share of the connection's speed in use, as a number", radial_gauge = "A circular gauge of that share", vertical_gauge = "A gauge of that share that fills from the bottom", graph = "A curve of the last 90 seconds of traffic, both directions added up" }
+default = "rate"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the network traffic is shown: the speed of the busier direction, download or upload, or how much of the connection's speed it uses."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.net.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+[[node]]
+id = "modules.bat"
+label = "Battery"
+facet = "modules"
+description = "Battery charge and power state when a battery is present."
+applies_to = "bar"
+
+[[node]]
+id = "modules.vol"
+label = "Volume"
+facet = "modules"
+description = "Current system volume and mute state."
+applies_to = "bar,dock"
+
+[[param]]
+id = "modules.vol.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Windows tool" }
+value_descriptions = { flyout = "A popup with the volume, mute and the audio outputs", tool = "The Windows quick settings" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Volume module opens: its details, or the Windows quick settings."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.vol.leading"
+kind = "enum"
+widget = "visual"
+values = ["label", "icon"]
+value_labels = { label = "VOL label", icon = "Volume icon" }
+value_descriptions = { label = "The VOL text", icon = "A speaker icon that shows when sound is muted" }
+default = "icon"
+level = "simple"
+document = "config"
+label = "Leading"
+description = "What the module shows before the volume. A click works the same either way."
+key = "leading"
+live = true
+
+[[param]]
+id = "modules.vol.value-display"
+kind = "enum"
+widget = "visual"
+values = ["percentage", "radial_gauge", "vertical_gauge"]
+value_labels = { percentage = "Percentage", vertical_gauge = "Vertical gauge", radial_gauge = "Circular gauge" }
+value_descriptions = { percentage = "The volume as a number, or a muted icon", vertical_gauge = "A gauge that fills from the bottom", radial_gauge = "A circular gauge" }
+default = "vertical_gauge"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the volume is shown. Turn the mouse wheel over the module to change it."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.vol.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.active-window ────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.active-window"
+label = "Active window"
+facet = "modules"
+description = "Icon and title of the active window. Optionally integrates ordered minimize, maximize/restore and close controls. A Bar can contain it at most once."
+applies_to = "bar"
+key = "active_window"
+
+[[param]]
+id = "modules.active-window.show-icon"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+label = "Window icon"
+description = "Shows the icon of the app you are using before its window title."
+key = "show_icon"
+live = true
+
+[[param]]
+id = "modules.active-window.max-length"
+kind = "integer"
+unit = "characters"
+min = 8
+max = 256
+step = 1
+default = "80"
+level = "simple"
+document = "config"
+label = "Maximum title length"
+description = "How many characters of the window title are kept before the ellipsis."
+key = "max_length"
+live = true
+
+[[param]]
+id = "modules.active-window.ellipsis"
+kind = "string"
+default = "…"
+max_length = 8
+level = "simple"
+document = "config"
+label = "Ellipsis"
+description = "What is added at the end of a title that was cut, up to 8 characters."
+key = "ellipsis"
+live = true
+
+[[param]]
+id = "modules.active-window.monitor-exclusive"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+label = "This screen only"
+description = "Shows a title only while the window you are using is on this Bar's screen. Off, the title follows the window you are using on every screen."
+key = "monitor_exclusive"
+live = true
+
+[[param]]
+id = "modules.active-window.controls"
+kind = "string list"
+values = ["minimize", "maximize", "close"]
+value_labels = { minimize = "Minimize", maximize = "Maximize / restore", close = "Close" }
+value_descriptions = { minimize = "Minimize the window you are using.", maximize = "Maximize the window, or restore it when it is already maximized.", close = "Close the window; the app may still ask you to save your work." }
+default = "[]"
+level = "simple"
+document = "config"
+label = "Window controls"
+description = "Window buttons shown after the title, in order. Maximize turns into Restore while the window is maximized."
+key = "controls"
+live = true
+
+# ── modules.notifications ────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.notifications"
+label = "Notifications"
+facet = "modules"
+description = "Notification counter and trigger for the shared notification panel."
+applies_to = "bar"
+
+[[param]]
+id = "modules.notifications.popup-surface"
+kind = "enum"
+widget = "visual"
+values = ["flyout", "panel", "overlay"]
+value_labels = { flyout = "Flyout", panel = "Panel", overlay = "Overlay" }
+value_descriptions = { flyout = "A popup sized to its content, next to the bell", panel = "A fixed-size panel next to the bell", overlay = "Over the whole screen" }
+default = "panel"
+level = "simple"
+document = "config"
+label = "Surface"
+description = "The kind of popup the notifications open in. Its size and look come from the Theme."
+key = "popup_surface"
+live = true
+
+[[param]]
+id = "modules.notifications.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+when = "modules.notifications.popup-surface = flyout or panel"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the notifications popup lines up with the bell. It always stays within the screen."
+key = "alignment"
+live = true
+
+# ── modules.systray (config; Theme node `modules.tray` already declared) ────
+
+[[param]]
+id = "modules.tray.collapsed"
+kind = "bool"
+default = "true"
+when = "modules.tray.overflow-mode = inline"
+level = "simple"
+document = "config"
+label = "Collapsed"
+description = "Starts with the hidden tray icons folded behind an arrow."
+key = "collapsed"
+live = true
+
+[[param]]
+id = "modules.tray.overflow-mode"
+kind = "enum"
+widget = "visual"
+values = ["inline", "flyout"]
+value_labels = { inline = "Inline extension", flyout = "Flyout" }
+value_descriptions = { inline = "Unfold hidden icons inside the Bar or Dock", flyout = "Show hidden icons in a separate popup" }
+default = "inline"
+level = "simple"
+document = "config"
+label = "Extended menu"
+description = "Where the hidden tray icons appear: unfolded inside the Bar or Dock, or in a separate popup."
+key = "overflow_mode"
+live = true
+
+[[param]]
+id = "modules.tray.flyout-layout"
+kind = "enum"
+widget = "visual"
+values = ["grid", "list", "strip"]
+value_labels = { grid = "Grid", list = "List", strip = "Strip" }
+value_descriptions = { grid = "Icons only, in rows", list = "One line per icon, with its tooltip", strip = "A single row or column" }
+default = "grid"
+when = "modules.tray.overflow-mode = flyout"
+level = "simple"
+document = "config"
+label = "Flyout layout"
+description = "How the hidden icons are arranged in their popup. The list shows each icon's tooltip and a pin button."
+key = "flyout_layout"
+live = true
+
+[[param]]
+id = "modules.tray.flyout-columns"
+kind = "integer"
+min = 2
+max = 8
+step = 1
+default = "6"
+when = "modules.tray.flyout-layout = grid"
+level = "simple"
+document = "config"
+label = "Columns"
+description = "How many icons a row of the grid holds before it wraps."
+key = "flyout_columns"
+live = true
+
+[[param]]
+id = "modules.tray.strip-orientation"
+kind = "enum"
+widget = "visual"
+values = ["horizontal", "vertical"]
+value_labels = { horizontal = "Horizontal", vertical = "Vertical" }
+value_descriptions = { horizontal = "A single row", vertical = "A single column" }
+default = "horizontal"
+when = "modules.tray.flyout-layout = strip"
+level = "simple"
+document = "config"
+label = "Orientation"
+description = "Direction of the strip of hidden icons, whatever the edge of the Bar or Dock."
+key = "strip_orientation"
+live = true
+
+[[param]]
+id = "modules.tray.list-overflow"
+kind = "enum"
+widget = "visual"
+values = ["grow", "columns"]
+value_labels = { grow = "Grow", columns = "Two columns" }
+value_descriptions = { grow = "The list grows with each icon, up to the screen edge", columns = "One column, then two past 12 icons" }
+default = "grow"
+when = "modules.tray.flyout-layout = list"
+level = "simple"
+document = "config"
+label = "When the list is long"
+description = "What the list of hidden icons does past twelve icons (fewer on a short screen): keep growing, or continue in a second column."
+key = "list_overflow"
+live = true
+
+[[param]]
+id = "modules.tray.chevron-position"
+kind = "enum"
+widget = "visual"
+values = ["start", "end"]
+value_labels = { start = "Start", end = "End" }
+value_descriptions = { start = "Place the arrow before the tray icons", end = "Place the arrow after the tray icons" }
+default = "start"
+level = "simple"
+document = "config"
+label = "Chevron position"
+description = "Which end of the tray the arrow for hidden icons sits at. Hidden icons unfold between the arrow and the visible icons."
+key = "chevron_position"
+live = true
+
+[[param]]
+id = "modules.tray.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.start ─────────────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.start"
+label = "Start"
+facet = "modules"
+description = "Button that opens the native Windows Start menu, or the Launcher."
+applies_to = "bar,dock"
+
+[[param]]
+id = "modules.start.click"
+kind = "enum"
+values = ["start_menu", "launcher"]
+value_labels = { start_menu = "Start menu", launcher = "Launcher" }
+value_descriptions = { start_menu = "Open the Windows Start menu", launcher = "Open the gloof Launcher, which must be turned on" }
+default = "start_menu"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Start button opens: the Windows Start menu, or the Launcher, which must be turned on."
+key = "click"
+live = true
+
+# ── modules.system-menu ───────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.system-menu"
+label = "System menu"
+facet = "modules"
+description = "Gloof popup for the closed set of lock, session and power actions."
+applies_to = "bar,dock"
+key = "system_menu"
+
+[[param]]
+id = "modules.system-menu.popup-surface"
+kind = "enum"
+widget = "visual"
+values = ["flyout", "panel", "overlay"]
+value_labels = { flyout = "Flyout", panel = "Panel", overlay = "Overlay" }
+value_descriptions = { flyout = "A popup sized to its content, next to the button", panel = "A fixed-size panel next to the button", overlay = "Over the whole screen" }
+default = "flyout"
+level = "simple"
+document = "config"
+group = "Popup"
+label = "Surface"
+description = "The kind of popup the System menu opens in. Its size and look come from the Theme."
+key = "popup_surface"
+live = true
+
+[[param]]
+id = "modules.system-menu.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "center"
+when = "modules.system-menu.popup-surface = flyout or panel"
+level = "simple"
+document = "config"
+group = "Popup"
+label = "Alignment"
+description = "How the System menu lines up with its button. It always stays within the screen."
+key = "alignment"
+live = true
+
+[[param]]
+id = "modules.system-menu.monitor"
+kind = "string"
+default = "anchor"
+when = "modules.system-menu.popup-surface = overlay"
+level = "simple"
+document = "config"
+group = "Popup"
+label = "Overlay monitor"
+description = "The screen the System menu covers: anchor (the screen of its button), cursor (the screen under the pointer), primary (the main screen), or a screen's identifier. A screen that is missing falls back to the main one."
+key = "monitor"
+live = true
+
+[[param]]
+id = "modules.system-menu.bounds"
+kind = "enum"
+widget = "visual"
+values = ["monitor", "work_area"]
+value_labels = { monitor = "Full monitor", work_area = "Work area" }
+value_descriptions = { monitor = "Cover the whole screen", work_area = "Leave the taskbar, Bars and Docks uncovered" }
+default = "monitor"
+when = "modules.system-menu.popup-surface = overlay"
+level = "simple"
+document = "config"
+group = "Popup"
+label = "Overlay bounds"
+description = "How much of the screen the System menu covers: all of it, or what the taskbar, Bars and Docks leave free."
+key = "bounds"
+live = true
+
+[[param]]
+id = "modules.system-menu.actions"
+kind = "string list"
+values = ["lock", "sleep", "sign_out", "restart", "shutdown"]
+value_labels = { lock = "Lock", sleep = "Sleep", sign_out = "Sign out", restart = "Restart", shutdown = "Shut down" }
+value_descriptions = { lock = "Lock the computer", sleep = "Put the computer to sleep", sign_out = "Sign out of Windows", restart = "Restart the computer", shutdown = "Turn off the computer" }
+default = "[\"lock\", \"sleep\", \"sign_out\", \"restart\", \"shutdown\"]"
+level = "simple"
+document = "config"
+group = "Menu items"
+label = "Actions"
+description = "The actions the System menu offers, in order."
+key = "actions"
+live = true
+
+[[param]]
+id = "modules.system-menu.confirm"
+kind = "string list"
+values = ["lock", "sleep", "sign_out", "restart", "shutdown"]
+default = "[\"sign_out\", \"restart\", \"shutdown\"]"
+level = "simple"
+document = "config"
+group = "Menu items"
+label = "Confirm before running"
+description = "Actions that ask you to confirm before they run. Sign out, Restart and Shut down ask by default; an empty list asks for none."
+key = "confirm"
+live = true
+
+[[param]]
+id = "modules.system-menu.icons"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+group = "Menu items"
+label = "Show icons"
+description = "Shows an icon next to each action of the System menu."
+key = "icons"
+live = true
+
+# ── modules.datetime ──────────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.datetime"
+label = "Date & time"
+facet = "modules"
+description = "Local date and time composed from ordered, reusable blocks, in a Bar or a Dock."
+applies_to = "bar,dock"
+
+[[param]]
+id = "modules.datetime.blocks"
+kind = "string list"
+values = ["weekday_short", "weekday_long", "day_2", "month_2", "month_short", "month_long", "year_2", "year_4", "hour_24", "hour_12", "minute_2", "second_2", "period", "space", "separator_colon", "separator_slash", "separator_dash", "separator_comma", "separator_dot"]
+default = "[\"day_2\", \"separator_slash\", \"month_2\", \"separator_slash\", \"year_4\", \"space\", \"space\", \"hour_24\", \"separator_colon\", \"minute_2\"]"
+max_length = 32
+level = "simple"
+document = "config"
+label = "Blocks"
+description = "The pieces the date and time are made of, in order, such as the weekday, the day, the month, the hours and the minutes. From 1 to 32 pieces; a piece can repeat. With seconds, the clock refreshes every second."
+key = "blocks"
+live = true
+
+[[param]]
+id = "modules.datetime.click"
+kind = "enum"
+values = ["flyout", "tool", "none"]
+value_labels = { flyout = "Calendar", tool = "Windows settings", none = "Nothing" }
+value_descriptions = { flyout = "Show a month calendar, which also leads to the Windows date and time settings", tool = "Open the Windows date and time settings", none = "A click does nothing" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the Date & time module opens: a calendar, the Windows date and time settings, or nothing."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.datetime.week-numbers"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Week numbers"
+description = "Shows the week numbers in a column before the days of the calendar, counted the way Windows counts them."
+key = "week_numbers"
+live = true
+
+[[param]]
+id = "modules.datetime.first-day"
+kind = "enum"
+values = ["auto", "monday", "sunday", "saturday"]
+value_labels = { auto = "Windows setting", monday = "Monday", sunday = "Sunday", saturday = "Saturday" }
+value_descriptions = { auto = "Start the weeks on the first day set in Windows", monday = "Start the weeks on Monday", sunday = "Start the weeks on Sunday", saturday = "Start the weeks on Saturday" }
+default = "auto"
+level = "simple"
+document = "config"
+label = "First day of the week"
+description = "The day the weeks of the calendar start on: the one set in Windows, or a fixed day."
+key = "first_day"
+live = true
+
+[[param]]
+id = "modules.datetime.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+[[param]]
+id = "modules.datetime.timer-chip"
+kind = "enum"
+widget = "visual"
+values = ["remaining", "ring", "none"]
+value_labels = { remaining = "Remaining time", ring = "Ring", none = "Nothing" }
+value_descriptions = { remaining = "A ring and the time left, after the clock", ring = "The ring alone, after the clock", none = "Only the clock: the calendar shows what is running" }
+default = "remaining"
+level = "simple"
+document = "config"
+group = "Timer"
+label = "Chip while counting"
+description = "What the clock adds while a timer, a Pomodoro or a stopwatch runs."
+key = "timer_chip"
+live = true
+
+[[param]]
+id = "modules.datetime.timer-presets"
+kind = "string list"
+values = ["1", "2", "3", "5", "10", "15", "20", "25", "30", "40", "45", "60", "90", "120", "180", "240", "480", "720"]
+value_labels = { "1" = "1 min", "2" = "2 min", "3" = "3 min", "5" = "5 min", "10" = "10 min", "15" = "15 min", "20" = "20 min", "25" = "25 min", "30" = "30 min", "40" = "40 min", "45" = "45 min", "60" = "1 hour", "90" = "1.5 hours", "120" = "2 hours", "180" = "3 hours", "240" = "4 hours", "480" = "8 hours", "720" = "12 hours" }
+default = "[\"1\", \"5\", \"10\", \"15\", \"25\", \"45\"]"
+max_length = 6
+level = "simple"
+document = "config"
+group = "Timer"
+label = "Quick durations"
+description = "The durations, in minutes, that start a timer in one click from the Timer tab of the calendar. From 1 to 6, shown in the order given."
+key = "timer_presets"
+live = true
+
+[[param]]
+id = "modules.datetime.timer-sound"
+kind = "bool"
+default = "true"
+level = "simple"
+document = "config"
+group = "Timer"
+label = "Sound"
+description = "Plays the Windows reminder sound when a timer, a Pomodoro stretch or an alarm ends. Your Windows notification and focus settings still apply."
+key = "timer_sound"
+live = true
+
+[[param]]
+id = "modules.datetime.pomodoro-focus"
+kind = "integer"
+unit = "min"
+min = 5
+max = 90
+step = 1
+default = "25"
+level = "simple"
+document = "config"
+group = "Pomodoro"
+label = "Focus"
+description = "Length of a Pomodoro focus stretch, in minutes."
+key = "pomodoro_focus"
+live = true
+
+[[param]]
+id = "modules.datetime.pomodoro-break"
+kind = "integer"
+unit = "min"
+min = 1
+max = 30
+step = 1
+default = "5"
+level = "simple"
+document = "config"
+group = "Pomodoro"
+label = "Break"
+description = "Length of the break between two focus stretches, in minutes. The last focus stretch has no break."
+key = "pomodoro_break"
+live = true
+
+[[param]]
+id = "modules.datetime.pomodoro-rounds"
+kind = "integer"
+min = 1
+max = 12
+step = 1
+default = "4"
+level = "simple"
+document = "config"
+group = "Pomodoro"
+label = "Rounds"
+description = "How many focus stretches a Pomodoro has before it ends."
+key = "pomodoro_rounds"
+live = true
+
+# ── modules.brand (Gloofy)────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.brand"
+label = "Gloofy"
+facet = "modules"
+description = "Compact Gloofy eyes: without capsule or border in a Bar, on an item tile in a Dock. Reactive mode wakes on connection and winks on pointer entry. Playful mode adds occasional non-repeating expressions. Reduced-motion wins unless the user explicitly forces this module's animations. An optional short label may sit beside the eyes in a Bar."
+applies_to = "bar,dock"
+
+[[param]]
+id = "modules.brand.left-click"
+kind = "enum"
+values = ["none", "settings", "carve", "start_menu", "launcher"]
+value_labels = { none = "Nothing", settings = "Settings", carve = "Customize", start_menu = "Start menu", launcher = "Launcher" }
+value_descriptions = { none = "Gloofy only winks", settings = "Open gloof Settings", carve = "Open Customize to change your desktop", start_menu = "Open the Windows Start menu", launcher = "Open the gloof Launcher, which must be turned on" }
+default = "settings"
+level = "simple"
+document = "config"
+label = "Left click"
+description = "What a left click on Gloofy, the gloof mascot, opens. The Launcher must be turned on to open it."
+key = "left_click"
+live = true
+
+[[param]]
+id = "modules.brand.right-click"
+kind = "enum"
+values = ["none", "settings", "carve", "start_menu", "launcher"]
+value_labels = { none = "Nothing", settings = "Settings", carve = "Customize", start_menu = "Start menu", launcher = "Launcher" }
+value_descriptions = { none = "Do nothing", settings = "Open gloof Settings", carve = "Open Customize to change your desktop", start_menu = "Open the Windows Start menu", launcher = "Open the gloof Launcher, which must be turned on" }
+default = "none"
+level = "simple"
+document = "config"
+label = "Right click"
+description = "What a right click on Gloofy, the gloof mascot, opens. Holding the customize key while you right-click still opens the customization menu."
+key = "right_click"
+live = true
+
+[[param]]
+id = "modules.brand.text"
+kind = "string"
+default = "(none)"
+applies_to = "bar"
+level = "simple"
+document = "config"
+label = "Label"
+description = "A short text shown next to Gloofy, the gloof mascot, on a Bar. Empty by default."
+key = "text"
+live = true
+
+[[param]]
+id = "modules.brand.motion"
+kind = "enum"
+widget = "visual"
+values = ["still", "reactive", "playful"]
+value_labels = { still = "Still", reactive = "Reactive", playful = "Playful" }
+value_descriptions = { still = "No animation", reactive = "Wakes up when it appears and winks at the pointer", playful = "Reactive, plus an expression now and then" }
+default = "playful"
+level = "simple"
+document = "config"
+group = "Animation"
+label = "Motion"
+description = "How Gloofy, the gloof mascot, moves. Playful adds short expressions now and then, only while its Bar or Dock is on screen."
+key = "motion"
+live = true
+
+[[param]]
+id = "modules.brand.frequency"
+kind = "enum"
+widget = "visual"
+values = ["calm", "normal", "lively"]
+value_labels = { calm = "Calm", normal = "Normal", lively = "Lively" }
+value_descriptions = { calm = "About every 1.5 to 3 minutes", normal = "About every 45 to 90 seconds", lively = "About every 20 to 45 seconds" }
+default = "lively"
+when = "modules.brand.motion = playful"
+level = "simple"
+document = "config"
+group = "Animation"
+label = "Expression frequency"
+description = "About how often Gloofy plays an expression. The exact moment stays random."
+key = "frequency"
+live = true
+
+[[param]]
+id = "modules.brand.expressions"
+kind = "string list"
+values = ["wink", "double_blink", "look_left", "look_right", "surprised", "squint", "bounce", "sleepy"]
+value_labels = { wink = "Wink", double_blink = "Double blink", look_left = "Look left", look_right = "Look right", surprised = "Surprised", squint = "Squint", bounce = "Bounce", sleepy = "Sleepy" }
+value_descriptions = { wink = "The ring eye eases shut to a line, then pops back", double_blink = "Both eyes blink twice", look_left = "Gloofy turns left", look_right = "Gloofy turns right", surprised = "Eyes shrink and dip, then pop wide under a raised brow", squint = "Eyes narrow under a lowered brow", bounce = "Gloofy crouches, hops and lands softly", sleepy = "Eyes flatten to solid bars under a flat brow, with a slow nod" }
+default = "[\"wink\", \"double_blink\", \"look_left\", \"look_right\", \"surprised\", \"squint\", \"bounce\", \"sleepy\"]"
+when = "modules.brand.motion = playful"
+level = "simple"
+document = "config"
+group = "Animation"
+label = "Expressions"
+description = "The expressions Gloofy may play in Playful mode, at random and never the same twice in a row. An empty list keeps Gloofy reactive only; the wink at the pointer stays."
+key = "expressions"
+live = true
+
+[[param]]
+id = "modules.brand.force-animations"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+group = "Animation"
+label = "Force animations"
+description = "Plays Gloofy's animations even when Windows asks apps to reduce motion. Other gloof animations still follow Windows."
+key = "force_animations"
+live = true
+
+# ── modules.label ─────────────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.label"
+label = "Label"
+facet = "modules"
+description = "Static text for a custom statusbar annotation."
+applies_to = "bar"
+
+[[param]]
+id = "modules.label.text"
+kind = "string"
+default = "(required)"
+level = "simple"
+document = "config"
+label = "Text"
+description = "The text the module shows."
+key = "text"
+live = true
+
+# ── modules.spacer ────────────────────────────────────────────────────────────
+
+[[node]]
+id = "modules.spacer"
+label = "Spacer"
+facet = "modules"
+description = "Fixed horizontal breathing room between neighbouring modules on a Bar or Dock."
+applies_to = "bar,dock"
+
+[[param]]
+id = "modules.spacer.width"
+kind = "integer"
+unit = "px"
+default = "24"
+level = "simple"
+document = "config"
+label = "Width"
+description = "Width of the empty space the spacer adds."
+key = "width"
+live = true

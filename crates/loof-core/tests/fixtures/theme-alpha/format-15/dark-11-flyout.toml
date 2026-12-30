@@ -1,0 +1,15 @@
+format = 15
+id = "dark-11-flyout"
+name = "Dark 11 Flyout"
+version = "1.0.0"
+kind = "base"
+author = "gloof"
+description = "Dark 11 with a faded Flyout: the layer opacity fades its tint, grain and highlight."
+
+[values]
+"surfaces.common.background.opacity" = "0.9"
+"surfaces.flyout.background.opacity" = "0.6"
+"surfaces.flyout.background.grain.opacity" = "0.3"
+"surfaces.flyout.background.highlight-opacity" = "0.25"
+"surfaces.common.background.grain.opacity" = "0.2"
+"surfaces.flyout.background.color" = "#202020"

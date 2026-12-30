@@ -1,0 +1,1791 @@
+{
+  "values": {
+    "dock.background.blur-radius": {
+      "value": {
+        "kind": "length",
+        "value": 1.5
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.amount": {
+      "value": {
+        "kind": "length",
+        "value": 1.8
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.fluidity": {
+      "value": {
+        "kind": "number",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.frequency": {
+      "value": {
+        "kind": "number",
+        "value": 0.5
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.image-preservation": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.intensity": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.mix": {
+      "value": {
+        "kind": "number",
+        "value": 35.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.pattern": {
+      "value": {
+        "kind": "glass_motion_pattern",
+        "value": "orbit"
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.primary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.9607843,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.scale": {
+      "value": {
+        "kind": "number",
+        "value": 15.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.secondary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 1.0,
+          "g": 0.078431375,
+          "b": 0.78039217,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.speed": {
+      "value": {
+        "kind": "number",
+        "value": 0.75
+      },
+      "origin": "registry"
+    },
+    "dock.background.chromatic-motion.target": {
+      "value": {
+        "kind": "glass_motion_target",
+        "value": "both"
+      },
+      "origin": "registry"
+    },
+    "dock.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.05490196,
+          "g": 0.058823533,
+          "b": 0.07450981,
+          "a": 0.72
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.background.content-depth": {
+      "value": {
+        "kind": "number",
+        "value": 0.5
+      },
+      "origin": "registry"
+    },
+    "dock.background.content-tone": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.grain.opacity": {
+      "value": {
+        "kind": "number",
+        "value": 0.08
+      },
+      "origin": "registry"
+    },
+    "dock.background.grain.size": {
+      "value": {
+        "kind": "length",
+        "value": 160.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.material": {
+      "value": {
+        "kind": "material",
+        "value": "wallpaper"
+      },
+      "origin": "registry"
+    },
+    "dock.background.neon.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.neon.intensity": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.background.neon.primary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.078431375,
+          "g": 0.9607843,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.background.neon.secondary": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 1.0,
+          "g": 0.078431375,
+          "b": 0.78039217,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.background.neon.sensitivity": {
+      "value": {
+        "kind": "number",
+        "value": 0.9
+      },
+      "origin": "registry"
+    },
+    "dock.background.neon.separation": {
+      "value": {
+        "kind": "length",
+        "value": 1.5
+      },
+      "origin": "registry"
+    },
+    "dock.background.neon.softness": {
+      "value": {
+        "kind": "length",
+        "value": 1.25
+      },
+      "origin": "registry"
+    },
+    "dock.background.veil.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.34509805,
+          "g": 0.3137255,
+          "b": 0.43137255,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.background.veil.depth": {
+      "value": {
+        "kind": "number",
+        "value": 0.25
+      },
+      "origin": "registry"
+    },
+    "dock.background.veil.strength": {
+      "value": {
+        "kind": "number",
+        "value": 0.35
+      },
+      "origin": "registry"
+    },
+    "dock.composed.muted-text": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.5411765,
+          "g": 0.56078434,
+          "b": 0.61960787,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.frame.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 0.18
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.frame.border.width.bottom": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.border.width.left": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.border.width.right": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.border.width.top": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.composed.background": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.05490196,
+          "g": 0.058823533,
+          "b": 0.07450981,
+          "a": 0.72
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.frame.composed.shadow": {
+      "value": {
+        "kind": "shadow",
+        "value": {
+          "x": 0.0,
+          "y": 10.0,
+          "blur": 34.0,
+          "spread": 0.0,
+          "color": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.48
+          }
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.frame.edge-offset.bottom": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.extent": {
+      "value": {
+        "kind": "dock_extent",
+        "value": "content"
+      },
+      "origin": "registry"
+    },
+    "dock.frame.padding.bottom": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 12.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 12.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.padding.top": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.radius.bottom-left": {
+      "value": {
+        "kind": "length",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.radius.bottom-right": {
+      "value": {
+        "kind": "length",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.radius.top-left": {
+      "value": {
+        "kind": "length",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "dock.frame.radius.top-right": {
+      "value": {
+        "kind": "length",
+        "value": 20.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.items.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 0.18
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.items.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.composed.background": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.items.gap": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.icon-size": {
+      "value": {
+        "kind": "length",
+        "value": 32.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.margin": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.padding": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.radius": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 12.0
+      },
+      "origin": "registry"
+    },
+    "dock.items.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.items.shadow.y": {
+      "value": {
+        "kind": "length",
+        "value": 2.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.adaptive-icon-contrast.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.brightness": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.contrast": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.grayscale": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.idle-opacity": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.saturation": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.tint": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.icons.tint-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.along-edge-offset": {
+      "value": {
+        "kind": "length",
+        "value": 14.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.background-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.6,
+          "g": 0.20392157,
+          "b": 0.6666667,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.dot.angle": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.dot.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.dot.gap": {
+      "value": {
+        "kind": "length",
+        "value": 2.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.dot.height": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.dot.size": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.edge-offset": {
+      "value": {
+        "kind": "length",
+        "value": 2.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.number-size": {
+      "value": {
+        "kind": "length",
+        "value": 10.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.padding": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.counter.text-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.9254902,
+          "g": 0.93333334,
+          "b": 0.9490196,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.along-edge-offset": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.edge-offset": {
+      "value": {
+        "kind": "length",
+        "value": 2.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.height": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.focus.width": {
+      "value": {
+        "kind": "length",
+        "value": 16.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.along-edge-offset": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.edge-offset": {
+      "value": {
+        "kind": "length",
+        "value": 2.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.height": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.applications.indicators.open-window.width": {
+      "value": {
+        "kind": "length",
+        "value": 4.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.common.hover.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 0.08
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.common.padding.left": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.common.padding.right": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.common.radius": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.datetime.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.datetime.icon.gap": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.media.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.background.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.border.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.13725491,
+          "g": 0.14509805,
+          "b": 0.18039216,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.border.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.height": {
+      "value": {
+        "kind": "length",
+        "value": 24.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.radius": {
+      "value": {
+        "kind": "length",
+        "value": 999.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.shadow.blur": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.shadow.color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.separator.width": {
+      "value": {
+        "kind": "length",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.start.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.system-menu.action-icon.lock": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.system-menu.action-icon.restart": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.system-menu.action-icon.shutdown": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.system-menu.action-icon.sign-out": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.system-menu.action-icon.sleep": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.system-menu.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.system-menu.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "dock.modules.text.max-lines": {
+      "value": {
+        "kind": "number",
+        "value": 3.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.text.min-size": {
+      "value": {
+        "kind": "length",
+        "value": 9.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.text.size": {
+      "value": {
+        "kind": "length",
+        "value": 13.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.adaptive-icon-contrast.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.gap": {
+      "value": {
+        "kind": "length",
+        "value": 7.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icon-size": {
+      "value": {
+        "kind": "length",
+        "value": 22.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icons.brightness": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icons.contrast": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icons.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icons.grayscale": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icons.saturation": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icons.tint": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.icons.tint-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "dock.modules.tray.size": {
+      "value": {
+        "kind": "length",
+        "value": 32.0
+      },
+      "origin": "registry"
+    },
+    "dock.modules.vol.icon": {
+      "value": {
+        "kind": "icon_key",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "dock.modules.vol.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "dock.modules.weather.icon.pack": {
+      "value": {
+        "kind": "icon_pack",
+        "value": "gloof"
+      },
+      "origin": "registry"
+    },
+    "dock.motion.auto-hide.duration": {
+      "value": {
+        "kind": "duration",
+        "value": 150.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.auto-hide.easing": {
+      "value": {
+        "kind": "easing",
+        "value": [
+          0.25,
+          0.1,
+          0.25,
+          1.0
+        ]
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.damp": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.group.duration": {
+      "value": {
+        "kind": "duration",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.group.dwell": {
+      "value": {
+        "kind": "duration",
+        "value": 350.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.group.easing": {
+      "value": {
+        "kind": "easing",
+        "value": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.group.scale": {
+      "value": {
+        "kind": "number",
+        "value": 1.15
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.lift": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.organic-enabled": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.pop.duration": {
+      "value": {
+        "kind": "duration",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.pop.easing": {
+      "value": {
+        "kind": "easing",
+        "value": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.relax.duration": {
+      "value": {
+        "kind": "duration",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.relax.easing": {
+      "value": {
+        "kind": "easing",
+        "value": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.rise": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.spring": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.tilt": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.drag.tilt-max": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-slide.duration": {
+      "value": {
+        "kind": "duration",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-slide.easing": {
+      "value": {
+        "kind": "easing",
+        "value": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-slide.hide-open-indicator-at-percent": {
+      "value": {
+        "kind": "number",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-squash.force": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-squash.min": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-stretch.force": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-stretch.inertia": {
+      "value": {
+        "kind": "number",
+        "value": 0.1
+      },
+      "origin": "registry"
+    },
+    "dock.motion.focus-stretch.max": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.liquid.amount": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "effect"
+    },
+    "dock.motion.liquid.character": {
+      "value": {
+        "kind": "dock_liquid",
+        "value": "water"
+      },
+      "origin": "effect"
+    },
+    "dock.motion.liquid.damping": {
+      "value": {
+        "kind": "number",
+        "value": 7.0
+      },
+      "origin": "effect"
+    },
+    "dock.motion.liquid.enabled": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "effect"
+    },
+    "dock.motion.liquid.highlights": {
+      "value": {
+        "kind": "number",
+        "value": 0.4
+      },
+      "origin": "effect"
+    },
+    "dock.motion.liquid.stiffness": {
+      "value": {
+        "kind": "number",
+        "value": 280.0
+      },
+      "origin": "effect"
+    },
+    "dock.motion.liquid.viscosity": {
+      "value": {
+        "kind": "number",
+        "value": 300.0
+      },
+      "origin": "effect"
+    },
+    "dock.motion.liquid.wave-speed": {
+      "value": {
+        "kind": "number",
+        "value": 380.0
+      },
+      "origin": "effect"
+    },
+    "dock.motion.wave.duration": {
+      "value": {
+        "kind": "duration",
+        "value": 50.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.wave.easing": {
+      "value": {
+        "kind": "easing",
+        "value": [
+          0.0,
+          0.0,
+          0.58,
+          1.0
+        ]
+      },
+      "origin": "registry"
+    },
+    "dock.motion.wave.follow": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.wave.margin": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.wave.range": {
+      "value": {
+        "kind": "length",
+        "value": 100.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.wave.scale": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "dock.motion.wave.smoothness": {
+      "value": {
+        "kind": "number",
+        "value": 0.9
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.active-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.29803923,
+          "g": 0.7607843,
+          "b": 1.0,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.band": {
+      "value": {
+        "kind": "length",
+        "value": 6.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.focus-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.74509805,
+          "g": 0.38039216,
+          "b": 0.80784315,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.gap": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.height": {
+      "value": {
+        "kind": "length",
+        "value": 200.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.hover-color": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 0.08
+        }
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.inset": {
+      "value": {
+        "kind": "length",
+        "value": 12.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.margin": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "modules.applications.previews.radius": {
+      "value": {
+        "kind": "length",
+        "value": 8.0
+      },
+      "origin": "registry"
+    },
+    "modules.bluetooth.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.brightness.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.common.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.cpu.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.datetime.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.disk.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.gpu.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.language.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.media.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.mic.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.net.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.notifications.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.ram.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.start.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.system-menu.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.vol.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "modules.weather.icon-color": {
+      "value": {
+        "kind": "auto_color",
+        "value": null
+      },
+      "origin": "registry"
+    },
+    "palette.accent.hover": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.74509805,
+          "g": 0.38039216,
+          "b": 0.80784315,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "palette.accent.motion": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.78431374,
+          "g": 0.5294118,
+          "b": 0.827451,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "palette.accent.rest": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.72156864,
+          "g": 0.3254902,
+          "b": 0.7921569,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "palette.semantic.text": {
+      "value": {
+        "kind": "color",
+        "value": {
+          "r": 0.7882353,
+          "g": 0.8039216,
+          "b": 0.84705883,
+          "a": 1.0
+        }
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.curve": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.dark-edge": {
+      "value": {
+        "kind": "number",
+        "value": 0.3
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.depth": {
+      "value": {
+        "kind": "length",
+        "value": 14.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.dispersion": {
+      "value": {
+        "kind": "number",
+        "value": 0.3
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.inner-glow": {
+      "value": {
+        "kind": "number",
+        "value": 0.15
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.inner-shade": {
+      "value": {
+        "kind": "number",
+        "value": 0.1
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.light-floor": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.light-spill": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.magnify": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.outer-ring": {
+      "value": {
+        "kind": "length",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.refraction": {
+      "value": {
+        "kind": "number",
+        "value": 3.5
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.rim": {
+      "value": {
+        "kind": "number",
+        "value": 0.5
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.rim-width": {
+      "value": {
+        "kind": "length",
+        "value": 1.2
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.saturation": {
+      "value": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.custom-glass.thickness": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    },
+    "shell.background.grain.grey": {
+      "value": {
+        "kind": "number",
+        "value": 0.0
+      },
+      "origin": "registry"
+    }
+  },
+  "issues": []
+}

@@ -1,0 +1,41 @@
+[package]
+name = "loof-registry"
+publish = false
+version.workspace = true
+edition = "2024"
+
+# Canonical settings registry: a single declaration per domain under registry/*.toml,
+# compiled by build.rs into typed static tables. No TOML parsing at runtime: reading an undeclared
+# setting is a compile error.
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+
+[build-dependencies]
+toml = "1"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+toml = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Self-dependency: enables the `json` feature for this crate's own tests, so a plain
+# `cargo test -p loof-registry` also runs the JSON-gated freshness tests (fixture, schema).
+loof-registry = { path = ".", features = ["json"] }
+
+[features]
+json = ["dep:serde_json"]
+
+# Writes crates/loof-settings-model/tests/fixtures/registry.json: the real registry JSON, read by the Settings model tests so the engine is tested
+# against the actual graph, not a hand-written stand-in. Regenerate with:
+#   cargo run -p loof-registry --features json --example registry_fixture
+[[example]]
+name = "registry_fixture"
+required-features = ["json"]
+
+# Writes schemas/gloof.schema.json: the JSON Schema of `gloof.toml` for TOML editors,
+# derived from the `document = "config"` params. Regenerate with:
+#   cargo run -p loof-registry --features json --example gloof_schema
+[[example]]
+name = "gloof_schema"
+required-features = ["json"]

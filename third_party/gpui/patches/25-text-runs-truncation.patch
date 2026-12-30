@@ -1,0 +1,80 @@
+--- a/vendor/gpui-0.2.2/src/elements/text.rs
++++ b/vendor/gpui-0.2.2/src/elements/text.rs
+@@ -334,7 +334,7 @@
+             .line_height
+             .to_pixels(font_size.into(), window.rem_size());
+ 
+-        let mut runs = if let Some(runs) = runs {
++        let runs = if let Some(runs) = runs {
+             runs
+         } else {
+             vec![text_style.to_run(text.len())]
+@@ -378,6 +378,11 @@
+                 }
+ 
+                 let mut line_wrapper = cx.text_system().line_wrapper(text_style.font(), font_size);
++                // loof: the runs are cut for this measure only. Taffy measures again at
++                // other widths; cutting the captured runs left them at the length of an earlier,
++                // narrower cut, shorter than the text of a later one, and the platform then sliced
++                // the text at the end of a stale run, inside a character of several bytes.
++                let mut runs = runs.clone();
+                 let text = if let Some(truncate_width) = truncate_width {
+                     line_wrapper.truncate_line(
+                         text.clone(),
+--- a/vendor/gpui-0.2.2/src/platform/windows/direct_write.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/direct_write.rs
+@@ -278,6 +278,44 @@
+                 ..Default::default()
+             })
+     }
++}
++
++/// loof: `font_runs` laid over `text` exactly: no run goes past the text, each ends on a
++/// char boundary, the last one reaches its end. GPUI's own runs always do, and are borrowed then; a
++/// caller whose runs are stale gets a layout instead of a panic that kills the process.
++fn loof_runs_covering<'a>(text: &str, font_runs: &'a [FontRun]) -> Cow<'a, [FontRun]> {
++    let mut end = 0;
++    let exact = font_runs.iter().all(|run| {
++        end += run.len;
++        end <= text.len() && text.is_char_boundary(end)
++    }) && end == text.len();
++    if exact {
++        return Cow::Borrowed(font_runs);
++    }
++    let mut covered: Vec<FontRun> = Vec::with_capacity(font_runs.len());
++    let mut start = 0;
++    for run in font_runs {
++        let mut end = (start + run.len).min(text.len());
++        // `text.len()` is a boundary: this ends.
++        while !text.is_char_boundary(end) {
++            end += 1;
++        }
++        if end > start {
++            covered.push(FontRun {
++                len: end - start,
++                font_id: run.font_id,
++            });
++            start = end;
++        }
++    }
++    match covered.last_mut() {
++        Some(last) => last.len += text.len() - start,
++        None => covered.push(FontRun {
++            len: text.len(),
++            font_id: font_runs[0].font_id,
++        }),
++    }
++    Cow::Owned(covered)
+ }
+ 
+ impl DirectWriteState {
+@@ -555,6 +593,9 @@
+                 ..Default::default()
+             });
+         }
++        // loof: runs that do not cover `text` exactly would slice it inside a character.
++        let font_runs = loof_runs_covering(text, font_runs);
++        let font_runs = &*font_runs;
+         unsafe {
+             let text_renderer = self.components.text_renderer.clone();
+             let text_wide = text.encode_utf16().collect_vec();

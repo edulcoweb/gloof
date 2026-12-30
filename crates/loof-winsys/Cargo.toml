@@ -1,0 +1,72 @@
+# loof-winsys — the core's native window subsystem.
+# Safe API (encapsulated unsafe): "taskbar quality" enumeration/filtering, app identity,
+# (upcoming) event tracking, icons, commands, DWM thumbnails. **Protocol-agnostic**: does not
+# depend on loof-ipc — a future alt-tab consumes it too. loof-core maps to the IPC.
+[package]
+name = "loof-winsys"
+publish = false
+version.workspace = true
+edition = "2024"
+
+[dependencies]
+loof-monitor = { path = "../loof-monitor" }
+# Version aligned with the workspace (0.62). Filtering: enumeration + styles + cloaking + exe;
+# identity: AUMID property store (Shell/PropertiesSystem/Com/Variant).
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    # NtQuerySystemInformation(SystemProcessInformation): the performance sampler (perf).
+    "Wdk_System_SystemInformation",
+    # D3D11 + DXGI desktop duplication: the still picture of a window restored from its icon, in
+    # the colors seen on screen (flight).
+    "Win32_Devices_Display",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    # GetApplicationUserModelId (process AUMID — WinAppSDK/Store packaged apps).
+    "Win32_Storage_Packaging_Appx",
+    # WIN32_FIND_DATAW, referenced by IShellLinkW::GetPath (.lnk→target resolution of pinned apps).
+    "Win32_Storage_FileSystem",
+    # PrintWindow: the still picture of a window restored from its icon (flight).
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    # COPYDATASTRUCT (systray: Shell_NotifyIcon's WM_COPYDATA).
+    "Win32_System_DataExchange",
+    # Toolhelp (exclusion by process subtree: pid → ppid walk).
+    "Win32_System_Diagnostics_ToolHelp",
+    # OVERLAPPED + ReadDirectoryChangesW: the directory watcher that sleeps while nothing changes
+    # (dir_watch).
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    # ShellExecuteExW + SHELLEXECUTEINFOW (launching pinned apps) are gated here.
+    "Win32_System_Registry",
+    "Win32_System_Power",
+    "Win32_System_Shutdown",
+    # OpenProcess/OpenThread, GetGuiResources, GetThreadDescription (performance sampler).
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    # GetDpiForMonitor: the scale of the monitor the keyboard Launcher opens on (Carve called from it).
+    "Win32_UI_HiDpi",
+    # SendInput (Windows button → native Start menu).
+    "Win32_UI_Input_KeyboardAndMouse",
+    # INotificationActivationCallback: a click on an app's notification reaches its COM activator.
+    "Win32_UI_Notifications",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+    # Notifications: UserNotificationListener + NotificationChanged event.
+    "Foundation",                   # IAsyncOperation::join, TypedEventHandler, EventRegistrationToken
+    "Foundation_Collections",       # IVectorView (list of notifications / text elements)
+    "UI_Notifications",             # UserNotification, NotificationKinds, text bindings
+    "UI_Notifications_Management",  # UserNotificationListener + AccessStatus
+    "ApplicationModel",             # AppInfo (name + AUMID of the source app)
+    "Data_Xml_Dom",                 # the XML of a toast (Date & time timer)
+] }
+# PNG encoding of the icon cache (pure Rust). A WIC (Win32) alternative is noted for later.
+png = "=0.18.1"
+sha2 = "0.11"

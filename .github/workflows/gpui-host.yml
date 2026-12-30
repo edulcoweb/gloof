@@ -1,0 +1,78 @@
+name: GPUI workspace (host, kit, Settings)
+
+# GPUI workspace: root crates/loof-gpui-host, members loof-gpui-kit and
+# loof-settings; a single lock, a single patched GPUI, a single set of scanners.
+#
+# Cost: Windows runners are billed x2 on a private repository. The daily checks run locally
+# (fmt, clippy, tests); CI only runs on a release (tag `v*`) or on demand.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  # Weekly watch for security advisories, on the Linux job only (Monday 06:00 UTC).
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: '0'
+
+jobs:
+  windows:
+    if: github.event_name != 'schedule'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Generate patched GPUI from third_party/gpui
+        run: python scripts/gpui-vendor.py
+      - name: Format
+        working-directory: crates/loof-gpui-host
+        run: cargo fmt --all --check
+      - name: Clippy
+        working-directory: crates/loof-gpui-host
+        run: cargo clippy --workspace --locked --all-targets -- -D warnings
+      - name: Build release without launching
+        working-directory: crates/loof-gpui-host
+        run: cargo build --workspace --release --locked
+      - name: Tests without HWND (host, kit, GPUI Settings)
+        working-directory: crates/loof-gpui-host
+        run: cargo test --workspace --locked
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Generate the same sources
+        run: python3 scripts/gpui-vendor.py
+      # cargo-deny alone: it reads the same RustSec database as cargo-audit, but only for the crates
+      # of the Windows build. cargo-audit reads the whole lock, where GPUI's Linux crates keep the
+      # scan red although they never ship.
+      - name: Install pinned scanner
+        run: cargo install --locked cargo-deny --version 0.20.2
+      - name: Licenses, sources, bans and advisories
+        working-directory: crates/loof-gpui-host
+        run: cargo deny --locked check advisories licenses bans sources
+
+  # A red weekly scan opens an issue, a green one closes it.
+  alert:
+    needs: supply-chain
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Report the scan in an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.supply-chain.result }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/ci-schedule-alert.sh

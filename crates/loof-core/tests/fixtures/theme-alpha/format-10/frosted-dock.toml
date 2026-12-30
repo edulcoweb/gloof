@@ -1,0 +1,17 @@
+format = 10
+id = "frosted-dock"
+name = "Frosted dock"
+version = "1.0.0"
+kind = "layer"
+author = "gloof"
+description = "A frosted-glass Dock: strong blur, a light fill and a soft highlight."
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[values]
+"dock.background.blur-radius" = "48px"
+"dock.background.highlight-opacity" = "0.14"
+"dock.background.opacity" = "0.35"
+"dock.frame.border.opacity" = "0.45"

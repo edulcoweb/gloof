@@ -1,0 +1,14 @@
+format = 15
+id = "object-layer-opacity"
+name = "Object layer opacity"
+version = "1.0.0"
+kind = "base"
+author = "gloof"
+description = "A Bar with its own layer opacity over its own tint, grain and highlight."
+
+[values]
+"bar.background.opacity" = "0.5"
+"bar.background.color" = "#20304080"
+"bar.background.grain.opacity" = "0.3"
+"bar.background.highlight-opacity" = "0.2"
+"dock.background.color" = "{palette.plane.bg}"

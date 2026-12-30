@@ -1,0 +1,3 @@
+# Binary next to the core (`target/<profile>/`), which the core launches from its own folder.
+[build]
+target-dir = "../../target"

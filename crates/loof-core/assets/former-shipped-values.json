@@ -1,0 +1,463 @@
+{
+  "catppuccin-latte": {
+    "modules.common.chip.background.color": [
+      "#ccd0da55"
+    ],
+    "palette.feedback.danger": [
+      "#d20f39"
+    ],
+    "palette.feedback.info": [
+      "#1e66f5"
+    ],
+    "palette.feedback.ok": [
+      "#40a02b"
+    ],
+    "palette.feedback.warn": [
+      "#df8e1d"
+    ],
+    "palette.primary.500": [
+      "#8839ef"
+    ],
+    "palette.text.default": [
+      "#5c5f77"
+    ],
+    "palette.text.muted": [
+      "#7c7f93"
+    ],
+    "palette.text.strong": [
+      "#4c4f69"
+    ],
+    "shell.background.color": [
+      "color-mix(in srgb, {palette.plane.surface} 30%, transparent)"
+    ]
+  },
+  "catppuccin-mocha": {
+    "dock.modules.applications.indicators.counter.along-edge-offset": [
+      "0px"
+    ],
+    "dock.modules.applications.indicators.counter.edge-offset": [
+      "4px"
+    ],
+    "modules.common.chip.background.color": [
+      "#313244"
+    ],
+    "modules.common.chip.border.color": [
+      "#585b70"
+    ],
+    "modules.separator.background.color": [
+      "#d9c3ff"
+    ],
+    "modules.separator.border.color": [
+      "{palette.primary.500}"
+    ]
+  },
+  "dark-11-unglassy": {
+    "dock.frame.border.color": [
+      "var(--border)",
+      "{palette.border.default}"
+    ],
+    "dock.frame.radius.bottom-left": [
+      "var(--radius-sm)"
+    ],
+    "dock.frame.radius.bottom-right": [
+      "var(--radius-sm)"
+    ],
+    "dock.frame.radius.top-left": [
+      "var(--radius-sm)"
+    ],
+    "dock.frame.radius.top-right": [
+      "var(--radius-sm)"
+    ],
+    "dock.items.background.color": [
+      "var(--bg)",
+      "{palette.plane.bg}"
+    ],
+    "dock.items.border.color": [
+      "var(--border-subtle)",
+      "{palette.border.subtle}"
+    ],
+    "dock.items.shadow.blur": [
+      "var(--blur)"
+    ],
+    "dock.modules.applications.indicators.edge-offset": [
+      "0.5px"
+    ],
+    "dock.modules.applications.indicators.focus.edge-offset": [
+      "2px"
+    ],
+    "modules.common.chip.background.color": [
+      "{palette.plane.bg}"
+    ],
+    "modules.separator.border.color": [
+      "var(--bg)"
+    ],
+    "modules.separator.radius": [
+      "var(--radius)"
+    ],
+    "shell.background.color": [
+      "var(--primary-500)",
+      "{palette.primary.500}"
+    ],
+    "surfaces.common.background.color": [
+      "var(--surface)",
+      "{palette.plane.surface}"
+    ],
+    "surfaces.overlay.frame.border.color": [
+      "var(--primary-500)"
+    ],
+    "surfaces.overlay.frame.radius": [
+      "var(--radius)"
+    ]
+  },
+  "daylight": {
+    "bar.frame.border.width.bottom": [
+      "1px"
+    ],
+    "dock.background.color": [
+      "color-mix(in srgb, {palette.plane.surface} 55%, transparent)",
+      "color-mix(in srgb, {palette.plane.surface} 70%, transparent)"
+    ],
+    "dock.frame.margin.bottom": [
+      "10px",
+      "8px"
+    ],
+    "dock.items.gap": [
+      "10px"
+    ],
+    "dock.items.icon-size": [
+      "42px"
+    ],
+    "dock.modules.applications.indicators.focus.radius": [
+      "4px"
+    ],
+    "dock.modules.applications.indicators.focus.width": [
+      "18px"
+    ],
+    "dock.modules.applications.indicators.open-window.color": [
+      "{palette.text.muted}"
+    ],
+    "material.border.opacity": [
+      "0.7"
+    ],
+    "material.grain.opacity": [
+      "0.04"
+    ],
+    "material.opacity": [
+      "0.62",
+      "0.78"
+    ],
+    "material.shadow-opacity": [
+      "0.18"
+    ],
+    "palette.feedback.danger": [
+      "#c63d48",
+      "#ec9992"
+    ],
+    "palette.feedback.info": [
+      "#1774b0",
+      "#75bbec"
+    ],
+    "palette.feedback.ok": [
+      "#1f7d53",
+      "#83c591"
+    ],
+    "palette.feedback.warn": [
+      "#c98a1c",
+      "#d0ae65"
+    ],
+    "palette.plane.overlay": [
+      "#ece8e1"
+    ],
+    "palette.plane.raised": [
+      "#ffffff"
+    ],
+    "palette.plane.surface": [
+      "#fbfaf7"
+    ],
+    "palette.primary.200": [
+      "#e9d0ed",
+      "#ecd3f0",
+      "#f8ceca"
+    ],
+    "palette.primary.300": [
+      "#d39ade",
+      "#deb6e4",
+      "#f4b3ad"
+    ],
+    "palette.primary.400": [
+      "#b964c9",
+      "#d4a1dc",
+      "#ef9c96"
+    ],
+    "palette.primary.500": [
+      "#a347b5",
+      "#ca90d3",
+      "#e78b84"
+    ],
+    "palette.primary.600": [
+      "#87309a",
+      "#a975b1",
+      "#c3716b"
+    ],
+    "palette.primary.700": [
+      "#6c2580",
+      "#855b8c",
+      "#9a5853"
+    ],
+    "palette.text.default": [
+      "#2f2b26"
+    ],
+    "palette.text.muted": [
+      "#6b665e"
+    ],
+    "palette.text.strong": [
+      "#1a1815"
+    ],
+    "shell.background.blur-radius": [
+      "36px"
+    ],
+    "shell.background.material": [
+      "blur"
+    ]
+  },
+  "everforest": {
+    "dock.frame.border.color": [
+      "var(--border)",
+      "{palette.border.default}"
+    ],
+    "dock.frame.radius.bottom-left": [
+      "var(--radius)"
+    ],
+    "dock.frame.radius.bottom-right": [
+      "var(--radius)"
+    ],
+    "dock.frame.radius.top-left": [
+      "var(--radius)"
+    ],
+    "dock.frame.radius.top-right": [
+      "var(--radius)"
+    ],
+    "dock.modules.applications.indicators.counter.background-color": [
+      "var(--surface)"
+    ],
+    "dock.modules.applications.indicators.counter.radius": [
+      "var(--radius-sm)"
+    ],
+    "dock.modules.applications.indicators.counter.shadow.blur": [
+      "var(--blur)"
+    ],
+    "dock.modules.applications.indicators.counter.text-color": [
+      "var(--primary-500)"
+    ],
+    "dock.modules.applications.indicators.focus.color": [
+      "var(--primary-300)"
+    ],
+    "dock.modules.applications.indicators.focus.height": [
+      "5px"
+    ],
+    "dock.modules.applications.indicators.focus.radius": [
+      "4px",
+      "var(--radius-sm)"
+    ],
+    "dock.modules.applications.indicators.open-window.color": [
+      "var(--surface)"
+    ],
+    "dock.modules.applications.indicators.open-window.radius": [
+      "var(--radius-sm)"
+    ],
+    "palette.border.default": [
+      "var(--primary-700)"
+    ],
+    "shell.background.color": [
+      "var(--border)",
+      "{palette.border.default}"
+    ],
+    "surfaces.flyout.items.background.color": [
+      "var(--bg)",
+      "{palette.plane.bg}"
+    ],
+    "surfaces.panel.items.background.color": [
+      "var(--bg)",
+      "{palette.plane.bg}"
+    ]
+  },
+  "gloof": {
+    "dock.modules.applications.indicators.counter.along-edge-offset": [
+      "0px"
+    ],
+    "dock.modules.applications.indicators.counter.background-color": [
+      "var(--primary-500)"
+    ],
+    "dock.modules.applications.indicators.counter.dot.gap": [
+      "5px"
+    ],
+    "dock.modules.applications.indicators.counter.edge-offset": [
+      "-30px",
+      "4px"
+    ],
+    "dock.modules.applications.indicators.focus.edge-offset": [
+      "4.5px"
+    ],
+    "dock.modules.applications.indicators.focus.height": [
+      "3px"
+    ],
+    "dock.modules.applications.indicators.focus.shadow.color": [
+      "var(--primary-200)",
+      "{palette.primary.200}"
+    ],
+    "modules.separator.background.color": [
+      "var(--border)"
+    ],
+    "modules.separator.border.color": [
+      "var(--primary-300)"
+    ],
+    "surfaces.flyout.frame.radius": [
+      "var(--radius)"
+    ]
+  },
+  "nord": {
+    "bar.app-icons.brightness": [
+      "142"
+    ],
+    "bar.app-icons.saturation": [
+      "80"
+    ],
+    "bar.app-icons.tint": [
+      "100"
+    ],
+    "bar.app-icons.tint-color": [
+      "var(--bg)",
+      "{palette.plane.bg}"
+    ],
+    "bar.background.color": [
+      "var(--bg)",
+      "{palette.plane.bg}"
+    ],
+    "dock.background.color": [
+      "{palette.plane.overlay}"
+    ],
+    "dock.frame.radius.bottom-left": [
+      "var(--radius)"
+    ],
+    "dock.frame.radius.bottom-right": [
+      "var(--radius)"
+    ],
+    "dock.frame.radius.top-left": [
+      "var(--radius)"
+    ],
+    "dock.frame.radius.top-right": [
+      "var(--radius)"
+    ],
+    "dock.modules.applications.indicators.counter.along-edge-offset": [
+      "10px"
+    ],
+    "dock.modules.applications.indicators.counter.dot.color": [
+      "var(--info)"
+    ],
+    "dock.modules.applications.indicators.counter.edge-offset": [
+      "-2px"
+    ],
+    "dock.modules.applications.indicators.counter.padding": [
+      "1.5px"
+    ],
+    "dock.modules.applications.indicators.counter.radius": [
+      "var(--radius-sm)"
+    ],
+    "dock.modules.applications.indicators.counter.shadow.color": [
+      "var(--primary-200)",
+      "{palette.primary.200}"
+    ],
+    "dock.modules.applications.indicators.focus.color": [
+      "var(--text)"
+    ],
+    "dock.modules.applications.indicators.focus.edge-offset": [
+      "-6px"
+    ],
+    "dock.modules.applications.indicators.focus.radius": [
+      "4px"
+    ],
+    "dock.modules.applications.indicators.focus.shadow.color": [
+      "var(--primary-200)",
+      "{palette.primary.200}"
+    ],
+    "modules.common.chip.background.color": [
+      "{palette.border.default}"
+    ],
+    "modules.common.chip.shadow.color": [
+      "{palette.primary.500}"
+    ],
+    "modules.separator.border.color": [
+      "var(--border)"
+    ],
+    "modules.separator.radius": [
+      "var(--radius-sm)"
+    ],
+    "surfaces.flyout.frame.radius": [
+      "var(--radius)"
+    ],
+    "surfaces.flyout.geometry.anchor-gap": [
+      "61px"
+    ]
+  },
+  "vivid-neon": {
+    "effects.dock-app-response.color": [
+      "var({shell.neon.primary}, #00ffe7)"
+    ],
+    "effects.liquid.amount": [
+      "1.5"
+    ],
+    "shell.background.color": [
+      "color-mix(in srgb, {palette.plane.surface} 55%, transparent)"
+    ],
+    "shell.background.custom-glass.depth": [
+      "11.5px"
+    ],
+    "shell.background.custom-glass.inner-shade": [
+      "0.11"
+    ],
+    "shell.background.custom-glass.magnify": [
+      "1.05"
+    ],
+    "shell.background.custom-glass.refraction": [
+      "6.75"
+    ],
+    "shell.background.custom-glass.rim": [
+      "0.2"
+    ],
+    "shell.background.custom-glass.rim-width": [
+      "2.5px"
+    ],
+    "shell.background.custom-glass.saturation": [
+      "1.17"
+    ]
+  },
+  "windows-11-dark": {
+    "dock.frame.border.color": [
+      "var(--border)",
+      "{palette.border.default}"
+    ],
+    "dock.frame.radius.bottom-left": [
+      "var(--radius-sm)"
+    ],
+    "dock.frame.radius.bottom-right": [
+      "var(--radius-sm)"
+    ],
+    "dock.frame.radius.top-left": [
+      "var(--radius-sm)"
+    ],
+    "dock.frame.radius.top-right": [
+      "var(--radius-sm)"
+    ],
+    "modules.separator.border.color": [
+      "var(--primary-500)"
+    ],
+    "shell.background.color": [
+      "color-mix(in srgb, {palette.primary.200} 5%, transparent)",
+      "var(--primary-200)",
+      "{palette.primary.200}"
+    ],
+    "surfaces.common.background.color": [
+      "#202020"
+    ]
+  }
+}

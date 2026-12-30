@@ -1,0 +1,65 @@
+# loof root workspace.
+# - crates/loof-ipc: core <-> UI IPC protocol types, shared.
+# - crates/loof-profile: session profile, roots and isolated object names.
+# - crates/loof-monitor: shared GDI <-> physical EDID identity resolution.
+# - crates/loof-style: typed style registry and layered resolution.
+# - crates/loof-registry: canonical settings registry, compiled from registry/*.toml.
+# - crates/loof-update: update transaction, history and publisher verification.
+# - crates/loof-color: pure color math (OKLab/OKLCH, palette extraction, contrast).
+# - crates/loof-rank: fuzzy matching and usage-aware ranking for the Launcher, pure.
+# - crates/loof-icons: the Lucide/Phosphor/Fluent catalogues, their search and SVG by key, pure.
+# - crates/loof-core: the core (process 1), supervisor of the UI.
+# - crates/loof-gpui-host: the GPUI host, the shell's only host (own workspace), which
+#                           also carries crates/loof-gpui-kit and crates/loof-settings, the only
+#                           configuration application.
+# - crates/loof-settings-model: Settings model without GPUI, shared with the GPUI application.
+[workspace]
+resolver = "3"
+# GPUI workspace (host, kit, GPUI Settings): rooted in crates/loof-gpui-host, with the GPUI graph's
+# lock, scanners and toolchain kept apart.
+exclude = ["crates/loof-gpui-host", "crates/loof-gpui-kit", "crates/loof-settings"]
+members = [
+    "crates/loof-ipc",
+    "crates/loof-profile",
+    "crates/loof-monitor",
+    "crates/loof-style",
+    "crates/loof-registry",
+    "crates/loof-shell-native",
+    "crates/loof-winsys",
+    "crates/loof-jumplist",
+    "crates/loof-rescue",
+    "crates/loof-update",
+    "crates/loof-color",
+    "crates/loof-rank",
+    "crates/loof-icons",
+    "crates/loof-core",
+    "crates/loof-settings-model",
+]
+
+default-members = [
+    "crates/loof-ipc",
+    "crates/loof-profile",
+    "crates/loof-monitor",
+    "crates/loof-style",
+    "crates/loof-registry",
+    "crates/loof-winsys",
+    "crates/loof-jumplist",
+    "crates/loof-rescue",
+    "crates/loof-update",
+    "crates/loof-color",
+    "crates/loof-rank",
+    "crates/loof-icons",
+    "crates/loof-core",
+    "crates/loof-settings-model",
+]
+
+[workspace.package]
+# Single version of the product release: Velopack packs a release under ONE version, and the
+# guardian checks after the swap that the executables are those of the expected version. Eight
+# independent versions would give that check no reference.
+version = "0.2.0"
+
+# Line numbers only in debug: full debug info made up most of the ~25 GB of target/debug.
+# Backtraces still carry locations.
+[profile.dev]
+debug = "line-tables-only"

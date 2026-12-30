@@ -1,0 +1,14 @@
+--- a/vendor/gpui_http_client-0.2.2/src/github_download.rs
++++ b/vendor/gpui_http_client-0.2.2/src/github_download.rs
+@@ -44,6 +44,11 @@
+         .get(url, Default::default(), true)
+         .await
+         .with_context(|| format!("downloading release from {url}"))?;
++    anyhow::ensure!(
++        response.status().is_success(),
++        "downloading release from {url} returned HTTP {}",
++        response.status(),
++    );
+     let body = response.body_mut();
+     match digest {
+         Some(expected_sha_256) => {

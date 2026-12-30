@@ -1,0 +1,5 @@
+# Pinned toolchain: CI and dev machines compile with the same version,
+# and the same lints. Deliberate, traced bump (no silent drift).
+[toolchain]
+channel = "1.94.0"
+components = ["rustfmt", "clippy"]

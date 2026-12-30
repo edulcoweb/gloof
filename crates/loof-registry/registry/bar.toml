@@ -1,0 +1,1036 @@
+# Bar registry: the status bar object — background, frame, layout and modules.
+
+schema = 1
+domain = "bar"
+
+# ── bar ──
+[[node]]
+id = "bar"
+label = "Bar"
+facet = "activation"
+parent = "objects"
+summary = ["bar.background.material", "bar.background.color", "bar.composed.text", "bar.layout.gap", "bar.modules.applications.icon-size", "bar.modules.tray.icon-size"]
+search_terms = ["top bar", "menu bar", "taskbar"]
+
+# ── bar.composed ──
+# Colors the Bar derives from the palette. `text` alone is a setting of the Bar's page: it is
+# listed in the `summary` of `bar`, the rest of the node stays hidden from the page. `muted-text` and
+# `accent` are advanced settings of their own (the only way to give the Bar its own muted text and
+# accent), listed in All settings; `background` and `chip-background` are derived, never listed.
+[[node]]
+id = "bar.composed"
+label = "Composed"
+facet = "activation"
+
+[[param]]
+id = "bar.composed.background"
+kind = "color"
+default = "{palette.plane.bg}"
+level = "advanced"
+document = "theme"
+label = "Background"
+description = "The background color of the Bar. By default it follows the palette's background color."
+aliases = ["bar.css:--bg"]
+consumers = []
+derived = true
+
+[[param]]
+id = "bar.composed.text"
+kind = "color"
+default = "var({palette.semantic.text}, #f7f8f8)"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the Bar's text, such as the clock and the module values. Chips use it too unless they have their own."
+aliases = ["--fg"]
+consumers = ["bar"]
+search_terms = ["font color", "foreground", "text colour", "font colour"]
+
+[[param]]
+id = "bar.composed.muted-text"
+kind = "color"
+default = "var({palette.semantic.text-muted}, #8a8f98)"
+level = "advanced"
+document = "theme"
+label = "Muted text"
+description = "The softer text color of the Bar, used for secondary text. By default it follows the palette's muted text color."
+aliases = ["--muted"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.composed.accent"
+kind = "color"
+default = "var({palette.accent.rest}, #b853ca)"
+level = "advanced"
+document = "theme"
+label = "Accent"
+description = "The accent color of the Bar. By default it follows the palette's accent. Change it here to give the Bar its own accent."
+aliases = ["--accent"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.composed.chip-background"
+kind = "color"
+default = "var({palette.semantic.elevated}, rgba(255,255,255,.055))"
+level = "advanced"
+document = "theme"
+label = "Chip background"
+description = "The fill behind a module's chip in the Bar. By default it is the palette's raised-surface color, a faint light layer."
+aliases = ["--chip"]
+consumers = []
+derived = true
+
+# ── bar.background ──
+[[node]]
+id = "bar.background"
+label = "Background"
+facet = "background"
+link = "shell.background"
+summary = ["bar.background.material", "bar.background.color", "bar.background.blur-radius", "bar.background.grain.opacity", "bar.background.grain.size"]
+
+[[param]]
+id = "bar.background.color"
+kind = "color"
+default = "{shell.background.color}"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Color laid over the Bar's material. The more transparent it is, the more the material shows through."
+aliases = ["--bar-background-color"]
+consumers = ["bar"]
+references = ["shell.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour", "transparency", "alpha", "see-through"]
+
+[[param]]
+id = "bar.background.material"
+kind = "material"
+default = "{shell.background.material}"
+level = "simple"
+document = "theme"
+widget = "custom:material-grid"
+label = "Material"
+description = "What shows through the Bar: a Windows material, a blur of what is behind it, or Glass."
+aliases = ["--bar-background-material"]
+consumers = ["bar"]
+values = ["off", "wallpaper", "blur", "custom-glass", "acrylic", "thin", "mica", "mica-alt"]
+value_labels = { off = "No material", wallpaper = "Windows Blur", blur = "Blur", custom-glass = "Glass", acrylic = "Acrylic", thin = "Thin", mica = "Mica", mica-alt = "Mica Alt" }
+references = ["shell.background.material"]
+search_terms = ["glass", "blur", "acrylic", "mica", "backdrop"]
+
+# ── bar.background.veil ──
+[[node]]
+id = "bar.background.veil"
+label = "Veil"
+facet = "background"
+link = "shell.background.veil"
+
+[[param]]
+id = "bar.background.veil.color"
+kind = "color"
+default = "{shell.background.veil.color}"
+level = "simple"
+document = "theme"
+label = "Veil color"
+description = "Color Windows lays over the Acrylic and Thin materials of the Bar, under the background color."
+aliases = ["--bar-background-veil-color"]
+consumers = ["bar"]
+references = ["shell.background.veil.color"]
+when = "bar.background.material in [acrylic, thin]"
+search_terms = ["veil", "acrylic", "mica", "tint"]
+
+[[param]]
+id = "bar.background.veil.strength"
+kind = "number"
+default = "{shell.background.veil.strength}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil strength"
+description = "How much the veil color covers the material of the Bar. At 0 the veil is gone."
+aliases = ["--bar-background-veil-strength"]
+consumers = ["bar"]
+references = ["shell.background.veil.strength"]
+when = "bar.background.material in [acrylic, thin]"
+search_terms = ["veil", "transparency", "acrylic", "mica"]
+
+[[param]]
+id = "bar.background.veil.depth"
+kind = "number"
+default = "{shell.background.veil.depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil depth"
+description = "How deeply the veil color soaks into the blur of the Bar. At 0 the blur is left as it is."
+aliases = ["--bar-background-veil-depth"]
+consumers = ["bar"]
+references = ["shell.background.veil.depth"]
+when = "bar.background.material in [acrylic, thin]"
+search_terms = ["veil", "luminosity", "darkness", "acrylic", "mica"]
+
+[[param]]
+id = "bar.background.blur-radius"
+kind = "length"
+default = "{shell.background.blur-radius}"
+min = 0
+max = 250
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Blur radius"
+description = "How strongly what is behind the Bar is blurred."
+aliases = ["--bar-background-blur-radius"]
+consumers = ["bar"]
+references = ["shell.background.blur-radius"]
+when = "bar.background.material in [blur, custom-glass]"
+search_terms = ["frosted", "softness", "frost"]
+
+[[param]]
+id = "bar.background.content-depth"
+kind = "number"
+default = "{shell.background.custom-glass.content-depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Content depth"
+description = "How deep the modules and their text sit in the Glass of the Bar. At 0 they float on its surface, untouched by its refraction; at 1 they are fully in the Glass, bent exactly like what is behind it."
+aliases = ["--bar-background-content-depth"]
+consumers = ["bar"]
+references = ["shell.background.custom-glass.content-depth"]
+when = "bar.background.material in [blur, custom-glass]"
+search_terms = ["refraction", "text", "readable", "lens", "distortion", "float"]
+
+[[param]]
+id = "bar.background.content-tone"
+kind = "number"
+default = "{shell.background.custom-glass.content-tone}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Content tone"
+description = "How much of the saturation and the light floor of the Glass the modules and their text take. At 0 they keep their own colors."
+aliases = ["--bar-background-content-tone"]
+consumers = ["bar"]
+references = ["shell.background.custom-glass.content-tone"]
+when = "bar.background.material in [blur, custom-glass]"
+search_terms = ["saturation", "light floor", "colors", "text", "milky"]
+
+[[param]]
+id = "bar.background.islands"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Glass under chips only"
+description = "Shows the Bar's glass under each module chip only, like islands, instead of across the whole Bar. The rest of the Bar keeps its background color."
+aliases = ["--bar-module-glass", "bar.modules.pill.islands", "bar.chips.islands"]
+consumers = ["bar"]
+when = "bar.background.material in [blur, custom-glass]"
+
+# ── bar.background.grain ──
+[[node]]
+id = "bar.background.grain"
+label = "Grain"
+facet = "background"
+link = "shell.background.grain"
+
+[[param]]
+id = "bar.background.grain.opacity"
+kind = "number"
+default = "{shell.background.grain.opacity}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Glass grain"
+description = "Strength of the fine grain texture over the material of the Bar."
+aliases = ["--bar-glass-grain-opacity"]
+consumers = ["bar"]
+references = ["shell.background.grain.opacity"]
+when = "bar.background.material != off"
+search_terms = ["noise", "texture", "grain"]
+
+[[param]]
+id = "bar.background.grain.size"
+kind = "length"
+default = "{shell.background.grain.size}"
+min = 8
+max = 320
+step = 8
+level = "simple"
+document = "theme"
+label = "Grain scale"
+description = "Size of the grain over the Bar: lower values give a finer grain."
+aliases = ["--bar-glass-grain-size"]
+consumers = ["bar"]
+references = ["shell.background.grain.size"]
+when = "bar.background.material != off"
+search_terms = ["noise", "texture", "grain"]
+
+# ── bar.frame ──
+[[node]]
+id = "bar.frame"
+label = "Frame"
+facet = "frame"
+
+[[param]]
+id = "bar.frame.extent"
+kind = "enum"
+value_type = "dock-extent"
+default = "fill"
+level = "simple"
+document = "theme"
+label = "Extent"
+description = "How far the Bar's background stretches along its screen edge: along the whole edge, or around its modules, with one background for each of its zones (start, center and end). Around its modules, the desktop shows between the zones and takes the pointer there."
+aliases = ["--bar-frame-extent"]
+consumers = ["bar"]
+values = ["fill", "content"]
+value_labels = { fill = "Full width", content = "Fit content" }
+search_terms = ["width", "fit", "stretch", "zones", "capsule", "island"]
+
+# ── bar.frame.border ──
+[[node]]
+id = "bar.frame.border"
+label = "Border"
+facet = "frame"
+
+# ── bar.frame.border.color ──
+[[node]]
+id = "bar.frame.border.color"
+label = "Color"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "bar.frame.border.color.top"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} calc({material.border.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Color of the Bar's border along its top edge."
+aliases = ["--bar-border-top-color"]
+consumers = ["bar"]
+references = ["palette.primary.500"]
+
+[[param]]
+id = "bar.frame.border.color.right"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} calc({material.border.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Color of the Bar's border along its right edge."
+aliases = ["--bar-border-right-color"]
+consumers = ["bar"]
+references = ["palette.primary.500"]
+
+[[param]]
+id = "bar.frame.border.color.bottom"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} calc({material.border.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Color of the Bar's border along its bottom edge."
+aliases = ["--bar-border-bottom-color"]
+consumers = ["bar"]
+references = ["palette.primary.500"]
+
+[[param]]
+id = "bar.frame.border.color.left"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} calc({material.border.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Color of the Bar's border along its left edge."
+aliases = ["--bar-border-left-color"]
+consumers = ["bar"]
+references = ["palette.primary.500"]
+
+# ── bar.frame.border.width ──
+[[node]]
+id = "bar.frame.border.width"
+label = "Width"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "bar.frame.border.width.top"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Thickness of the Bar's border along its top edge. 0 draws no border."
+aliases = ["--bar-border-top-width"]
+consumers = ["bar"]
+references = ["material.border.width"]
+
+[[param]]
+id = "bar.frame.border.width.right"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Thickness of the Bar's border along its right edge. 0 draws no border."
+aliases = ["--bar-border-right-width"]
+consumers = ["bar"]
+references = ["material.border.width"]
+
+[[param]]
+id = "bar.frame.border.width.bottom"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Thickness of the Bar's border along its bottom edge. 0 draws no border."
+aliases = ["--bar-border-bottom-width"]
+consumers = ["bar"]
+references = ["material.border.width"]
+
+[[param]]
+id = "bar.frame.border.width.left"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Thickness of the Bar's border along its left edge. 0 draws no border."
+aliases = ["--bar-border-left-width"]
+consumers = ["bar"]
+references = ["material.border.width"]
+
+# ── bar.frame.margin ──
+[[node]]
+id = "bar.frame.margin"
+label = "Margin"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "bar.frame.margin.top"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Empty space kept above the Bar. On a Bar at the top of the screen, it moves the Bar away from the screen edge."
+aliases = ["--bar-margin-top"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.frame.margin.right"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Empty space kept to the right of the Bar, which shortens it from the right screen edge."
+aliases = ["--bar-margin-right"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.frame.margin.bottom"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Empty space kept below the Bar. On a Bar at the bottom of the screen, it moves the Bar away from the screen edge."
+aliases = ["--bar-margin-bottom"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.frame.margin.left"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Empty space kept to the left of the Bar, which shortens it from the left screen edge."
+aliases = ["--bar-margin-left"]
+consumers = ["bar"]
+
+# ── bar.frame.padding ──
+[[node]]
+id = "bar.frame.padding"
+label = "Padding"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "bar.frame.padding.top"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Space between the top edge of the Bar and its modules."
+aliases = ["--bar-padding-top"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.frame.padding.right"
+kind = "length"
+default = "14px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Space between the right edge of the Bar and its modules."
+aliases = ["--bar-padding-right"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.frame.padding.bottom"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Space between the bottom edge of the Bar and its modules."
+aliases = ["--bar-padding-bottom"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.frame.padding.left"
+kind = "length"
+default = "14px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Space between the left edge of the Bar and its modules."
+aliases = ["--bar-padding-left"]
+consumers = ["bar"]
+
+# ── bar.frame.radius ──
+[[node]]
+id = "bar.frame.radius"
+label = "Radius"
+facet = "frame"
+compose = "corners"
+
+[[param]]
+id = "bar.frame.radius.top-left"
+kind = "length"
+default = "0px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Top left"
+description = "How rounded the Bar's top left corner is."
+aliases = ["--bar-radius-top-left"]
+consumers = ["bar"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+[[param]]
+id = "bar.frame.radius.top-right"
+kind = "length"
+default = "0px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Top right"
+description = "How rounded the Bar's top right corner is."
+aliases = ["--bar-radius-top-right"]
+consumers = ["bar"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+[[param]]
+id = "bar.frame.radius.bottom-right"
+kind = "length"
+default = "0px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom right"
+description = "How rounded the Bar's bottom right corner is."
+aliases = ["--bar-radius-bottom-right"]
+consumers = ["bar"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+[[param]]
+id = "bar.frame.radius.bottom-left"
+kind = "length"
+default = "0px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom left"
+description = "How rounded the Bar's bottom left corner is."
+aliases = ["--bar-radius-bottom-left"]
+consumers = ["bar"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+# ── bar.layout ──
+[[node]]
+id = "bar.layout"
+label = "Layout"
+facet = "spacing"
+summary = ["bar.layout.gap"]
+
+[[param]]
+id = "bar.layout.gap"
+kind = "length"
+default = "14px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Module spacing"
+description = "Space between two modules on the Bar."
+aliases = ["--gap"]
+consumers = ["bar"]
+search_terms = ["spacing", "space", "distance"]
+
+# ── bar.app-icons ──
+# Icon treatment on the object: every app icon of the Bar (Applications, Tray, Active window) follows it
+# until its module has its own (`modules.<type>.icons.*`).
+[[node]]
+id = "bar.app-icons"
+label = "Icon treatment"
+facet = "modules"
+toggle = "bar.app-icons.enabled"
+
+[[param]]
+id = "bar.app-icons.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon treatment"
+description = "Recolors the app icons of the Bar's modules (Applications, Tray and Active window) with the settings below. A module can have its own on its page. System buttons, indicators and thumbnails stay as they are."
+aliases = ["--bar-app-icons-enabled"]
+consumers = []
+
+[[param]]
+id = "bar.app-icons.tint-color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Tint color"
+description = "Color the app icons are recolored with, keeping their light and dark areas and their transparency."
+aliases = ["--bar-app-icons-tint-color"]
+consumers = []
+references = ["palette.primary.500", "palette.text.default", "palette.text.strong", "palette.accent.on", "palette.feedback.ok", "palette.feedback.warn", "palette.feedback.danger", "palette.feedback.info"]
+
+[[param]]
+id = "bar.app-icons.tint"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Recolorize"
+description = "How much the tint color replaces the icons' own colors, from none to full."
+aliases = ["--bar-app-icons-tint"]
+consumers = []
+
+[[param]]
+id = "bar.app-icons.saturation"
+kind = "number"
+default = "100"
+min = 0
+max = 200
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Saturation"
+description = "Makes app icons more muted or more vivid before they are recolored."
+aliases = ["--bar-app-icons-saturation"]
+consumers = []
+
+[[param]]
+id = "bar.app-icons.brightness"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Brightness"
+description = "Brightens or darkens app icons, to even out icons too dark or too bright for the Theme."
+aliases = ["--bar-app-icons-brightness"]
+consumers = []
+
+[[param]]
+id = "bar.app-icons.contrast"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Contrast"
+description = "Raises or lowers the contrast of app icons after they are recolored."
+aliases = ["--bar-app-icons-contrast"]
+consumers = []
+
+[[param]]
+id = "bar.app-icons.grayscale"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Grayscale"
+description = "Turns app icons toward gray before the tint is applied."
+aliases = ["--bar-app-icons-grayscale"]
+consumers = []
+
+# ── bar.adaptive-icon-contrast ──
+# Apart from the treatment, whose switch turns its children off.
+[[node]]
+id = "bar.adaptive-icon-contrast"
+label = "Adaptive icon contrast"
+facet = "modules"
+toggle = "bar.adaptive-icon-contrast.enabled"
+
+[[param]]
+id = "bar.adaptive-icon-contrast.enabled"
+kind = "bool"
+default = "1"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Adaptive icon contrast"
+description = "Redraws a single-color app icon of the Bar's modules (Applications, Tray and Active window) in the text color when it would vanish into what is behind it. Colored icons stay as they are."
+aliases = ["--bar-app-icons-adaptive-contrast"]
+consumers = []
+
+# ── bar.motion ──
+[[node]]
+id = "bar.motion"
+label = "Motion"
+facet = "animation"
+
+# ── bar.motion.liquid ──
+# The liquid the Bar is made of: off unless the Liquid Effect is applied to this Bar, which
+# sets `enabled` and the rest from the very parameters it gives the Docks (`dock.motion.liquid.*`).
+# A sweep of the pointer, a click, a Module that comes or goes ripple the outline of each capsule of
+# the Bar (`loof_style::bar_body`).
+[[node]]
+id = "bar.motion.liquid"
+label = "Liquid"
+facet = "animation"
+
+[[param]]
+id = "bar.motion.liquid.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "advanced"
+document = "theme"
+label = "Liquid enabled"
+description = "Makes the Bar a liquid that ripples when the pointer sweeps it, when it is clicked, and when a Module comes or goes. Off by default, so the Bar keeps its shape. The Liquid Effect turns it on for the Bars it is given."
+aliases = ["--bar-liquid-enabled"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.character"
+kind = "enum"
+value_type = "dock-liquid"
+default = "water"
+level = "advanced"
+document = "theme"
+label = "Preset"
+description = "Which liquid the Bar is made of: the preset of the four physics settings of the liquid."
+aliases = ["--bar-liquid-character"]
+consumers = ["bar"]
+values = ["water", "honey", "mercury"]
+value_labels = { water = "Water", honey = "Honey", mercury = "Mercury" }
+value_descriptions = { water = "Lively: the surface rings a few times, then calms in about a second.", honey = "Slow and thick: one long swell without ringing.", mercury = "Stiff and fast: tight, quick ripples." }
+
+[[param]]
+id = "bar.motion.liquid.amount"
+kind = "number"
+default = "1"
+min = 0
+max = 8
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Amount"
+description = "How much the outline of the Bar ripples. 0 keeps it still."
+aliases = ["--bar-liquid-amount"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.stiffness"
+kind = "number"
+default = "280"
+min = 20
+max = 6000
+step = 10
+level = "advanced"
+document = "theme"
+label = "Stiffness"
+description = "How hard the surface pulls back to its level: higher, it sloshes faster."
+aliases = ["--bar-liquid-stiffness"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.wave-speed"
+kind = "number"
+default = "380"
+min = 50
+max = 1200
+step = 10
+unit = "px/s"
+level = "advanced"
+document = "theme"
+label = "Wave speed"
+description = "How fast a ripple travels along the Bar, in pixels per second."
+aliases = ["--bar-liquid-wave-speed"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.damping"
+kind = "number"
+default = "7"
+min = 1
+max = 60
+step = 1
+level = "advanced"
+document = "theme"
+label = "Damping"
+description = "How fast the motion dies out: lower, the surface rings longer; higher, it creeps back."
+aliases = ["--bar-liquid-damping"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.viscosity"
+kind = "number"
+default = "300"
+min = 0
+max = 3000
+step = 25
+level = "advanced"
+document = "theme"
+label = "Viscosity"
+description = "How quickly the short ripples die out, before the long swells: higher, the surface is smoother."
+aliases = ["--bar-liquid-viscosity"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.highlights"
+kind = "number"
+default = "0.4"
+min = 0
+max = 1
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Highlights"
+description = "How much light the slopes of the waves catch on the Bar: 0 shows none, and no shade either; 1 is the strongest."
+aliases = ["--bar-liquid-highlights"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.wake-strength"
+kind = "number"
+default = "1"
+min = 0
+max = 3
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Wake strength"
+description = "How hard the pointer pushes the liquid as it sweeps the Bar: a multiplier of the bow wave ahead of it. 0 leaves no wake, 1 default."
+aliases = ["--bar-liquid-wake-strength"]
+consumers = ["bar"]
+
+[[param]]
+id = "bar.motion.liquid.wake-width"
+kind = "number"
+default = "1"
+min = 0.25
+max = 3
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Wake width"
+description = "How wide the wake of the pointer is on the Bar: a multiplier of its own width, from a quarter to three times as wide."
+aliases = ["--bar-liquid-wake-width"]
+consumers = ["bar"]
+
+# ── bar.modules ──
+[[node]]
+id = "bar.modules"
+label = "Modules"
+facet = "modules"
+
+# ── bar.modules.applications ──
+[[node]]
+id = "bar.modules.applications"
+label = "Applications"
+facet = "modules"
+summary = ["bar.modules.applications.icon-size", "bar.modules.applications.gap"]
+search_terms = ["running apps", "open apps"]
+
+[[param]]
+id = "bar.modules.applications.icon-size"
+kind = "length"
+default = "18px"
+min = 8
+max = 96
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 1
+unit = "px"
+level = "simple"
+document = "theme"
+label = "Icon size"
+description = "Size of the app icons of the Applications module on the Bar, and in its overflow popup."
+aliases = ["--bar-applications-icon-size"]
+consumers = ["bar"]
+search_terms = ["size", "scale", "icons"]
+
+[[param]]
+id = "bar.modules.applications.gap"
+kind = "length"
+default = "6px"
+min = 0
+max = 200
+step = 1
+unit = "px"
+level = "simple"
+document = "theme"
+label = "Icon spacing"
+description = "Space between the app icons of the Applications module, and before its overflow button."
+aliases = ["--bar-applications-gap"]
+consumers = ["bar"]
+search_terms = ["spacing", "space", "distance"]
+
+# ── bar.modules.tray ──
+[[node]]
+id = "bar.modules.tray"
+label = "Tray"
+facet = "modules"
+summary = ["bar.modules.tray.size", "bar.modules.tray.icon-size", "bar.modules.tray.gap"]
+search_terms = ["notification area", "systray", "system tray"]
+
+[[param]]
+id = "bar.modules.tray.gap"
+kind = "length"
+default = "6px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Tray spacing"
+description = "Space between two tray icons on the Bar."
+aliases = ["--tray-gap"]
+consumers = ["bar"]
+search_terms = ["spacing", "space", "distance"]
+
+[[param]]
+id = "bar.modules.tray.size"
+kind = "length"
+default = "20px"
+min = 14
+max = 64
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 1
+level = "simple"
+document = "theme"
+label = "Tray tile size"
+description = "Size of the clickable square around each tray icon on the Bar."
+aliases = ["--tray-size"]
+consumers = ["bar"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "bar.modules.tray.icon-size"
+kind = "length"
+default = "16px"
+min = 10
+max = 56
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 1
+level = "simple"
+document = "theme"
+label = "Tray icon size"
+description = "Size of a tray icon inside its square."
+aliases = ["--tray-icon"]
+consumers = ["bar"]
+search_terms = ["size", "scale", "icons"]

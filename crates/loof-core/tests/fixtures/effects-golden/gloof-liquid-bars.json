@@ -1,0 +1,15 @@
+{
+  "bar-bottom": {},
+  "bar-top": {
+    "--bar-liquid-amount": "2",
+    "--bar-liquid-character": "honey",
+    "--bar-liquid-damping": "7",
+    "--bar-liquid-enabled": "1",
+    "--bar-liquid-highlights": "0.7",
+    "--bar-liquid-stiffness": "280",
+    "--bar-liquid-viscosity": "50",
+    "--bar-liquid-wake-strength": "1",
+    "--bar-liquid-wake-width": "1",
+    "--bar-liquid-wave-speed": "600"
+  }
+}

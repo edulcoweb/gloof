@@ -1,0 +1,1223 @@
+format = 3
+id = "gloof-surface-motion"
+name = "Popup motion"
+version = "3.0.0"
+author = "gloof"
+description = "Animates how Flyouts, Panels and Overlays open and close."
+targets = ["surfaces"]
+zones = ["surfaces.motion.enter", "surfaces.motion.exit"]
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[parameters.origin]
+kind = "choice"
+default = "center"
+values = ["trigger", "cursor", "top-left", "top", "top-right", "left", "center", "right", "bottom-left", "bottom", "bottom-right"]
+labels = { trigger = "Trigger", cursor = "Cursor", top-left = "Top left", top = "Top", top-right = "Top right", left = "Left", center = "Center", right = "Right", bottom-left = "Bottom left", bottom = "Bottom", bottom-right = "Bottom right" }
+
+[parameters.enter-duration]
+kind = "number"
+default = 180.0
+min = 0.0
+max = 1200.0
+step = 10.0
+
+[parameters.exit-duration]
+kind = "number"
+default = 140.0
+min = 0.0
+max = 1200.0
+step = 10.0
+
+[parameters.exit-mirror]
+kind = "boolean"
+default = true
+
+[parameters.zoom]
+kind = "boolean"
+default = true
+
+[parameters.zoom-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.zoom-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.zoom-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.zoom-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.zoom-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.zoom-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.slide]
+kind = "boolean"
+default = false
+
+[parameters.slide-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.slide-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.slide-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.slide-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.slide-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.slide-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.fade]
+kind = "boolean"
+default = true
+
+[parameters.fade-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.fade-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.fade-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.fade-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.fade-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.fade-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.bounce]
+kind = "boolean"
+default = false
+
+[parameters.bounce-start]
+kind = "number"
+default = 0.6
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.bounce-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel]
+kind = "boolean"
+default = false
+
+[parameters.funnel-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.funnel-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.rotation]
+kind = "boolean"
+default = false
+
+[parameters.rotation-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.rotation-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.rotation-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.rotation-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.rotation-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.rotation-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.tilt]
+kind = "boolean"
+default = false
+
+[parameters.tilt-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.tilt-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.tilt-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.tilt-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.tilt-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.tilt-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.waves]
+kind = "boolean"
+default = false
+
+[parameters.waves-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.waves-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.folds]
+kind = "boolean"
+default = false
+
+[parameters.folds-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.folds-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.folds-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.folds-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.folds-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.folds-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.zoom-from]
+kind = "number"
+default = 0.92
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.slide-distance]
+kind = "length"
+default = "32px"
+min = 0.0
+max = 240.0
+step = 2.0
+
+[parameters.bounce-overshoot]
+kind = "number"
+default = 3.5
+min = 0.0
+max = 10.0
+step = 0.5
+
+[parameters.funnel-neck]
+kind = "number"
+default = 8.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.funnel-travel]
+kind = "number"
+default = 100.0
+min = 0.0
+max = 100.0
+step = 5.0
+
+[parameters.funnel-sides-x1]
+kind = "number"
+default = 0.45
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-sides-y1]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-sides-x2]
+kind = "number"
+default = 0.55
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-sides-y2]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.funnel-bend-end]
+kind = "number"
+default = 0.5
+min = 0.05
+max = 1.0
+step = 0.05
+
+[parameters.funnel-slide-start]
+kind = "number"
+default = 0.4
+min = 0.0
+max = 0.95
+step = 0.05
+
+[parameters.rotation-angle]
+kind = "number"
+default = 90.0
+min = -180.0
+max = 180.0
+step = 5.0
+
+[parameters.rotation-turns]
+kind = "number"
+default = 0.0
+min = -3.0
+max = 3.0
+step = 0.25
+
+[parameters.tilt-x]
+kind = "number"
+default = 45.0
+min = -90.0
+max = 90.0
+step = 5.0
+
+[parameters.tilt-y]
+kind = "number"
+default = 0.0
+min = -90.0
+max = 90.0
+step = 5.0
+
+[parameters.tilt-perspective]
+kind = "length"
+default = "800px"
+min = 200.0
+max = 2000.0
+step = 50.0
+
+[parameters.waves-amplitude]
+kind = "length"
+default = "12px"
+min = 0.0
+max = 60.0
+step = 1.0
+
+[parameters.waves-count]
+kind = "number"
+default = 2.0
+min = 0.0
+max = 6.0
+step = 0.5
+
+[parameters.waves-speed]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 4.0
+step = 0.25
+
+[parameters.folds-count]
+kind = "number"
+default = 4.0
+min = 0.0
+max = 12.0
+step = 1.0
+
+[parameters.folds-depth]
+kind = "number"
+default = 0.3
+min = 0.0
+max = 1.0
+step = 0.05
+
+[parameters.exit-zoom]
+kind = "boolean"
+default = true
+
+[parameters.exit-zoom-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-zoom-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-zoom-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-zoom-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-zoom-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-zoom-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-slide]
+kind = "boolean"
+default = false
+
+[parameters.exit-slide-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-slide-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-slide-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-slide-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-slide-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-slide-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-fade]
+kind = "boolean"
+default = true
+
+[parameters.exit-fade-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-fade-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-fade-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-fade-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-fade-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-fade-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-bounce]
+kind = "boolean"
+default = false
+
+[parameters.exit-bounce-start]
+kind = "number"
+default = 0.6
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-bounce-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel]
+kind = "boolean"
+default = false
+
+[parameters.exit-funnel-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-funnel-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-rotation]
+kind = "boolean"
+default = false
+
+[parameters.exit-rotation-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-rotation-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-rotation-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-rotation-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-rotation-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-rotation-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-tilt]
+kind = "boolean"
+default = false
+
+[parameters.exit-tilt-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-tilt-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-tilt-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-tilt-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-tilt-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-tilt-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-waves]
+kind = "boolean"
+default = false
+
+[parameters.exit-waves-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-waves-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-folds]
+kind = "boolean"
+default = false
+
+[parameters.exit-folds-start]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-folds-end]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-folds-curve-x1]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-folds-curve-y1]
+kind = "number"
+default = 0.8
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-folds-curve-x2]
+kind = "number"
+default = 0.2
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-folds-curve-y2]
+kind = "number"
+default = 1.0
+min = -1.0
+max = 2.0
+step = 0.01
+
+[parameters.exit-zoom-from]
+kind = "number"
+default = 0.92
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-slide-distance]
+kind = "length"
+default = "32px"
+min = 0.0
+max = 240.0
+step = 2.0
+
+[parameters.exit-bounce-overshoot]
+kind = "number"
+default = 3.5
+min = 0.0
+max = 10.0
+step = 0.5
+
+[parameters.exit-funnel-neck]
+kind = "number"
+default = 8.0
+min = 0.0
+max = 100.0
+step = 1.0
+
+[parameters.exit-funnel-travel]
+kind = "number"
+default = 100.0
+min = 0.0
+max = 100.0
+step = 5.0
+
+[parameters.exit-funnel-sides-x1]
+kind = "number"
+default = 0.45
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-sides-y1]
+kind = "number"
+default = 0.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-sides-x2]
+kind = "number"
+default = 0.55
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-sides-y2]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 1.0
+step = 0.01
+
+[parameters.exit-funnel-bend-end]
+kind = "number"
+default = 0.5
+min = 0.05
+max = 1.0
+step = 0.05
+
+[parameters.exit-funnel-slide-start]
+kind = "number"
+default = 0.4
+min = 0.0
+max = 0.95
+step = 0.05
+
+[parameters.exit-rotation-angle]
+kind = "number"
+default = 90.0
+min = -180.0
+max = 180.0
+step = 5.0
+
+[parameters.exit-rotation-turns]
+kind = "number"
+default = 0.0
+min = -3.0
+max = 3.0
+step = 0.25
+
+[parameters.exit-tilt-x]
+kind = "number"
+default = 45.0
+min = -90.0
+max = 90.0
+step = 5.0
+
+[parameters.exit-tilt-y]
+kind = "number"
+default = 0.0
+min = -90.0
+max = 90.0
+step = 5.0
+
+[parameters.exit-tilt-perspective]
+kind = "length"
+default = "800px"
+min = 200.0
+max = 2000.0
+step = 50.0
+
+[parameters.exit-waves-amplitude]
+kind = "length"
+default = "12px"
+min = 0.0
+max = 60.0
+step = 1.0
+
+[parameters.exit-waves-count]
+kind = "number"
+default = 2.0
+min = 0.0
+max = 6.0
+step = 0.5
+
+[parameters.exit-waves-speed]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 4.0
+step = 0.25
+
+[parameters.exit-folds-count]
+kind = "number"
+default = 4.0
+min = 0.0
+max = 12.0
+step = 1.0
+
+[parameters.exit-folds-depth]
+kind = "number"
+default = 0.3
+min = 0.0
+max = 1.0
+step = 0.05
+
+# No generic neutral-base token: the GPUI host reads this Effect's own `effects.surface-motion.*`
+# registry ids directly (`crates/loof-style/src/popup_motion.rs`, `Motion::from_style`), `None`
+# while the Effect is inactive, or does not apply to a Presentation (a popup then appears and
+# disappears at once). Each `
+#
+# Version 3.0.0: the score. Every component of a popup's motion (zoom, slide, fade, bounce,
+# funnel, rotation, tilt, waves, folds) is switched on or off (`zoom`, ...), plays on its own range of
+# the time (`zoom-start`, `zoom-end`, shares of the act) and, except the bounce and the waves which
+# have their own rhythm, on its own timing curve (`zoom-curve-x1` .. `-y2`, x held between 0 and 1,
+# y between -1 and 2). A component that is off keeps its values. The exit plays the entrance
+# backwards while `exit-mirror` is on; off, it has the same components of its own, prefixed `exit-`.
+# There is no global curve nor named curve any more: one entrance duration, one exit duration, and
+# `origin`, what the motion starts from (the trigger, the pointer, or one of nine points of the
+# popup; `auto` and `nearest-edge` of version 2 are the trigger). The funnel has two curves: its
+# tempo (`funnel-curve-*`) and the shape of its sides (`funnel-sides-*`). The host plays it through
+# `loof_style::popup_score::Score`. The core carries an assignment of version 2 over once
+# (`crates/loof-core/src/effects.rs`, `migrate_surface_motion_v2`). The presets of the Settings page
+# fill these parameters and nothing else.
+
+[values]
+"effects.surface-motion.origin" = "{effects.surface-motion.origin}"
+"effects.surface-motion.enter-duration" = "{effects.surface-motion.enter-duration}"
+"effects.surface-motion.exit-duration" = "{effects.surface-motion.exit-duration}"
+"effects.surface-motion.exit-mirror" = "{effects.surface-motion.exit-mirror}"
+"effects.surface-motion.zoom" = "{effects.surface-motion.zoom}"
+"effects.surface-motion.zoom-start" = "{effects.surface-motion.zoom-start}"
+"effects.surface-motion.zoom-end" = "{effects.surface-motion.zoom-end}"
+"effects.surface-motion.zoom-curve-x1" = "{effects.surface-motion.zoom-curve-x1}"
+"effects.surface-motion.zoom-curve-y1" = "{effects.surface-motion.zoom-curve-y1}"
+"effects.surface-motion.zoom-curve-x2" = "{effects.surface-motion.zoom-curve-x2}"
+"effects.surface-motion.zoom-curve-y2" = "{effects.surface-motion.zoom-curve-y2}"
+"effects.surface-motion.slide" = "{effects.surface-motion.slide}"
+"effects.surface-motion.slide-start" = "{effects.surface-motion.slide-start}"
+"effects.surface-motion.slide-end" = "{effects.surface-motion.slide-end}"
+"effects.surface-motion.slide-curve-x1" = "{effects.surface-motion.slide-curve-x1}"
+"effects.surface-motion.slide-curve-y1" = "{effects.surface-motion.slide-curve-y1}"
+"effects.surface-motion.slide-curve-x2" = "{effects.surface-motion.slide-curve-x2}"
+"effects.surface-motion.slide-curve-y2" = "{effects.surface-motion.slide-curve-y2}"
+"effects.surface-motion.fade" = "{effects.surface-motion.fade}"
+"effects.surface-motion.fade-start" = "{effects.surface-motion.fade-start}"
+"effects.surface-motion.fade-end" = "{effects.surface-motion.fade-end}"
+"effects.surface-motion.fade-curve-x1" = "{effects.surface-motion.fade-curve-x1}"
+"effects.surface-motion.fade-curve-y1" = "{effects.surface-motion.fade-curve-y1}"
+"effects.surface-motion.fade-curve-x2" = "{effects.surface-motion.fade-curve-x2}"
+"effects.surface-motion.fade-curve-y2" = "{effects.surface-motion.fade-curve-y2}"
+"effects.surface-motion.bounce" = "{effects.surface-motion.bounce}"
+"effects.surface-motion.bounce-start" = "{effects.surface-motion.bounce-start}"
+"effects.surface-motion.bounce-end" = "{effects.surface-motion.bounce-end}"
+"effects.surface-motion.funnel" = "{effects.surface-motion.funnel}"
+"effects.surface-motion.funnel-start" = "{effects.surface-motion.funnel-start}"
+"effects.surface-motion.funnel-end" = "{effects.surface-motion.funnel-end}"
+"effects.surface-motion.funnel-curve-x1" = "{effects.surface-motion.funnel-curve-x1}"
+"effects.surface-motion.funnel-curve-y1" = "{effects.surface-motion.funnel-curve-y1}"
+"effects.surface-motion.funnel-curve-x2" = "{effects.surface-motion.funnel-curve-x2}"
+"effects.surface-motion.funnel-curve-y2" = "{effects.surface-motion.funnel-curve-y2}"
+"effects.surface-motion.rotation" = "{effects.surface-motion.rotation}"
+"effects.surface-motion.rotation-start" = "{effects.surface-motion.rotation-start}"
+"effects.surface-motion.rotation-end" = "{effects.surface-motion.rotation-end}"
+"effects.surface-motion.rotation-curve-x1" = "{effects.surface-motion.rotation-curve-x1}"
+"effects.surface-motion.rotation-curve-y1" = "{effects.surface-motion.rotation-curve-y1}"
+"effects.surface-motion.rotation-curve-x2" = "{effects.surface-motion.rotation-curve-x2}"
+"effects.surface-motion.rotation-curve-y2" = "{effects.surface-motion.rotation-curve-y2}"
+"effects.surface-motion.tilt" = "{effects.surface-motion.tilt}"
+"effects.surface-motion.tilt-start" = "{effects.surface-motion.tilt-start}"
+"effects.surface-motion.tilt-end" = "{effects.surface-motion.tilt-end}"
+"effects.surface-motion.tilt-curve-x1" = "{effects.surface-motion.tilt-curve-x1}"
+"effects.surface-motion.tilt-curve-y1" = "{effects.surface-motion.tilt-curve-y1}"
+"effects.surface-motion.tilt-curve-x2" = "{effects.surface-motion.tilt-curve-x2}"
+"effects.surface-motion.tilt-curve-y2" = "{effects.surface-motion.tilt-curve-y2}"
+"effects.surface-motion.waves" = "{effects.surface-motion.waves}"
+"effects.surface-motion.waves-start" = "{effects.surface-motion.waves-start}"
+"effects.surface-motion.waves-end" = "{effects.surface-motion.waves-end}"
+"effects.surface-motion.folds" = "{effects.surface-motion.folds}"
+"effects.surface-motion.folds-start" = "{effects.surface-motion.folds-start}"
+"effects.surface-motion.folds-end" = "{effects.surface-motion.folds-end}"
+"effects.surface-motion.folds-curve-x1" = "{effects.surface-motion.folds-curve-x1}"
+"effects.surface-motion.folds-curve-y1" = "{effects.surface-motion.folds-curve-y1}"
+"effects.surface-motion.folds-curve-x2" = "{effects.surface-motion.folds-curve-x2}"
+"effects.surface-motion.folds-curve-y2" = "{effects.surface-motion.folds-curve-y2}"
+"effects.surface-motion.zoom-from" = "{effects.surface-motion.zoom-from}"
+"effects.surface-motion.slide-distance" = "{effects.surface-motion.slide-distance}"
+"effects.surface-motion.bounce-overshoot" = "{effects.surface-motion.bounce-overshoot}"
+"effects.surface-motion.funnel-neck" = "{effects.surface-motion.funnel-neck}"
+"effects.surface-motion.funnel-travel" = "{effects.surface-motion.funnel-travel}"
+"effects.surface-motion.funnel-sides-x1" = "{effects.surface-motion.funnel-sides-x1}"
+"effects.surface-motion.funnel-sides-y1" = "{effects.surface-motion.funnel-sides-y1}"
+"effects.surface-motion.funnel-sides-x2" = "{effects.surface-motion.funnel-sides-x2}"
+"effects.surface-motion.funnel-sides-y2" = "{effects.surface-motion.funnel-sides-y2}"
+"effects.surface-motion.funnel-bend-end" = "{effects.surface-motion.funnel-bend-end}"
+"effects.surface-motion.funnel-slide-start" = "{effects.surface-motion.funnel-slide-start}"
+"effects.surface-motion.rotation-angle" = "{effects.surface-motion.rotation-angle}"
+"effects.surface-motion.rotation-turns" = "{effects.surface-motion.rotation-turns}"
+"effects.surface-motion.tilt-x" = "{effects.surface-motion.tilt-x}"
+"effects.surface-motion.tilt-y" = "{effects.surface-motion.tilt-y}"
+"effects.surface-motion.tilt-perspective" = "{effects.surface-motion.tilt-perspective}"
+"effects.surface-motion.waves-amplitude" = "{effects.surface-motion.waves-amplitude}"
+"effects.surface-motion.waves-count" = "{effects.surface-motion.waves-count}"
+"effects.surface-motion.waves-speed" = "{effects.surface-motion.waves-speed}"
+"effects.surface-motion.folds-count" = "{effects.surface-motion.folds-count}"
+"effects.surface-motion.folds-depth" = "{effects.surface-motion.folds-depth}"
+"effects.surface-motion.exit-zoom" = "{effects.surface-motion.exit-zoom}"
+"effects.surface-motion.exit-zoom-start" = "{effects.surface-motion.exit-zoom-start}"
+"effects.surface-motion.exit-zoom-end" = "{effects.surface-motion.exit-zoom-end}"
+"effects.surface-motion.exit-zoom-curve-x1" = "{effects.surface-motion.exit-zoom-curve-x1}"
+"effects.surface-motion.exit-zoom-curve-y1" = "{effects.surface-motion.exit-zoom-curve-y1}"
+"effects.surface-motion.exit-zoom-curve-x2" = "{effects.surface-motion.exit-zoom-curve-x2}"
+"effects.surface-motion.exit-zoom-curve-y2" = "{effects.surface-motion.exit-zoom-curve-y2}"
+"effects.surface-motion.exit-slide" = "{effects.surface-motion.exit-slide}"
+"effects.surface-motion.exit-slide-start" = "{effects.surface-motion.exit-slide-start}"
+"effects.surface-motion.exit-slide-end" = "{effects.surface-motion.exit-slide-end}"
+"effects.surface-motion.exit-slide-curve-x1" = "{effects.surface-motion.exit-slide-curve-x1}"
+"effects.surface-motion.exit-slide-curve-y1" = "{effects.surface-motion.exit-slide-curve-y1}"
+"effects.surface-motion.exit-slide-curve-x2" = "{effects.surface-motion.exit-slide-curve-x2}"
+"effects.surface-motion.exit-slide-curve-y2" = "{effects.surface-motion.exit-slide-curve-y2}"
+"effects.surface-motion.exit-fade" = "{effects.surface-motion.exit-fade}"
+"effects.surface-motion.exit-fade-start" = "{effects.surface-motion.exit-fade-start}"
+"effects.surface-motion.exit-fade-end" = "{effects.surface-motion.exit-fade-end}"
+"effects.surface-motion.exit-fade-curve-x1" = "{effects.surface-motion.exit-fade-curve-x1}"
+"effects.surface-motion.exit-fade-curve-y1" = "{effects.surface-motion.exit-fade-curve-y1}"
+"effects.surface-motion.exit-fade-curve-x2" = "{effects.surface-motion.exit-fade-curve-x2}"
+"effects.surface-motion.exit-fade-curve-y2" = "{effects.surface-motion.exit-fade-curve-y2}"
+"effects.surface-motion.exit-bounce" = "{effects.surface-motion.exit-bounce}"
+"effects.surface-motion.exit-bounce-start" = "{effects.surface-motion.exit-bounce-start}"
+"effects.surface-motion.exit-bounce-end" = "{effects.surface-motion.exit-bounce-end}"
+"effects.surface-motion.exit-funnel" = "{effects.surface-motion.exit-funnel}"
+"effects.surface-motion.exit-funnel-start" = "{effects.surface-motion.exit-funnel-start}"
+"effects.surface-motion.exit-funnel-end" = "{effects.surface-motion.exit-funnel-end}"
+"effects.surface-motion.exit-funnel-curve-x1" = "{effects.surface-motion.exit-funnel-curve-x1}"
+"effects.surface-motion.exit-funnel-curve-y1" = "{effects.surface-motion.exit-funnel-curve-y1}"
+"effects.surface-motion.exit-funnel-curve-x2" = "{effects.surface-motion.exit-funnel-curve-x2}"
+"effects.surface-motion.exit-funnel-curve-y2" = "{effects.surface-motion.exit-funnel-curve-y2}"
+"effects.surface-motion.exit-rotation" = "{effects.surface-motion.exit-rotation}"
+"effects.surface-motion.exit-rotation-start" = "{effects.surface-motion.exit-rotation-start}"
+"effects.surface-motion.exit-rotation-end" = "{effects.surface-motion.exit-rotation-end}"
+"effects.surface-motion.exit-rotation-curve-x1" = "{effects.surface-motion.exit-rotation-curve-x1}"
+"effects.surface-motion.exit-rotation-curve-y1" = "{effects.surface-motion.exit-rotation-curve-y1}"
+"effects.surface-motion.exit-rotation-curve-x2" = "{effects.surface-motion.exit-rotation-curve-x2}"
+"effects.surface-motion.exit-rotation-curve-y2" = "{effects.surface-motion.exit-rotation-curve-y2}"
+"effects.surface-motion.exit-tilt" = "{effects.surface-motion.exit-tilt}"
+"effects.surface-motion.exit-tilt-start" = "{effects.surface-motion.exit-tilt-start}"
+"effects.surface-motion.exit-tilt-end" = "{effects.surface-motion.exit-tilt-end}"
+"effects.surface-motion.exit-tilt-curve-x1" = "{effects.surface-motion.exit-tilt-curve-x1}"
+"effects.surface-motion.exit-tilt-curve-y1" = "{effects.surface-motion.exit-tilt-curve-y1}"
+"effects.surface-motion.exit-tilt-curve-x2" = "{effects.surface-motion.exit-tilt-curve-x2}"
+"effects.surface-motion.exit-tilt-curve-y2" = "{effects.surface-motion.exit-tilt-curve-y2}"
+"effects.surface-motion.exit-waves" = "{effects.surface-motion.exit-waves}"
+"effects.surface-motion.exit-waves-start" = "{effects.surface-motion.exit-waves-start}"
+"effects.surface-motion.exit-waves-end" = "{effects.surface-motion.exit-waves-end}"
+"effects.surface-motion.exit-folds" = "{effects.surface-motion.exit-folds}"
+"effects.surface-motion.exit-folds-start" = "{effects.surface-motion.exit-folds-start}"
+"effects.surface-motion.exit-folds-end" = "{effects.surface-motion.exit-folds-end}"
+"effects.surface-motion.exit-folds-curve-x1" = "{effects.surface-motion.exit-folds-curve-x1}"
+"effects.surface-motion.exit-folds-curve-y1" = "{effects.surface-motion.exit-folds-curve-y1}"
+"effects.surface-motion.exit-folds-curve-x2" = "{effects.surface-motion.exit-folds-curve-x2}"
+"effects.surface-motion.exit-folds-curve-y2" = "{effects.surface-motion.exit-folds-curve-y2}"
+"effects.surface-motion.exit-zoom-from" = "{effects.surface-motion.exit-zoom-from}"
+"effects.surface-motion.exit-slide-distance" = "{effects.surface-motion.exit-slide-distance}"
+"effects.surface-motion.exit-bounce-overshoot" = "{effects.surface-motion.exit-bounce-overshoot}"
+"effects.surface-motion.exit-funnel-neck" = "{effects.surface-motion.exit-funnel-neck}"
+"effects.surface-motion.exit-funnel-travel" = "{effects.surface-motion.exit-funnel-travel}"
+"effects.surface-motion.exit-funnel-sides-x1" = "{effects.surface-motion.exit-funnel-sides-x1}"
+"effects.surface-motion.exit-funnel-sides-y1" = "{effects.surface-motion.exit-funnel-sides-y1}"
+"effects.surface-motion.exit-funnel-sides-x2" = "{effects.surface-motion.exit-funnel-sides-x2}"
+"effects.surface-motion.exit-funnel-sides-y2" = "{effects.surface-motion.exit-funnel-sides-y2}"
+"effects.surface-motion.exit-funnel-bend-end" = "{effects.surface-motion.exit-funnel-bend-end}"
+"effects.surface-motion.exit-funnel-slide-start" = "{effects.surface-motion.exit-funnel-slide-start}"
+"effects.surface-motion.exit-rotation-angle" = "{effects.surface-motion.exit-rotation-angle}"
+"effects.surface-motion.exit-rotation-turns" = "{effects.surface-motion.exit-rotation-turns}"
+"effects.surface-motion.exit-tilt-x" = "{effects.surface-motion.exit-tilt-x}"
+"effects.surface-motion.exit-tilt-y" = "{effects.surface-motion.exit-tilt-y}"
+"effects.surface-motion.exit-tilt-perspective" = "{effects.surface-motion.exit-tilt-perspective}"
+"effects.surface-motion.exit-waves-amplitude" = "{effects.surface-motion.exit-waves-amplitude}"
+"effects.surface-motion.exit-waves-count" = "{effects.surface-motion.exit-waves-count}"
+"effects.surface-motion.exit-waves-speed" = "{effects.surface-motion.exit-waves-speed}"
+"effects.surface-motion.exit-folds-count" = "{effects.surface-motion.exit-folds-count}"
+"effects.surface-motion.exit-folds-depth" = "{effects.surface-motion.exit-folds-depth}"

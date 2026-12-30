@@ -1,0 +1,13 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/platform.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/platform.rs
+@@ -716,7 +716,9 @@
+         }
+         match message {
+             WM_GPUI_CLOSE_ONE_WINDOW => {
+-                if self.close_one_window(HWND(lparam.0 as _)) {
++                if self.close_one_window(HWND(lparam.0 as _))
++                    && !crate::loof_presentation::event_loop_is_held()
++                {
+                     unsafe { PostQuitMessage(0) };
+                 }
+                 Some(0)

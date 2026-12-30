@@ -1,0 +1,115 @@
+--- a/vendor/gpui_http_client-0.2.2/Cargo.toml
++++ b/vendor/gpui_http_client-0.2.2/Cargo.toml
+@@ -46,9 +46,11 @@
+ [dependencies.async-fs]
+ version = "2.1"
+ 
+-[dependencies.async-tar]
+-version = "0.5.0-zed"
+-package = "zed-async-tar"
++[dependencies.tar]
++version = "=0.4.46"
++
++[dependencies.blocking]
++version = "=1.7.0"
+ 
+ [dependencies.bytes]
+ version = "1.0"
+--- a/vendor/gpui_http_client-0.2.2/src/github_download.rs
++++ b/vendor/gpui_http_client-0.2.2/src/github_download.rs
+@@ -127,13 +127,88 @@
+     url: &str,
+     from: impl AsyncRead + Unpin,
+ ) -> Result<(), anyhow::Error> {
+-    let decompressed_bytes = GzipDecoder::new(BufReader::new(from));
+-    let archive = async_tar::Archive::new(decompressed_bytes);
+-    archive
+-        .unpack(&destination_path)
+-        .await
+-        .with_context(|| format!("extracting {url} to {destination_path:?}"))?;
+-    Ok(())
++    let mut decompressed_bytes = GzipDecoder::new(BufReader::new(from));
++    // Keep filesystem extraction off the async executor. The temporary archive
++    // is owned by the blocking job and removed on both success and failure.
++    let temporary = blocking::unblock(tempfile::NamedTempFile::new).await?;
++    let mut file = async_fs::File::create(temporary.path()).await?;
++    futures::io::copy(&mut decompressed_bytes, &mut file).await?;
++    file.sync_all().await?;
++    drop(file);
++    let destination_path = destination_path.to_owned();
++    let destination_context = destination_path.clone();
++    blocking::unblock(move || tar::Archive::new(temporary).unpack(&destination_path))
++        .await
++        .with_context(|| format!("extracting {url} to {destination_context:?}"))?;
++    Ok(())
++}
++
++#[cfg(test)]
++mod qualification_tests {
++    use super::*;
++    use futures::io::{AsyncReadExt, Cursor};
++
++    fn gzip_archive(path: &str) -> Vec<u8> {
++        let mut header = tar::Header::new_gnu();
++        header.set_size(7);
++        header.set_mode(0o644);
++        // Write the raw name so the traversal fixture reaches the extractor.
++        header.as_mut_bytes()[..path.len()].copy_from_slice(path.as_bytes());
++        header.set_cksum();
++        let mut builder = tar::Builder::new(Vec::new());
++        builder.append(&header, &b"payload"[..]).unwrap();
++        let bytes = builder.into_inner().unwrap();
++        futures::executor::block_on(async {
++            let mut encoder =
++                async_compression::futures::bufread::GzipEncoder::new(Cursor::new(bytes));
++            let mut compressed = Vec::new();
++            encoder.read_to_end(&mut compressed).await.unwrap();
++            compressed
++        })
++    }
++
++    #[test]
++    fn qualification_extracts_regular_file_without_tokio_runtime() {
++        let directory = tempfile::tempdir().unwrap();
++        futures::executor::block_on(extract_tar_gz(
++            directory.path(),
++            "fixture",
++            Cursor::new(gzip_archive("nested/file.txt")),
++        ))
++        .unwrap();
++        assert_eq!(
++            std::fs::read(directory.path().join("nested/file.txt")).unwrap(),
++            b"payload"
++        );
++    }
++
++    #[test]
++    fn qualification_cannot_write_parent_path() {
++        let directory = tempfile::tempdir().unwrap();
++        let destination = directory.path().join("destination");
++        std::fs::create_dir(&destination).unwrap();
++        let _result = futures::executor::block_on(extract_tar_gz(
++            &destination,
++            "fixture",
++            Cursor::new(gzip_archive("../escaped.txt")),
++        ));
++        assert!(!directory.path().join("escaped.txt").exists());
++        assert_eq!(std::fs::read_dir(destination).unwrap().count(), 0);
++    }
++
++    #[test]
++    fn qualification_rejects_corrupt_gzip() {
++        let directory = tempfile::tempdir().unwrap();
++        assert!(
++            futures::executor::block_on(extract_tar_gz(
++                directory.path(),
++                "fixture",
++                Cursor::new(b"invalid gzip"),
++            ))
++            .is_err()
++        );
++        assert_eq!(std::fs::read_dir(directory.path()).unwrap().count(), 0);
++    }
+ }
+ 
+ async fn extract_gz(

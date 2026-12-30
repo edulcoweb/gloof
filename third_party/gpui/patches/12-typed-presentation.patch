@@ -1,0 +1,136 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/directx_renderer.rs
+@@ -11,7 +11,6 @@
+         Graphics::{
+             Direct3D::*,
+             Direct3D11::*,
+-            DirectComposition::*,
+             DirectWrite::*,
+             Dxgi::{Common::*, *},
+         },
+@@ -92,11 +91,7 @@
+     sampler: [Option<ID3D11SamplerState>; 1],
+ }
+ 
+-struct DirectComposition {
+-    comp_device: IDCompositionDevice,
+-    comp_target: IDCompositionTarget,
+-    comp_visual: IDCompositionVisual,
+-}
++struct DirectComposition { session: crate::loof_presentation::Session }
+ 
+ impl DirectXRendererDevices {
+     pub(crate) fn new(
+@@ -176,6 +171,7 @@
+     }
+ 
+     fn pre_draw(&self) -> Result<()> {
++        anyhow::ensure!(self.direct_composition.as_ref().is_none_or(|c| c.session.is_attached()), "presentation target unavailable after failure");
+         anyhow::ensure!(self.resources.is_present() && self.resources.render_target.is_present(), "renderer resources unavailable after failure");
+         update_buffer(
+             &self.devices.device_context,
+@@ -237,7 +233,9 @@
+                 .context("Failed to report live objects after device lost")
+                 .log_err();
+ 
+-            drop(self.direct_composition.take());
++            if let Some(composition) = &self.direct_composition {
++                composition.session.renderer_lost()?;
++            }
+             self.resources.clear();
+             self.devices.device_context.OMSetRenderTargets(None, None);
+             self.devices.device_context.ClearState();
+@@ -263,14 +261,9 @@
+         let globals = DirectXGlobalElements::new(&devices.device)?;
+         let pipelines = DirectXRenderPipelines::new(&devices.device)?;
+ 
+-        let direct_composition = if disable_direct_composition {
+-            None
+-        } else {
+-            let composition =
+-                DirectComposition::new(devices.dxgi_device.as_ref().unwrap(), self.hwnd)?;
++        if let Some(composition) = &self.direct_composition {
+             composition.set_swap_chain(&resources.swap_chain)?;
+-            Some(composition)
+-        };
++        }
+ 
+         self.atlas
+             .handle_device_lost(&devices.device, &devices.device_context);
+@@ -278,7 +271,6 @@
+         self.resources = resources;
+         self.globals = globals;
+         self.pipelines = pipelines;
+-        self.direct_composition = direct_composition;
+ 
+         unsafe {
+             self.devices
+@@ -325,10 +317,16 @@
+         let width = new_size.width.0.max(1) as u32;
+         let height = new_size.height.0.max(1) as u32;
+         if self.resources.width == width && self.resources.height == height && self.resources.render_target.is_present() {
++            if let Some(c) = &self.direct_composition {
++                if !c.session.is_attached() { c.set_swap_chain(&self.resources.swap_chain)?; }
++            }
+             return Ok(());
+         }
+         self.size = (width, height);
+ 
++        if let Some(composition) = &self.direct_composition {
++            composition.session.before_resize()?;
++        }
+         // Clear the render target before resizing
+         unsafe { self.devices.device_context.OMSetRenderTargets(None, None) };
+         self.resources.render_target.clear();
+@@ -355,6 +353,9 @@
+             .recreate_resources(&self.devices, width, height)?;
+         self.resources.width = width;
+         self.resources.height = height;
++        if let Some(composition) = &self.direct_composition {
++            composition.set_swap_chain(&self.resources.swap_chain)?;
++        }
+         unsafe {
+             self.devices
+                 .device_context
+@@ -795,25 +796,11 @@
+ }
+ 
+ impl DirectComposition {
+-    pub fn new(dxgi_device: &IDXGIDevice, hwnd: HWND) -> Result<Self> {
+-        let comp_device = get_comp_device(dxgi_device)?;
+-        let comp_target = unsafe { comp_device.CreateTargetForHwnd(hwnd, true) }?;
+-        let comp_visual = unsafe { comp_device.CreateVisual() }?;
+-
+-        Ok(Self {
+-            comp_device,
+-            comp_target,
+-            comp_visual,
+-        })
+-    }
+-
+-    pub fn set_swap_chain(&self, swap_chain: &IDXGISwapChain1) -> Result<()> {
+-        unsafe {
+-            self.comp_visual.SetContent(swap_chain)?;
+-            self.comp_target.SetRoot(&self.comp_visual)?;
+-            self.comp_device.Commit()?;
+-        }
+-        Ok(())
++    pub fn new(_device: &IDXGIDevice, hwnd: HWND) -> Result<Self> {
++        Ok(Self { session: crate::loof_presentation::Session::open(hwnd.0 as isize)? })
++    }
++    pub fn set_swap_chain(&self, chain: &IDXGISwapChain1) -> Result<()> {
++        Ok(self.session.attach(chain)?)
+     }
+ }
+ 
+@@ -1016,10 +1003,6 @@
+     }
+ }
+ 
+-#[inline]
+-fn get_comp_device(dxgi_device: &IDXGIDevice) -> Result<IDCompositionDevice> {
+-    Ok(unsafe { DCompositionCreateDevice(dxgi_device)? })
+-}
+ 
+ fn create_swap_chain_for_composition(
+     dxgi_factory: &IDXGIFactory6,

@@ -1,0 +1,191 @@
+# The GPU Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.gpu"
+label = "GPU"
+facet = "modules"
+description = "Load of the graphics card. Click to see its memory, temperature and the busiest apps."
+applies_to = "bar"
+
+[[param]]
+id = "modules.gpu.click"
+kind = "enum"
+values = ["flyout", "tool"]
+value_labels = { flyout = "Details", tool = "Windows tool" }
+value_descriptions = { flyout = "Show the load, the video memory, the temperature, a 90-second curve and the three busiest apps", tool = "Open Windows Task Manager" }
+default = "flyout"
+level = "simple"
+document = "config"
+label = "Click"
+description = "What a click on the GPU module opens: its details, or Task Manager."
+key = "click"
+live = true
+
+[[param]]
+id = "modules.gpu.leading"
+kind = "enum"
+widget = "visual"
+values = ["label", "icon"]
+value_labels = { label = "GPU label", icon = "Graphics card icon" }
+value_descriptions = { label = "The GPU text", icon = "A graphics card icon" }
+default = "icon"
+level = "simple"
+document = "config"
+label = "Leading"
+description = "What the module shows before the graphics card's value. A click works the same either way."
+key = "leading"
+live = true
+
+[[param]]
+id = "modules.gpu.value-display"
+kind = "enum"
+widget = "visual"
+values = ["percentage", "radial_gauge", "vertical_gauge", "graph"]
+value_labels = { percentage = "Percentage", radial_gauge = "Circular gauge", vertical_gauge = "Vertical gauge", graph = "Graph" }
+value_descriptions = { percentage = "The value as a number", radial_gauge = "A circular gauge", vertical_gauge = "A gauge that fills from the bottom", graph = "A curve of the last 90 seconds" }
+default = "radial_gauge"
+level = "simple"
+document = "config"
+label = "Value display"
+description = "How the value chosen in Metric is shown."
+key = "value_display"
+live = true
+
+[[param]]
+id = "modules.gpu.metric"
+kind = "enum"
+values = ["load", "vram"]
+value_labels = { load = "Load", vram = "Video memory" }
+value_descriptions = { load = "How busy the graphics card is, as in the GPU column of Task Manager", vram = "How much of the card's own memory is in use (the shared memory of a built-in card)" }
+default = "load"
+level = "simple"
+document = "config"
+label = "Metric"
+description = "What the module measures. The details always show both."
+key = "metric"
+live = true
+
+[[param]]
+id = "modules.gpu.temperature"
+kind = "bool"
+default = "false"
+level = "simple"
+document = "config"
+label = "Temperature"
+description = "Shows the temperature of the graphics card after its value, when its driver reports one. In Fahrenheit when Windows uses US units."
+key = "temperature"
+live = true
+
+[[param]]
+id = "modules.gpu.adapter"
+kind = "string"
+default = "auto"
+level = "simple"
+document = "config"
+label = "Graphics card"
+description = "The graphics card the module follows: auto chooses the dedicated card if there is one; otherwise type a card's name as the details list it. A name no card has falls back to auto."
+key = "adapter"
+max_length = 120
+live = true
+
+[[param]]
+id = "modules.gpu.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.gpu.flyout: the part of the Flyout this Module owns ──
+# The generic Flyout vocabulary (rows, meters, captions, the action) is not declared here: only what
+# has no equivalent elsewhere, the line that names a card when the machine has several.
+[[node]]
+id = "modules.gpu.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.gpu.flyout.adapter"
+label = "Card line"
+facet = "content"
+
+[[node]]
+id = "modules.gpu.flyout.adapter.padding"
+label = "Padding"
+facet = "frame"
+
+[[param]]
+id = "modules.gpu.flyout.adapter.padding.left"
+kind = "length"
+default = "10px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding left"
+description = "Space before the name of a card in the GPU Flyout, when the machine has several."
+consumers = ["popup"]
+
+[[param]]
+id = "modules.gpu.flyout.adapter.padding.right"
+kind = "length"
+default = "10px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding right"
+description = "Space after the load of a card in the GPU Flyout, when the machine has several."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.gpu.flyout.adapter.label"
+label = "Name"
+facet = "content"
+
+[[node]]
+id = "modules.gpu.flyout.adapter.label.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.gpu.flyout.adapter.label.text.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the name of a card in the GPU Flyout."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.gpu.flyout.adapter.value"
+label = "Load"
+facet = "content"
+
+[[node]]
+id = "modules.gpu.flyout.adapter.value.text"
+label = "Text"
+facet = "content"
+
+[[param]]
+id = "modules.gpu.flyout.adapter.value.text.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the load of a card in the GPU Flyout."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]

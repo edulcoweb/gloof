@@ -1,0 +1,9 @@
+Weather forecasts from the Norwegian Meteorological Institute (MET Norway), through its
+Locationforecast 2.0 API: https://api.met.no/
+
+The data is licensed under the Norwegian Licence for Open Government Data (NLOD) 2.0 and the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+- https://data.norge.no/nlod/en/2.0
+- https://creativecommons.org/licenses/by/4.0/
+
+gloof presents the forecast with its own pictograms and units. MET Norway does not endorse gloof.

@@ -1,0 +1,68 @@
+--- a/vendor/gpui-0.2.2/src/platform/windows/platform.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/platform.rs
+@@ -1120,6 +1120,18 @@
+     wparam: WPARAM,
+     lparam: LPARAM,
+ ) -> LRESULT {
++    // loof: see `loof_guard_procedure`.
++    loof_guard_procedure(|| unsafe {
++        window_procedure_unguarded(hwnd, msg, wparam, lparam)
++    })
++}
++
++unsafe fn window_procedure_unguarded(
++    hwnd: HWND,
++    msg: u32,
++    wparam: WPARAM,
++    lparam: LPARAM,
++) -> LRESULT {
+     if msg == WM_NCCREATE {
+         let params = lparam.0 as *const CREATESTRUCTW;
+         let params = unsafe { &*params };
+@@ -1177,3 +1189,25 @@
+         assert_eq!(read_from_clipboard(), Some(item));
+     }
+ }
++
++/// loof: Windows calls the window procedures, and nearly everything GPUI runs (views,
++/// tasks, input, actions, timers) runs under them. A panic cannot unwind out of them: the process
++/// used to abort with a fail-fast. The panic hook has already written the panic down
++/// (`crash.log`); the process now ends at once with the exit code of a panic (101), which the
++/// supervisor counts as a crash. Nothing goes on after a panic: the state of the application may
++/// be inconsistent.
++pub(crate) fn loof_guard_procedure(procedure: impl FnOnce() -> LRESULT) -> LRESULT {
++    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(procedure)) {
++        Ok(result) => result,
++        Err(_) => {
++            // SAFETY: the pseudo-handle of this process, which ends here.
++            let _ = unsafe {
++                windows::Win32::System::Threading::TerminateProcess(
++                    windows::Win32::System::Threading::GetCurrentProcess(),
++                    101,
++                )
++            };
++            std::process::abort()
++        }
++    }
++}
+--- a/vendor/gpui-0.2.2/src/platform/windows/window.rs
++++ b/vendor/gpui-0.2.2/src/platform/windows/window.rs
+@@ -1173,6 +1173,18 @@
+     wparam: WPARAM,
+     lparam: LPARAM,
+ ) -> LRESULT {
++    // loof: see `loof_guard_procedure`.
++    super::loof_guard_procedure(|| unsafe {
++        window_procedure_unguarded(hwnd, msg, wparam, lparam)
++    })
++}
++
++unsafe fn window_procedure_unguarded(
++    hwnd: HWND,
++    msg: u32,
++    wparam: WPARAM,
++    lparam: LPARAM,
++) -> LRESULT {
+     if msg == WM_NCCREATE {
+         let window_params = lparam.0 as *const CREATESTRUCTW;
+         let window_params = unsafe { &*window_params };

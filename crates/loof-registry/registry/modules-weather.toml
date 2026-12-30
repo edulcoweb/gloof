@@ -1,0 +1,243 @@
+# The Weather Bar Module. Its options and stylable parts live in this file.
+
+schema = 1
+domain = "modules"
+
+[[node]]
+id = "modules.weather"
+label = "Weather"
+facet = "modules"
+description = "Local weather from MET Norway for a place you choose. Click for the hourly and 7-day forecast."
+applies_to = "bar,dock"
+
+[[param]]
+id = "modules.weather.location-name"
+kind = "string"
+default = ""
+level = "simple"
+document = "config"
+label = "Place name"
+description = "The name shown at the top of the weather details. It is only a name: the forecast follows the latitude and longitude below."
+key = "location_name"
+max_length = 60
+live = true
+
+[[param]]
+id = "modules.weather.latitude"
+kind = "string"
+default = ""
+level = "simple"
+document = "config"
+label = "Latitude"
+description = "Latitude of the place, in degrees from -90 to 90, such as 45.7640. Nothing is requested until a place is set: gloof never guesses where you are."
+key = "latitude"
+max_length = 12
+live = true
+
+[[param]]
+id = "modules.weather.longitude"
+kind = "string"
+default = ""
+level = "simple"
+document = "config"
+label = "Longitude"
+description = "Longitude of the place, in degrees from -180 to 180, such as 4.8357."
+key = "longitude"
+max_length = 12
+live = true
+
+[[param]]
+id = "modules.weather.display"
+kind = "enum"
+widget = "visual"
+values = ["icon_temperature", "temperature", "icon"]
+value_labels = { icon_temperature = "Icon and temperature", temperature = "Temperature", icon = "Icon" }
+value_descriptions = { icon_temperature = "The weather icon and the temperature", temperature = "The temperature alone", icon = "The weather icon alone" }
+default = "icon_temperature"
+level = "simple"
+document = "config"
+label = "Display"
+description = "What the module shows of the weather."
+key = "display"
+live = true
+
+[[param]]
+id = "modules.weather.units"
+kind = "enum"
+values = ["auto", "metric", "imperial"]
+value_labels = { auto = "Follow Windows", metric = "Metric", imperial = "Imperial" }
+value_descriptions = { auto = "Degrees Celsius and km/h, or Fahrenheit and mph when Windows uses the American measurement system", metric = "Degrees Celsius and kilometres per hour", imperial = "Degrees Fahrenheit and miles per hour" }
+default = "auto"
+level = "simple"
+document = "config"
+label = "Units"
+description = "The units of the temperature and of the wind."
+key = "units"
+live = true
+
+[[param]]
+id = "modules.weather.interval"
+kind = "integer"
+unit = "min"
+min = 15
+max = 120
+step = 1
+default = "30"
+level = "simple"
+document = "config"
+label = "Update interval"
+description = "The shortest time between two forecast updates, in minutes. Nothing is requested without a place, without a connection, or while no Bar shows the module."
+key = "interval"
+live = true
+
+[[param]]
+id = "modules.weather.alignment"
+kind = "enum"
+widget = "visual"
+values = ["start", "center", "end"]
+default = "end"
+level = "simple"
+document = "config"
+label = "Alignment"
+description = "How the module's popup lines up with the module, along the Bar or Dock. The popup always keeps its distance from the screen edge."
+key = "alignment"
+live = true
+
+# ── modules.weather.flyout: the parts of the Flyout this Module owns ──
+# The generic Flyout vocabulary (header, rows, captions, the action) is not declared here: only what
+# has no equivalent elsewhere, one hour of the strip and the bar of a day's low to high.
+[[node]]
+id = "modules.weather.flyout"
+label = "Flyout"
+facet = "content"
+
+[[node]]
+id = "modules.weather.flyout.hour"
+label = "Hour"
+facet = "content"
+
+[[param]]
+id = "modules.weather.flyout.hour.size"
+kind = "length"
+default = "40px"
+min = 28
+max = 64
+# Minimum kept: the drawing is built from this size: below it, it no longer reads.
+step = 1
+level = "simple"
+document = "theme"
+label = "Width"
+description = "Width of one hour in the strip of coming hours of the Weather details. Seven hours are shown."
+consumers = ["popup"]
+
+[[param]]
+id = "modules.weather.flyout.hour.radius"
+kind = "length"
+default = "8px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the highlight of one hour is under the pointer."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.weather.flyout.hour.padding"
+label = "Padding"
+facet = "frame"
+
+[[param]]
+id = "modules.weather.flyout.hour.padding.top"
+kind = "length"
+default = "4px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding top"
+description = "Space above the time of one hour in the strip."
+consumers = ["popup"]
+
+[[param]]
+id = "modules.weather.flyout.hour.padding.bottom"
+kind = "length"
+default = "4px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Padding bottom"
+description = "Space below the temperature of one hour in the strip."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.weather.flyout.range"
+label = "Day range"
+facet = "content"
+
+[[param]]
+id = "modules.weather.flyout.range.size"
+kind = "length"
+default = "4px"
+min = 0
+max = 16
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the bar that stretches from the low to the high of a day in the Weather Flyout. Its scale is the range of the week."
+consumers = ["popup"]
+
+[[param]]
+id = "modules.weather.flyout.range.radius"
+kind = "length"
+default = "2px"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "Corner radius of the bar of a day, and of the part of it that is filled."
+consumers = ["popup"]
+
+[[node]]
+id = "modules.weather.flyout.range.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.weather.flyout.range.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 22%, transparent)"
+level = "simple"
+document = "theme"
+label = "Track color"
+description = "Color of the track of the week's range behind the bar of a day."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]
+
+[[node]]
+id = "modules.weather.flyout.range.fill"
+label = "Fill"
+facet = "content"
+
+[[node]]
+id = "modules.weather.flyout.range.fill.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "modules.weather.flyout.range.fill.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.semantic.text} 86%, transparent)"
+level = "simple"
+document = "theme"
+label = "Fill color"
+description = "Color of the part of a day's bar that runs from its low to its high."
+consumers = ["popup"]
+references = ["palette.semantic.text-muted", "palette.semantic.text", "palette.text.strong"]

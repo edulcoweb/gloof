@@ -1,0 +1,2489 @@
+# Dock registry: the dock object — background, frame, items, indicators, motion and preview.
+
+schema = 1
+domain = "dock"
+
+# ── dock ──
+[[node]]
+id = "dock"
+label = "Dock"
+facet = "activation"
+parent = "objects"
+summary = ["dock.frame.radius.top-left", "dock.background.material", "dock.background.color", "dock.frame.border.color", "dock.items.icon-size", "dock.frame.extent", "dock.frame.margin.bottom"]
+search_terms = ["taskbar", "launcher", "app bar"]
+
+# ── dock.composed ──
+# `muted-text` is an advanced setting of its own (the letter on an app icon without a picture),
+# listed in All settings; the other colors of the node left the registry.
+[[node]]
+id = "dock.composed"
+label = "Composed"
+facet = "activation"
+
+[[param]]
+id = "dock.composed.muted-text"
+kind = "color"
+default = "var({palette.semantic.text-muted}, #8a8f98)"
+level = "advanced"
+document = "theme"
+label = "Muted text"
+description = "The softer text color of the Dock, used for the letter shown on an app icon without a picture. By default it follows the palette's muted text color."
+aliases = ["--dock-muted"]
+consumers = ["dock"]
+
+# ── dock.background ──
+[[node]]
+id = "dock.background"
+label = "Background"
+facet = "background"
+link = "shell.background"
+summary = ["dock.background.material", "dock.background.blur-radius", "dock.background.color", "dock.background.grain.opacity", "dock.background.grain.size"]
+
+[[param]]
+id = "dock.background.material"
+kind = "material"
+default = "{shell.background.material}"
+level = "simple"
+document = "theme"
+widget = "custom:material-grid"
+label = "Material"
+description = "What shows through the Dock: a Windows material, a blur of what is behind it, or Glass."
+aliases = ["--dock-background-material"]
+consumers = ["dock"]
+values = ["off", "wallpaper", "blur", "custom-glass", "acrylic", "thin", "mica", "mica-alt"]
+value_labels = { off = "No material", wallpaper = "Windows Blur", blur = "Blur", custom-glass = "Glass", acrylic = "Acrylic", thin = "Thin", mica = "Mica", mica-alt = "Mica Alt" }
+references = ["shell.background.material"]
+search_terms = ["glass", "blur", "acrylic", "mica", "backdrop"]
+
+# ── dock.background.veil ──
+[[node]]
+id = "dock.background.veil"
+label = "Veil"
+facet = "background"
+link = "shell.background.veil"
+
+[[param]]
+id = "dock.background.veil.color"
+kind = "color"
+default = "{shell.background.veil.color}"
+level = "simple"
+document = "theme"
+label = "Veil color"
+description = "Color Windows lays over the Acrylic and Thin materials of the Dock, under the background color."
+aliases = ["--dock-background-veil-color"]
+consumers = ["dock"]
+references = ["shell.background.veil.color"]
+when = "dock.background.material in [acrylic, thin]"
+search_terms = ["veil", "acrylic", "mica", "tint"]
+
+[[param]]
+id = "dock.background.veil.strength"
+kind = "number"
+default = "{shell.background.veil.strength}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil strength"
+description = "How much the veil color covers the material of the Dock. At 0 the veil is gone."
+aliases = ["--dock-background-veil-strength"]
+consumers = ["dock"]
+references = ["shell.background.veil.strength"]
+when = "dock.background.material in [acrylic, thin]"
+search_terms = ["veil", "transparency", "acrylic", "mica"]
+
+[[param]]
+id = "dock.background.veil.depth"
+kind = "number"
+default = "{shell.background.veil.depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Veil depth"
+description = "How deeply the veil color soaks into the blur of the Dock. At 0 the blur is left as it is."
+aliases = ["--dock-background-veil-depth"]
+consumers = ["dock"]
+references = ["shell.background.veil.depth"]
+when = "dock.background.material in [acrylic, thin]"
+search_terms = ["veil", "luminosity", "darkness", "acrylic", "mica"]
+
+[[param]]
+id = "dock.background.blur-radius"
+kind = "length"
+default = "{shell.background.blur-radius}"
+min = 0
+max = 250
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Blur radius"
+description = "How strongly what is behind the Dock is blurred."
+aliases = ["--dock-background-blur-radius"]
+consumers = ["dock"]
+references = ["shell.background.blur-radius"]
+when = "dock.background.material in [blur, custom-glass]"
+search_terms = ["frosted", "softness", "frost"]
+
+[[param]]
+id = "dock.background.content-depth"
+kind = "number"
+default = "{shell.background.custom-glass.content-depth}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Content depth"
+description = "How deep the icons and text sit in the Glass of the Dock. At 0 they float on its surface, untouched by its refraction; at 1 they are fully in the Glass, bent exactly like what is behind it."
+aliases = ["--dock-background-content-depth"]
+consumers = ["dock"]
+references = ["shell.background.custom-glass.content-depth"]
+when = "dock.background.material in [blur, custom-glass]"
+search_terms = ["refraction", "icons", "readable", "lens", "distortion", "float"]
+
+[[param]]
+id = "dock.background.content-tone"
+kind = "number"
+default = "{shell.background.custom-glass.content-tone}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Content tone"
+description = "How much of the saturation and the light floor of the Glass the icons and text take. At 0 they keep their own colors."
+aliases = ["--dock-background-content-tone"]
+consumers = ["dock"]
+references = ["shell.background.custom-glass.content-tone"]
+when = "dock.background.material in [blur, custom-glass]"
+search_terms = ["saturation", "light floor", "colors", "icons", "milky"]
+
+[[param]]
+id = "dock.background.color"
+kind = "color"
+default = "{shell.background.color}"
+level = "simple"
+document = "theme"
+label = "Tint color"
+description = "Color laid over the Dock's material. The more transparent it is, the more the material shows through."
+aliases = ["--dock-frame-background-color", "dock.frame.background.color"]
+consumers = ["dock"]
+references = ["shell.background.color", "palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour", "transparency", "alpha", "see-through"]
+
+# ── dock.background.grain ──
+[[node]]
+id = "dock.background.grain"
+label = "Grain"
+facet = "background"
+link = "shell.background.grain"
+
+[[param]]
+id = "dock.background.grain.opacity"
+kind = "number"
+default = "{shell.background.grain.opacity}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Glass grain"
+description = "Strength of the fine grain texture over the material of the Dock."
+aliases = ["--dock-glass-grain-opacity"]
+consumers = ["dock"]
+references = ["shell.background.grain.opacity"]
+when = "dock.background.material != off"
+search_terms = ["noise", "texture", "grain"]
+
+[[param]]
+id = "dock.background.grain.size"
+kind = "length"
+default = "{shell.background.grain.size}"
+min = 8
+max = 320
+step = 8
+level = "simple"
+document = "theme"
+label = "Grain scale"
+description = "Size of the grain over the Dock: lower values give a finer grain."
+aliases = ["--dock-glass-grain-size"]
+consumers = ["dock"]
+references = ["shell.background.grain.size"]
+when = "dock.background.material != off"
+search_terms = ["noise", "texture", "grain"]
+
+# ── dock.background.neon ──
+[[node]]
+id = "dock.background.neon"
+label = "Neon contours"
+facet = "content"
+link = "shell.neon"
+toggle = "dock.background.neon.enabled"
+when = "dock.background.material == custom-glass"
+
+[[param]]
+id = "dock.background.neon.enabled"
+kind = "bool"
+default = "{shell.neon.enabled}"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Enable Neon contours"
+description = "Draws glowing outlines, in two colors, of the shapes seen through the Dock's Glass. gloof's own text and borders are never outlined."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.neon.intensity"
+kind = "number"
+default = "{shell.neon.intensity}"
+min = 0
+max = 2
+step = 0.05
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Intensity"
+description = "How bright the glowing outlines are."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.neon.sensitivity"
+kind = "number"
+default = "{shell.neon.sensitivity}"
+min = 0
+max = 2
+step = 0.05
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Edge sensitivity"
+description = "How many outlines are drawn: higher values also outline fainter shapes."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.neon.softness"
+kind = "length"
+default = "{shell.neon.softness}"
+min = 0
+max = 5
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Line softness"
+description = "Softens and thickens the glowing outlines."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.neon.separation"
+kind = "length"
+default = "{shell.neon.separation}"
+min = 0
+max = 8
+step = 0.25
+level = "simple"
+document = "theme"
+label = "Chromatic separation"
+description = "Distance between the two colored outlines."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.neon.primary"
+kind = "color"
+default = "{shell.neon.primary}"
+level = "simple"
+document = "theme"
+label = "Primary color"
+description = "Color of the first glowing outline."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.neon.secondary"
+kind = "color"
+default = "{shell.neon.secondary}"
+level = "simple"
+document = "theme"
+label = "Secondary color"
+description = "Color of the second glowing outline."
+consumers = ["dock"]
+
+# ── dock.background.chromatic-motion ──
+[[node]]
+id = "dock.background.chromatic-motion"
+label = "Chromatic motion"
+facet = "content"
+link = "shell.chromatic-motion"
+toggle = "dock.background.chromatic-motion.enabled"
+when = "dock.background.material == custom-glass"
+
+[[param]]
+id = "dock.background.chromatic-motion.enabled"
+kind = "bool"
+default = "{shell.chromatic-motion.enabled}"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Enable chromatic motion"
+description = "Animates a wash of color taken from what is seen through the Dock's Glass."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.pattern"
+kind = "set"
+min_items = 1
+value_type = "glass-motion-pattern"
+default = "{shell.chromatic-motion.pattern}"
+level = "simple"
+document = "theme"
+label = "Motion patterns"
+description = "The paths the moving colors follow, and the Neon contours too when they move. Patterns chosen together add up their moves."
+consumers = ["dock"]
+values = ["drift", "orbit", "flow", "random", "zap", "flicker", "lightning", "depth"]
+value_labels = { drift = "Drift", orbit = "Orbit", flow = "Flow", random = "Random", zap = "Zap", flicker = "Flicker", lightning = "Lightning", depth = "Depth" }
+
+[[param]]
+id = "dock.background.chromatic-motion.target"
+kind = "enum"
+value_type = "glass-motion-target"
+default = "{shell.chromatic-motion.target}"
+level = "simple"
+document = "theme"
+label = "Target"
+description = "What moves: the color wash, the Neon contours, or both."
+consumers = ["dock"]
+values = ["background", "neon", "both"]
+value_labels = { background = "Background", neon = "Neon contours", both = "Background + Neon" }
+
+[[param]]
+id = "dock.background.chromatic-motion.amount"
+kind = "length"
+default = "{shell.chromatic-motion.amount}"
+min = 0
+max = 40
+step = 0.1
+level = "simple"
+document = "theme"
+label = "Motion amount"
+description = "How far the colors move. Small, fast moves flicker; large, slow ones drift."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.speed"
+kind = "number"
+default = "{shell.chromatic-motion.speed}"
+min = 0
+max = 5
+step = 0.05
+unit = "×"
+level = "simple"
+document = "theme"
+label = "Motion speed"
+description = "How fast the colors move. When Windows reduces motion, the colors stay but stop moving."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.frequency"
+kind = "number"
+default = "{shell.chromatic-motion.frequency}"
+min = 0
+max = 1
+step = 0.01
+level = "simple"
+document = "theme"
+label = "Event frequency"
+description = "How often the patterns that act by fits do so: the bursts of Zap, the misfires of Flicker, the strikes of Lightning."
+consumers = ["dock"]
+when = "dock.background.chromatic-motion.pattern in [zap, flicker, lightning]"
+
+[[param]]
+id = "dock.background.chromatic-motion.intensity"
+kind = "number"
+default = "{shell.chromatic-motion.intensity}"
+min = 0
+max = 2
+step = 0.05
+level = "simple"
+document = "theme"
+label = "Event intensity"
+description = "How strongly those fits show, in movement and in light."
+consumers = ["dock"]
+when = "dock.background.chromatic-motion.pattern in [zap, flicker, lightning]"
+
+[[param]]
+id = "dock.background.chromatic-motion.scale"
+kind = "number"
+default = "{shell.chromatic-motion.scale}"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Color scale"
+description = "Size of the color patches: higher values make wider patches."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.fluidity"
+kind = "number"
+default = "{shell.chromatic-motion.fluidity}"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Fluidity"
+description = "How much the moving colors spread, from sharp color echoes to a smooth, liquid wash."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.mix"
+kind = "number"
+default = "{shell.chromatic-motion.mix}"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Color mixing"
+description = "How strong the two moving colors are."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.image-preservation"
+kind = "number"
+default = "{shell.chromatic-motion.image-preservation}"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Image preservation"
+description = "How much of the image behind stays visible under the moving colors. 0 replaces it with color entirely."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.primary"
+kind = "color"
+default = "{shell.chromatic-motion.primary}"
+level = "simple"
+document = "theme"
+label = "Primary nuance"
+description = "First color of the moving wash."
+consumers = ["dock"]
+
+[[param]]
+id = "dock.background.chromatic-motion.secondary"
+kind = "color"
+default = "{shell.chromatic-motion.secondary}"
+level = "simple"
+document = "theme"
+label = "Secondary nuance"
+description = "Second color of the moving wash."
+consumers = ["dock"]
+
+# ── dock.frame ──
+[[node]]
+id = "dock.frame"
+label = "Frame"
+facet = "frame"
+summary = ["dock.frame.radius.top-left", "dock.frame.border.color", "dock.frame.border.width.top", "dock.frame.margin.bottom", "dock.frame.extent", "dock.frame.shadow.color"]
+
+[[node]]
+id = "dock.frame.radius"
+label = "Radius"
+facet = "frame"
+compose = "corners"
+search_terms = ["corners", "rounded", "roundness"]
+
+[[param]]
+id = "dock.frame.radius.top-left"
+kind = "length"
+default = "{shape.radius-lg}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Top left"
+description = "How rounded the Dock's top left corner is."
+aliases = ["--dock-frame-radius-top-left"]
+consumers = ["dock"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+[[param]]
+id = "dock.frame.radius.top-right"
+kind = "length"
+default = "{shape.radius-lg}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Top right"
+description = "How rounded the Dock's top right corner is."
+aliases = ["--dock-frame-radius-top-right"]
+consumers = ["dock"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+[[param]]
+id = "dock.frame.radius.bottom-right"
+kind = "length"
+default = "{shape.radius-lg}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom right"
+description = "How rounded the Dock's bottom right corner is."
+aliases = ["--dock-frame-radius-bottom-right"]
+consumers = ["dock"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+[[param]]
+id = "dock.frame.radius.bottom-left"
+kind = "length"
+default = "{shape.radius-lg}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom left"
+description = "How rounded the Dock's bottom left corner is."
+aliases = ["--dock-frame-radius-bottom-left"]
+consumers = ["dock"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+
+# ── dock.frame.shadow ──
+[[node]]
+id = "dock.frame.shadow"
+label = "Shadow"
+facet = "shadow"
+
+[[param]]
+id = "dock.frame.shadow.color"
+kind = "color"
+default = "color-mix(in srgb, #000000 calc({material.shadow-opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Shadow color"
+description = "Color of the shadow under the Dock. Its transparency is part of the color."
+aliases = ["--dock-frame-shadow-color"]
+consumers = []
+references = ["palette.primary.500", "palette.border.default", "palette.border.subtle"]
+search_terms = ["glow", "drop shadow", "elevation"]
+
+[[param]]
+id = "dock.frame.extent"
+kind = "enum"
+value_type = "dock-extent"
+default = "content"
+level = "simple"
+document = "theme"
+label = "Extent"
+description = "How far the Dock stretches along its screen edge: around its icons, or along the whole edge."
+aliases = ["--dock-frame-extent"]
+consumers = ["dock"]
+values = ["content", "fill"]
+value_labels = { content = "Fit content", fill = "Full width" }
+search_terms = ["width", "fit", "stretch"]
+
+# ── dock.frame.border ──
+[[node]]
+id = "dock.frame.border"
+label = "Border"
+facet = "frame"
+
+[[param]]
+id = "dock.frame.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} calc({material.border.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the Dock's border."
+aliases = ["--dock-frame-border-color"]
+consumers = ["dock"]
+references = ["palette.primary.200", "palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.primary.700", "palette.border.subtle", "palette.border.default"]
+search_terms = ["outline", "stroke", "edge", "colour"]
+
+[[node]]
+id = "dock.frame.border.width"
+label = "Border width"
+facet = "frame"
+compose = "sides"
+search_terms = ["outline", "stroke", "thickness"]
+
+[[param]]
+id = "dock.frame.border.width.top"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Thickness of the Dock's border along its top edge. 0 draws no border."
+aliases = ["--dock-frame-border-top-width"]
+consumers = ["dock"]
+references = ["material.border.width"]
+
+[[param]]
+id = "dock.frame.border.width.right"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Thickness of the Dock's border along its right edge. 0 draws no border."
+aliases = ["--dock-frame-border-right-width"]
+consumers = ["dock"]
+references = ["material.border.width"]
+
+[[param]]
+id = "dock.frame.border.width.bottom"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Thickness of the Dock's border along its bottom edge. 0 draws no border."
+aliases = ["--dock-frame-border-bottom-width"]
+consumers = ["dock"]
+references = ["material.border.width"]
+
+[[param]]
+id = "dock.frame.border.width.left"
+kind = "length"
+default = "{material.border.width}"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Thickness of the Dock's border along its left edge. 0 draws no border."
+aliases = ["--dock-frame-border-left-width"]
+consumers = ["dock"]
+references = ["material.border.width"]
+
+# ── dock.frame.composed ──
+[[node]]
+id = "dock.frame.composed"
+label = "Composed"
+facet = "frame"
+
+[[param]]
+id = "dock.frame.composed.background"
+kind = "color"
+default = "var({dock.background.color}, var({palette.plane.surface}, #0e0f13))"
+level = "advanced"
+document = "theme"
+label = "Background"
+description = "The color the Dock paints behind its icons when its material is set to none. By default it is the Dock's background color, or the palette's surface color when that is empty."
+aliases = ["--dock-bg"]
+consumers = ["dock"]
+derived = true
+
+[[param]]
+id = "dock.frame.composed.shadow"
+kind = "shadow"
+default = "0 10px 34px var({dock.frame.shadow.color}, rgba(0, 0, 0, .48))"
+level = "advanced"
+document = "theme"
+label = "Shadow"
+description = "The shadow under the Dock, built from the Dock's shadow color. Edit the shadow color rather than this one."
+aliases = ["--dock-shadow"]
+consumers = ["dock"]
+derived = true
+
+# ── dock.frame.edge-offset ──
+[[node]]
+id = "dock.frame.edge-offset"
+label = "Edge offset"
+facet = "frame"
+
+[[param]]
+id = "dock.frame.edge-offset.bottom"
+kind = "length"
+default = "var({dock.frame.margin.bottom}, 0px)"
+level = "advanced"
+document = "theme"
+label = "Edge gap"
+description = "The gap between the Dock and the screen edge it sits on. By default it follows the Dock's Edge margin, whichever edge the Dock is on."
+aliases = ["--dock-bottom"]
+consumers = ["dock"]
+
+# ── dock.frame.margin ──
+[[node]]
+id = "dock.frame.margin"
+label = "Margin"
+facet = "frame"
+
+[[param]]
+id = "dock.frame.margin.bottom"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Edge margin"
+description = "Empty space between the Dock and the screen edge it sits on, whichever edge that is."
+aliases = ["--dock-frame-margin-bottom"]
+consumers = []
+search_terms = ["offset", "distance", "spacing"]
+
+# ── dock.frame.padding ──
+[[node]]
+id = "dock.frame.padding"
+label = "Padding"
+facet = "frame"
+compose = "sides"
+
+[[param]]
+id = "dock.frame.padding.top"
+kind = "length"
+default = "4px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Top"
+description = "Space between the top edge of the Dock and its icons."
+aliases = ["--dock-padding-top"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.frame.padding.right"
+kind = "length"
+default = "12px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Right"
+description = "Space between the right edge of the Dock and its icons."
+aliases = ["--dock-padding-right"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.frame.padding.bottom"
+kind = "length"
+default = "4px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Bottom"
+description = "Space between the bottom edge of the Dock and its icons, indicators included."
+aliases = ["--dock-padding-bottom"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.frame.padding.left"
+kind = "length"
+default = "12px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Left"
+description = "Space between the left edge of the Dock and its icons."
+aliases = ["--dock-padding-left"]
+consumers = ["dock"]
+
+# ── dock.items ──
+[[node]]
+id = "dock.items"
+label = "Items"
+facet = "content"
+# `dock.modules.common.hover.color` is the hover of a module on a Dock, which wears this tile.
+summary = ["dock.items.radius", "dock.modules.common.hover.color", "dock.items.icon-size", "dock.items.gap", "dock.items.padding", "dock.items.background.color", "dock.items.border.color", "dock.items.border.width"]
+states = [{ id = "attention", label = "Attention", phrase = "In Attention, the icon calls in the Attention color, unless the Dock app response Effect sets its own", summary = ["palette.primary.200"] }]
+search_terms = ["icons", "app icons"]
+
+[[param]]
+id = "dock.items.radius"
+kind = "length"
+default = "{shape.radius}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the tile behind each Dock icon is."
+aliases = ["--dock-item-radius"]
+consumers = ["dock"]
+references = ["shape.radius", "shape.radius-sm", "shape.radius-lg", "shape.radius-pill"]
+search_terms = ["corners", "rounded", "roundness"]
+
+[[param]]
+id = "dock.items.icon-size"
+kind = "length"
+default = "32px"
+min = 16
+max = 128
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon size"
+description = "Size of the Dock's icons at rest. Magnification, when it is on, grows them from this size."
+aliases = ["--icon-size"]
+consumers = ["dock"]
+search_terms = ["size", "scale", "icons"]
+
+[[param]]
+id = "dock.items.gap"
+kind = "length"
+default = "16px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Between items"
+description = "Space between two Dock icons."
+aliases = ["--dock-gap"]
+consumers = ["dock"]
+search_terms = ["spacing", "space", "distance"]
+
+[[param]]
+id = "dock.items.padding"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Inner padding"
+description = "Space between an icon and the edge of its tile."
+aliases = ["--dock-item-padding"]
+consumers = ["dock"]
+search_terms = ["spacing", "inner space", "inset"]
+
+[[param]]
+id = "dock.items.margin"
+kind = "length"
+default = "0px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Outer margin"
+description = "Empty space around every Dock icon."
+aliases = ["--dock-item-margin"]
+consumers = ["dock"]
+
+# ── dock.items.background ──
+[[node]]
+id = "dock.items.background"
+label = "Background"
+facet = "background"
+
+[[param]]
+id = "dock.items.background.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.plane.raised} 0%, transparent)"
+level = "simple"
+document = "theme"
+label = "Background color"
+description = "Fill of the tile behind each Dock icon, apps and modules alike. Transparent by default."
+aliases = ["--dock-item-background-color"]
+consumers = ["dock"]
+references = ["palette.plane.bg", "palette.plane.surface", "palette.plane.raised", "palette.plane.overlay"]
+search_terms = ["tint", "fill", "colour"]
+
+# ── dock.items.border ──
+[[node]]
+id = "dock.items.border"
+label = "Border"
+facet = "content"
+
+[[param]]
+id = "dock.items.border.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} calc({material.border.opacity} * 100%), transparent)"
+level = "simple"
+document = "theme"
+label = "Border color"
+description = "Color of the border of each Dock icon's tile."
+aliases = ["--dock-item-border-color"]
+consumers = ["dock"]
+references = ["palette.primary.200", "palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.primary.700", "palette.border.subtle", "palette.border.default"]
+search_terms = ["outline", "stroke", "edge", "colour"]
+
+[[param]]
+id = "dock.items.border.width"
+kind = "length"
+default = "0px"
+min = 0
+max = 32
+step = 1
+level = "simple"
+document = "theme"
+label = "Border width"
+description = "Thickness of the border of each Dock icon's tile. 0 draws no border."
+aliases = ["--dock-item-border-width"]
+consumers = ["dock"]
+references = ["material.border.width"]
+search_terms = ["outline", "stroke", "thickness"]
+
+# ── dock.items.composed ──
+[[node]]
+id = "dock.items.composed"
+label = "Composed"
+facet = "content"
+
+[[param]]
+id = "dock.items.composed.background"
+kind = "color"
+default = "transparent"
+level = "advanced"
+document = "theme"
+label = "Background"
+description = "The fill behind each Dock icon. It is transparent by default, and the Dock's item background color is drawn over it."
+aliases = ["--ic-bg"]
+consumers = ["dock"]
+derived = true
+
+# ── dock.items.shadow ──
+[[node]]
+id = "dock.items.shadow"
+label = "Shadow"
+facet = "content"
+
+[[param]]
+id = "dock.items.shadow.color"
+kind = "color"
+default = "color-mix(in srgb, #000000 0%, transparent)"
+level = "simple"
+document = "theme"
+label = "Shadow color"
+description = "Color of the shadow under each Dock icon's tile. Transparent by default."
+aliases = ["--dock-item-shadow-color"]
+consumers = ["dock"]
+references = ["palette.primary.500", "palette.border.default", "palette.border.subtle"]
+search_terms = ["glow", "drop shadow", "elevation"]
+
+[[param]]
+id = "dock.items.shadow.blur"
+kind = "length"
+default = "12px"
+min = 0
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Shadow blur"
+description = "Softness of the shadow under each Dock icon's tile."
+aliases = ["--dock-item-shadow-blur"]
+consumers = ["dock"]
+references = ["material.blur"]
+
+[[param]]
+id = "dock.items.shadow.y"
+kind = "length"
+default = "2px"
+min = -100
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Shadow offset"
+description = "How far the shadow drops below each tile; negative values raise it."
+aliases = ["--dock-item-shadow-y"]
+consumers = ["dock"]
+
+# ── dock.motion ──
+[[node]]
+id = "dock.motion"
+label = "Motion"
+facet = "animation"
+
+# ── dock.motion.auto-hide ──
+[[node]]
+id = "dock.motion.auto-hide"
+label = "Auto hide"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.auto-hide.duration"
+kind = "duration"
+default = ".15s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the Dock takes to slide out of view and back when it hides itself automatically. The delays and the trigger zone are set in the Dock's own settings, not here."
+aliases = ["--auto-hide-slide"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.auto-hide.easing"
+kind = "easing"
+default = "ease"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the Dock's slide when it hides and comes back: a gentle start and end, or a steady speed."
+aliases = ["--auto-hide-easing"]
+consumers = ["dock"]
+
+# ── dock.motion.drag ──
+[[node]]
+id = "dock.motion.drag"
+label = "Drag"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.drag.organic-enabled"
+kind = "bool"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Organic enabled"
+description = "Lets icons move with spring physics while you drag to reorder them. Off by default, so the icon follows the pointer directly. The Dock organic motion Effect turns it on."
+aliases = ["--drag-organic-enabled"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.lift"
+kind = "number"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Lift"
+description = "How much the dragged icon grows when you pick it up. 1 keeps its size. The Dock organic motion Effect sets a visible value."
+aliases = ["--drag-lift"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.rise"
+kind = "length"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Rise"
+description = "How far, in pixels, the dragged icon lifts off the Dock when you pick it up. 0 keeps it level."
+aliases = ["--drag-rise"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.spring"
+kind = "number"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Spring"
+description = "How stiffly the dragged icon is pulled toward the pointer: higher values follow more tightly, lower ones lag and sway."
+aliases = ["--drag-spring"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.damp"
+kind = "number"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Damp"
+description = "How much of its speed the dragged icon keeps from one moment to the next. 0 stops it at once, higher values let it keep gliding."
+aliases = ["--drag-damp"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.tilt"
+kind = "number"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Tilt"
+description = "How much the dragged icon leans when you move it fast. 0 keeps it upright."
+aliases = ["--drag-tilt"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.tilt-max"
+kind = "number"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Tilt max"
+description = "The most, in degrees, that the dragged icon may lean, however fast you move."
+aliases = ["--drag-tilt-max"]
+consumers = ["dock"]
+
+# ── dock.motion.drag.pop ──
+[[node]]
+id = "dock.motion.drag.pop"
+label = "Pop"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.drag.pop.duration"
+kind = "duration"
+default = "0s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the neighbouring icons take to slide aside and make room for the dragged icon. 0 moves them at once."
+aliases = ["--drag-pop-duration"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.pop.easing"
+kind = "easing"
+default = "linear"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the neighbouring icons as they slide aside to make room for the dragged icon."
+aliases = ["--drag-pop-easing"]
+consumers = ["dock"]
+
+# ── dock.motion.drag.relax ──
+[[node]]
+id = "dock.motion.drag.relax"
+label = "Relax"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.drag.relax.duration"
+kind = "duration"
+default = "0s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the Dock takes to settle its icon widths and positions after you grab an icon. 0 settles at once."
+aliases = ["--drag-relax-duration"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.relax.easing"
+kind = "easing"
+default = "linear"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace at which the Dock settles its icons after you grab one."
+aliases = ["--drag-relax-easing"]
+consumers = ["dock"]
+
+# ── dock.motion.drag.group ──
+[[node]]
+id = "dock.motion.drag.group"
+label = "Group"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.drag.group.dwell"
+kind = "duration"
+default = "350ms"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Dwell"
+description = "How long a dragged icon must rest over the middle of another icon before the Dock groups them instead of reordering. The gesture works with or without the Effect."
+aliases = ["--drag-group-dwell"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.group.scale"
+kind = "number"
+default = "1.15"
+level = "advanced"
+document = "theme"
+label = "Container scale"
+description = "How large the container that forms around the target icon is, compared with a normal Dock icon."
+aliases = ["--drag-group-scale"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.group.duration"
+kind = "duration"
+default = "0s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the grouping animation lasts: the target shrinks into its container and the dragged icon joins it. It plays backwards when you move away. 0 is immediate."
+aliases = ["--drag-group-duration"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.drag.group.easing"
+kind = "easing"
+default = "linear"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the grouping animation, when an icon is dragged onto another to group them."
+aliases = ["--drag-group-easing"]
+consumers = ["dock"]
+
+# ── dock.motion.focus-slide ──
+[[node]]
+id = "dock.motion.focus-slide"
+label = "Focus slide"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.focus-slide.duration"
+kind = "duration"
+default = "0"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the focus indicator takes to glide from one app to the next when focus changes. 0 makes it jump. The Dock app response Effect, through its Focus follow situation, sets a visible value."
+aliases = ["--focus-slide-duration"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.focus-slide.easing"
+kind = "easing"
+default = "linear"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the focus indicator as it glides from one app to the next."
+aliases = ["--focus-slide-easing"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.focus-slide.hide-open-indicator-at-percent"
+kind = "number"
+default = "100"
+min = 0
+max = 100
+level = "advanced"
+document = "theme"
+label = "Hide open indicator at percent"
+description = "When \"Hide when focused\" is on, the open-window mark of the app you bring to the front stays visible while the focus indicator glides toward it, then disappears at this point of the glide, in percent of its duration. 0 hides it at once, 100 when the glide ends. Without a glide it disappears at once."
+aliases = ["--focus-open-indicator-hide-at-percent"]
+consumers = ["dock"]
+
+# ── dock.motion.focus-squash ──
+[[node]]
+id = "dock.motion.focus-squash"
+label = "Focus squash"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.focus-squash.force"
+kind = "number"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Force"
+description = "How much the focus indicator narrows when it arrives, for each pixel it has travelled. 0 means it does not narrow."
+aliases = ["--focus-squash-force"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.focus-squash.min"
+kind = "number"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Min"
+description = "The narrowest the focus indicator gets when it arrives, as a share of its normal width. 1 means it never narrows."
+aliases = ["--focus-squash-min"]
+consumers = ["dock"]
+
+# ── dock.motion.focus-stretch ──
+[[node]]
+id = "dock.motion.focus-stretch"
+label = "Focus stretch"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.focus-stretch.force"
+kind = "number"
+default = "0"
+level = "advanced"
+document = "theme"
+label = "Force"
+description = "How much the focus indicator stretches while gliding, for each pixel it travels. 0 means it does not stretch."
+aliases = ["--focus-stretch-force"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.focus-stretch.max"
+kind = "number"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Max"
+description = "The longest the focus indicator may stretch while gliding, as a multiple of its normal width. 1 means it never stretches."
+aliases = ["--focus-stretch-max"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.focus-stretch.inertia"
+kind = "number"
+default = ".1"
+min = 0.1
+max = 0.78
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Peak"
+description = "Where in the glide the focus indicator is most stretched, from 0.1 (near the start) to 0.78 (just before the arrival). After that it relaxes back to its normal size."
+aliases = ["--focus-stretch-inertia"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.focus-stretch.easing"
+kind = "easing"
+default = "linear"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the focus indicator's stretch and relaxation. The Dock does not read this setting yet: the stretch always eases in and out."
+aliases = ["--focus-stretch-easing"]
+consumers = []
+status = "orphan"
+unused = "Not found in dock.rs (FOCUS_STRETCH_EASING is absent): to check on the GPUI host side. | DIVERGENCE schema-default=\"linear; Dock app response, Focus follow: ease-in-out\" vs STARTER=\"linear\" (STARTER kept)"
+
+# ── dock.motion.offsets ──
+[[node]]
+id = "dock.motion.offsets"
+label = "Offsets"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.offsets.y"
+kind = "length"
+default = "6px"
+level = "advanced"
+document = "theme"
+label = "Y"
+description = "How far, in pixels, icons slide when they enter or leave the Dock. The Dock does not read this setting yet."
+aliases = ["--motion-y"]
+consumers = []
+status = "orphan"
+unused = "Vertical offset (enter/leave), inverted on edge-top. Not found in the 5 slices that were read."
+
+[[param]]
+id = "dock.motion.offsets.minimize-y"
+kind = "length"
+default = "4px"
+level = "advanced"
+document = "theme"
+label = "Minimize y"
+description = "How far, in pixels, an icon slides when its window is minimized. The Dock does not read this setting yet."
+aliases = ["--min-motion-y"]
+consumers = []
+status = "orphan"
+unused = "Same as --motion-y (minimize)."
+
+[[param]]
+id = "dock.motion.offsets.attention-y"
+kind = "length"
+default = "7px"
+level = "advanced"
+document = "theme"
+label = "Attention y"
+description = "How far, in pixels, an icon jumps when an app asks for attention. The Dock does not read this setting yet."
+aliases = ["--attention-y"]
+consumers = []
+status = "orphan"
+unused = "Same as --motion-y (Effect attention)."
+
+# ── dock.motion.state ──
+[[node]]
+id = "dock.motion.state"
+label = "State"
+facet = "animation"
+
+# ── dock.motion.state.enter ──
+[[node]]
+id = "dock.motion.state.enter"
+label = "Enter"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.state.enter.duration"
+kind = "duration"
+default = ".24s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the animation lasts when an icon appears in the Dock. The Dock does not read this setting yet."
+aliases = ["--enter-duration"]
+consumers = []
+status = "orphan"
+unused = "Not found in the 5 slices that were read; probably pure CSS (@keyframes dock-enter)."
+
+[[param]]
+id = "dock.motion.state.enter.easing"
+kind = "easing"
+default = "cubic-bezier(.2,.9,.25,1.25)"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the animation when an icon appears in the Dock. The Dock does not read this setting yet."
+aliases = ["--enter-easing"]
+consumers = []
+status = "orphan"
+unused = "Same as --enter-duration."
+
+# ── dock.motion.state.leave ──
+[[node]]
+id = "dock.motion.state.leave"
+label = "Leave"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.state.leave.duration"
+kind = "duration"
+default = ".18s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the animation lasts when an icon leaves the Dock. The Dock does not read this setting yet."
+aliases = ["--leave-duration"]
+consumers = []
+status = "orphan"
+unused = "Same, @keyframes dock-leave."
+
+[[param]]
+id = "dock.motion.state.leave.easing"
+kind = "easing"
+default = "ease-in"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the animation when an icon leaves the Dock. The Dock does not read this setting yet."
+aliases = ["--leave-easing"]
+consumers = []
+status = "orphan"
+unused = "Same as --leave-duration."
+
+# ── dock.motion.state.minimize ──
+[[node]]
+id = "dock.motion.state.minimize"
+label = "Minimize"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.state.minimize.duration"
+kind = "duration"
+default = ".30s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long the animation lasts when a window is minimized. The Dock does not read this setting yet."
+aliases = ["--min-duration"]
+consumers = []
+status = "orphan"
+unused = "Same, @keyframes dock-min."
+
+[[param]]
+id = "dock.motion.state.minimize.easing"
+kind = "easing"
+default = "ease-out"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace of the animation when a window is minimized. The Dock does not read this setting yet."
+aliases = ["--min-easing"]
+consumers = []
+status = "orphan"
+unused = "Same as --min-duration."
+
+# ── dock.motion.wave ──
+[[node]]
+id = "dock.motion.wave"
+label = "Wave"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.wave.scale"
+kind = "number"
+default = "1"
+level = "advanced"
+document = "theme"
+label = "Scale"
+description = "How much an icon grows at the peak of the magnification wave, as a multiple of its size. 1 means no magnification. The Dock organic motion Effect sets it."
+aliases = ["--wave-scale"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.wave.range"
+kind = "length"
+default = "100px"
+level = "advanced"
+document = "theme"
+label = "Range"
+description = "How far from the pointer the magnification wave reaches, in pixels: icons beyond it stay at their normal size."
+aliases = ["--wave-range"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.wave.duration"
+kind = "duration"
+default = ".05s"
+unit = "ms"
+level = "advanced"
+document = "theme"
+label = "Duration"
+description = "How long icons take to change width as the magnification wave follows the pointer."
+aliases = ["--wave-duration"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.wave.easing"
+kind = "easing"
+default = "ease-out"
+level = "advanced"
+document = "theme"
+label = "Easing"
+description = "The pace at which icons change width as the magnification wave follows the pointer."
+aliases = ["--wave-easing"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.wave.follow"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "advanced"
+document = "theme"
+label = "Background follows"
+description = "Raises the edge of the Dock background over the magnified icons, so that they stay inside it instead of standing out of it. Off by default. The Dock organic motion Effect sets it."
+aliases = ["--wave-follow"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.wave.margin"
+kind = "length"
+default = "8px"
+min = 0
+max = 24
+step = 1
+level = "advanced"
+document = "theme"
+label = "Margin"
+description = "How far the raised edge of the Dock background stays above the magnified icons, in pixels. It only applies when the background follows the icons. The Dock organic motion Effect sets it."
+aliases = ["--wave-margin"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.wave.smoothness"
+kind = "number"
+default = "0.9"
+min = 0.3
+max = 2
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Smoothness"
+description = "How round the raised edge of the Dock background is, as a width counted in icon spacings: wider, the steps between icons magnified by different amounts melt into one slope. It only applies when the background follows the icons. The Dock organic motion Effect sets it."
+aliases = ["--wave-smoothness"]
+consumers = ["dock"]
+
+# ── dock.motion.liquid ──
+# The liquid the Dock's icons float on: off unless the Liquid Effect is applied, which
+# sets `enabled` and the rest. The character is a preset of the four physics parameters and brings
+# its own share of the water's motion that the icons take (`loof_style::liquid`).
+[[node]]
+id = "dock.motion.liquid"
+label = "Liquid"
+facet = "animation"
+
+[[param]]
+id = "dock.motion.liquid.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "advanced"
+document = "theme"
+label = "Liquid enabled"
+description = "Lets the icons float on a liquid that ripples when the pointer sweeps the Dock, when an icon arrives or leaves, and when a dragged icon is dropped. Off by default, so the icons only move as the other animations tell them to. The Liquid Effect turns it on."
+aliases = ["--liquid-enabled"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.liquid.character"
+kind = "enum"
+value_type = "dock-liquid"
+default = "water"
+level = "advanced"
+document = "theme"
+label = "Preset"
+description = "Which liquid the icons float on: the preset of the four physics settings of the liquid. It also gives the share of the motion the icons take, even once the physics were edited."
+aliases = ["--liquid-character"]
+consumers = ["dock"]
+values = ["water", "honey", "mercury"]
+value_labels = { water = "Water", honey = "Honey", mercury = "Mercury" }
+value_descriptions = { water = "Lively: the surface rings a few times, then calms in about a second.", honey = "Slow and thick: one long swell without ringing.", mercury = "Stiff and fast: tight, quick ripples." }
+
+[[param]]
+id = "dock.motion.liquid.amount"
+kind = "number"
+default = "1"
+min = 0
+max = 8
+step = 0.05
+level = "advanced"
+document = "theme"
+label = "Amount"
+description = "How much the icons take of the motion of the liquid. 1 is the preset's own; 0 keeps the icons still; above 1 the icons rise and tilt further, up to 8."
+aliases = ["--liquid-amount"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.liquid.stiffness"
+kind = "number"
+default = "280"
+min = 20
+max = 6000
+step = 10
+level = "advanced"
+document = "theme"
+label = "Stiffness"
+description = "How hard the surface pulls back to its level: higher, it sloshes faster."
+aliases = ["--liquid-stiffness"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.liquid.wave-speed"
+kind = "number"
+default = "380"
+min = 50
+max = 1200
+step = 10
+unit = "px/s"
+level = "advanced"
+document = "theme"
+label = "Wave speed"
+description = "How fast a ripple travels along the Dock, in pixels per second."
+aliases = ["--liquid-wave-speed"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.liquid.damping"
+kind = "number"
+default = "7"
+min = 1
+max = 60
+step = 1
+level = "advanced"
+document = "theme"
+label = "Damping"
+description = "How fast the motion dies out: lower, the surface rings longer; higher, it creeps back."
+aliases = ["--liquid-damping"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.liquid.viscosity"
+kind = "number"
+default = "300"
+min = 0
+max = 3000
+step = 25
+level = "advanced"
+document = "theme"
+label = "Viscosity"
+description = "How quickly the short ripples die out, before the long swells: higher, the surface is smoother."
+aliases = ["--liquid-viscosity"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.motion.liquid.highlights"
+kind = "number"
+default = "0.4"
+min = 0
+max = 1
+step = 0.01
+level = "advanced"
+document = "theme"
+label = "Highlights"
+description = "How much light the slopes of the waves catch on the body of the Dock: 0 shows none, and no shade either; 1 is the strongest. Lower it if the ripples make the icons hard to read."
+aliases = ["--liquid-highlights"]
+consumers = ["dock"]
+
+# ── dock.app-icons ──
+# Icon treatment on the object: every app icon of the Dock (Applications, Tray) follows it
+# until its module has its own (`modules.<type>.icons.*`).
+[[node]]
+id = "dock.app-icons"
+label = "Icon treatment"
+facet = "modules"
+toggle = "dock.app-icons.enabled"
+
+[[param]]
+id = "dock.app-icons.enabled"
+kind = "bool"
+default = "0"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Icon treatment"
+description = "Recolors the app icons of the Dock's modules (Applications and Tray) with the settings below. A module can have its own on its page. System buttons, indicators and thumbnails stay as they are."
+aliases = ["--dock-app-icons-enabled"]
+consumers = []
+
+[[param]]
+id = "dock.app-icons.tint-color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Tint color"
+description = "Color the app icons are recolored with, keeping their light and dark areas and their transparency."
+aliases = ["--dock-app-icons-tint-color"]
+consumers = []
+references = ["palette.primary.500", "palette.text.default", "palette.text.strong", "palette.accent.on", "palette.feedback.ok", "palette.feedback.warn", "palette.feedback.danger", "palette.feedback.info"]
+
+[[param]]
+id = "dock.app-icons.tint"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Recolorize"
+description = "How much the tint color replaces the icons' own colors, from none to full."
+aliases = ["--dock-app-icons-tint"]
+consumers = []
+
+[[param]]
+id = "dock.app-icons.saturation"
+kind = "number"
+default = "100"
+min = 0
+max = 200
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Saturation"
+description = "Makes app icons more muted or more vivid before they are recolored."
+aliases = ["--dock-app-icons-saturation"]
+consumers = []
+
+[[param]]
+id = "dock.app-icons.brightness"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Brightness"
+description = "Brightens or darkens app icons, to even out icons too dark or too bright for the Theme."
+aliases = ["--dock-app-icons-brightness"]
+consumers = []
+
+[[param]]
+id = "dock.app-icons.contrast"
+kind = "number"
+default = "100"
+min = 0
+max = 300
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Contrast"
+description = "Raises or lowers the contrast of app icons after they are recolored."
+aliases = ["--dock-app-icons-contrast"]
+consumers = []
+
+[[param]]
+id = "dock.app-icons.grayscale"
+kind = "number"
+default = "0"
+min = 0
+max = 100
+step = 1
+unit = "%"
+level = "simple"
+document = "theme"
+label = "Grayscale"
+description = "Turns app icons toward gray before the tint is applied."
+aliases = ["--dock-app-icons-grayscale"]
+consumers = []
+
+# ── dock.adaptive-icon-contrast ──
+# Apart from the treatment, whose switch turns its children off.
+[[node]]
+id = "dock.adaptive-icon-contrast"
+label = "Adaptive icon contrast"
+facet = "modules"
+toggle = "dock.adaptive-icon-contrast.enabled"
+
+[[param]]
+id = "dock.adaptive-icon-contrast.enabled"
+kind = "bool"
+default = "1"
+min = 0
+max = 1
+step = 1
+level = "simple"
+document = "theme"
+label = "Adaptive icon contrast"
+description = "Redraws a single-color app icon of the Dock's modules (Applications and Tray) in the text color when it would vanish into what is behind it. Colored icons stay as they are."
+aliases = ["--dock-app-icons-adaptive-contrast"]
+consumers = []
+
+# ── dock.modules ──
+[[node]]
+id = "dock.modules"
+label = "Modules"
+facet = "modules"
+
+# ── dock.modules.applications ──
+[[node]]
+id = "dock.modules.applications"
+label = "Applications"
+facet = "modules"
+summary = ["dock.modules.applications.indicators.focus.color", "dock.modules.applications.indicators.focus.width", "dock.modules.applications.indicators.focus.height", "dock.modules.applications.indicators.open-window.color", "dock.modules.applications.indicators.edge-offset"]
+search_terms = ["indicators", "running apps", "open apps"]
+
+# ── dock.modules.applications.indicators ──
+[[node]]
+id = "dock.modules.applications.indicators"
+label = "Indicators"
+facet = "modules"
+
+[[param]]
+id = "dock.modules.applications.indicators.edge-offset"
+kind = "length"
+default = "2px"
+min = -100
+max = 100
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Shared edge line"
+description = "Distance from the screen-side edge of an icon to its indicators, unless an indicator sets its own. Positive values move them toward the screen edge."
+aliases = ["--dock-indicator-edge-offset"]
+consumers = []
+
+# ── dock.modules.applications.indicators.counter ──
+[[node]]
+id = "dock.modules.applications.indicators.counter"
+label = "Counter"
+facet = "modules"
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.edge-offset"
+kind = "length"
+default = "{dock.modules.applications.indicators.edge-offset}"
+min = -100
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Edge offset"
+description = "Distance from the screen-side edge of the icon to the window counter. Positive values move it toward the screen edge, negative ones into the icon."
+aliases = ["--window-counter-offset"]
+consumers = ["dock"]
+references = ["dock.modules.applications.indicators.edge-offset"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.along-edge-offset"
+kind = "length"
+default = "14px"
+min = -100
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Along-edge offset"
+description = "Moves the window counter along the Dock. Positive values move it toward the end of the Dock."
+aliases = ["--window-counter-along-edge-offset"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.radius"
+kind = "length"
+default = "{shape.radius-pill}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the window counter and each of its dots are."
+aliases = ["--window-counter-radius"]
+consumers = ["dock"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-pill"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.background-color"
+kind = "color"
+default = "{palette.primary.600}"
+level = "simple"
+document = "theme"
+label = "Background"
+description = "Background color of the window counter when it shows a number. Dots have none."
+aliases = ["--window-counter-background-color"]
+consumers = ["dock"]
+references = ["palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.plane.surface", "palette.plane.raised"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.text-color"
+kind = "color"
+default = "{palette.accent.on}"
+level = "simple"
+document = "theme"
+label = "Text color"
+description = "Color of the number in the window counter."
+aliases = ["--window-counter-color"]
+consumers = ["dock"]
+references = ["palette.accent.on", "palette.text.default", "palette.text.muted"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.number-size"
+kind = "length"
+default = "10px"
+min = 6
+max = 64
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 1
+level = "simple"
+document = "theme"
+label = "Number size"
+description = "Size of the number in the window counter."
+aliases = ["--window-counter-number-size"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.padding"
+kind = "length"
+default = "4px"
+min = 0
+max = 200
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Badge padding"
+description = "Space around the number in the window counter; with Number size, it sets the counter's size."
+aliases = ["--window-counter-padding"]
+consumers = ["dock"]
+
+# ── dock.modules.applications.indicators.counter.shadow ──
+[[node]]
+id = "dock.modules.applications.indicators.counter.shadow"
+label = "Shadow"
+facet = "shadow"
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.shadow.color"
+kind = "color"
+default = "color-mix(in srgb, {palette.primary.500} 0%, transparent)"
+level = "simple"
+document = "theme"
+label = "Glow color"
+description = "Color of the glow around the window counter."
+aliases = ["--window-counter-shadow-color"]
+consumers = ["dock"]
+references = ["palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.shadow.blur"
+kind = "length"
+default = "6px"
+min = 0
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Glow blur"
+description = "Softness of the glow around the window counter."
+aliases = ["--window-counter-shadow-blur"]
+consumers = ["dock"]
+references = ["material.blur"]
+
+# ── dock.modules.applications.indicators.counter.composed ──
+[[node]]
+id = "dock.modules.applications.indicators.counter.composed"
+label = "Composed"
+facet = "modules"
+
+# ── dock.modules.applications.indicators.counter.dot ──
+[[node]]
+id = "dock.modules.applications.indicators.counter.dot"
+label = "Dot"
+facet = "modules"
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.dot.color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Dot color"
+description = "Color of the dots, when the window counter shows dots."
+aliases = ["--window-counter-dot-color"]
+consumers = ["dock"]
+references = ["palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.text.default"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.dot.size"
+kind = "length"
+default = "4px"
+min = 0
+max = 24
+step = 1
+level = "simple"
+document = "theme"
+label = "Dot width"
+search_terms = ["dot size"]
+description = "Width of each dot of the window counter. Its height follows it until it has its own."
+aliases = ["--window-counter-dot-size"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.dot.height"
+kind = "length"
+default = "{dock.modules.applications.indicators.counter.dot.size}"
+min = 0
+max = 24
+step = 1
+level = "simple"
+document = "theme"
+label = "Dot height"
+search_terms = ["dot size"]
+description = "Height of each dot of the window counter. A height below the width makes the dots flat, like dashes."
+aliases = []
+consumers = ["dock"]
+references = ["dock.modules.applications.indicators.counter.dot.size"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.dot.gap"
+kind = "length"
+default = "2px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Dot gap"
+description = "Space between two dots of the window counter."
+aliases = ["--window-counter-dot-gap"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.counter.dot.angle"
+kind = "number"
+default = "0"
+min = -180
+max = 180
+step = 1.0
+unit = "deg"
+level = "simple"
+document = "theme"
+label = "Dot angle"
+description = "Angle of the row of dots: 0 lays them along the Dock, 90 stacks them in a column. Positive values tilt the end of the row toward the screen edge."
+aliases = ["--window-counter-dot-angle"]
+consumers = ["dock"]
+
+# ── dock.modules.applications.indicators.focus ──
+[[node]]
+id = "dock.modules.applications.indicators.focus"
+label = "Focus"
+facet = "modules"
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Color"
+description = "Color of the indicator that follows the app you are using."
+aliases = ["--focus-indicator-color"]
+consumers = ["dock"]
+references = ["palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.text.default"]
+search_terms = ["indicator", "underline", "marker"]
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.width"
+kind = "length"
+default = "16px"
+min = 0
+max = 96
+step = 1
+level = "simple"
+document = "theme"
+label = "Width"
+description = "Width of the focus indicator at rest."
+aliases = ["--focus-indicator-width"]
+consumers = ["dock"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.height"
+kind = "length"
+default = "4px"
+min = 0
+max = 48
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the focus indicator at rest."
+aliases = ["--focus-indicator-height"]
+consumers = ["dock"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.edge-offset"
+kind = "length"
+default = "{dock.modules.applications.indicators.edge-offset}"
+min = -100
+max = 100
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Edge offset"
+description = "Distance from the screen-side edge of the icon to the focus indicator. Positive values move it toward the screen edge, negative ones into the icon."
+aliases = ["--focus-indicator-offset"]
+consumers = ["dock"]
+references = ["dock.modules.applications.indicators.edge-offset"]
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.along-edge-offset"
+kind = "length"
+default = "0px"
+min = -100
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Along-edge offset"
+description = "Moves the focus indicator along the Dock. Positive values move it toward the end of the Dock."
+aliases = ["--focus-indicator-along-edge-offset"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.radius"
+kind = "length"
+default = "{shape.radius-pill}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the focus indicator is."
+aliases = ["--focus-indicator-radius"]
+consumers = ["dock"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-pill"]
+
+# ── dock.modules.applications.indicators.focus.shadow ──
+[[node]]
+id = "dock.modules.applications.indicators.focus.shadow"
+label = "Shadow"
+facet = "shadow"
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.shadow.color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Glow color"
+description = "Color of the glow around the focus indicator."
+aliases = ["--focus-indicator-shadow-color"]
+consumers = ["dock"]
+references = ["palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600"]
+
+[[param]]
+id = "dock.modules.applications.indicators.focus.shadow.blur"
+kind = "length"
+default = "6px"
+min = 0
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Glow blur"
+description = "Softness of the glow around the focus indicator."
+aliases = ["--focus-indicator-shadow-blur"]
+consumers = ["dock"]
+references = ["material.blur"]
+
+# ── dock.modules.applications.indicators.focus.composed ──
+[[node]]
+id = "dock.modules.applications.indicators.focus.composed"
+label = "Composed"
+facet = "modules"
+
+# ── dock.modules.applications.indicators.open-window ──
+[[node]]
+id = "dock.modules.applications.indicators.open-window"
+label = "Open window"
+facet = "modules"
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Color"
+description = "Color of the mark on the icon of an app that has a window open."
+aliases = ["--open-window-indicator-color"]
+consumers = ["dock"]
+references = ["palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600", "palette.text.default"]
+search_terms = ["indicator", "underline", "marker"]
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.width"
+kind = "length"
+default = "4px"
+min = 0
+max = 96
+step = 1
+level = "simple"
+document = "theme"
+label = "Width"
+description = "Width of the open-window mark."
+aliases = ["--open-window-indicator-width"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.height"
+kind = "length"
+default = "4px"
+min = 0
+max = 48
+step = 1
+level = "simple"
+document = "theme"
+label = "Height"
+description = "Height of the open-window mark."
+aliases = ["--open-window-indicator-height"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.edge-offset"
+kind = "length"
+default = "{dock.modules.applications.indicators.edge-offset}"
+min = -100
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Edge offset"
+description = "Distance from the screen-side edge of the icon to the open-window mark. Positive values move it toward the screen edge, negative ones into the icon."
+aliases = ["--open-window-indicator-offset"]
+consumers = ["dock"]
+references = ["dock.modules.applications.indicators.edge-offset"]
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.along-edge-offset"
+kind = "length"
+default = "0px"
+min = -100
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Along-edge offset"
+description = "Moves the open-window mark along the Dock. Positive values move it toward the end of the Dock."
+aliases = ["--open-window-indicator-along-edge-offset"]
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.radius"
+kind = "length"
+default = "{shape.radius-pill}"
+min = 0
+max = 999
+step = 1
+level = "simple"
+document = "theme"
+label = "Radius"
+description = "How rounded the open-window mark is."
+aliases = ["--open-window-indicator-radius"]
+consumers = ["dock"]
+references = ["shape.radius-sm", "shape.radius", "shape.radius-pill"]
+
+# ── dock.modules.applications.indicators.open-window.shadow ──
+[[node]]
+id = "dock.modules.applications.indicators.open-window.shadow"
+label = "Shadow"
+facet = "shadow"
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.shadow.color"
+kind = "color"
+default = "{palette.primary.500}"
+level = "simple"
+document = "theme"
+label = "Glow color"
+description = "Color of the glow around the open-window mark."
+aliases = ["--open-window-indicator-shadow-color"]
+consumers = ["dock"]
+references = ["palette.primary.300", "palette.primary.400", "palette.primary.500", "palette.primary.600"]
+
+[[param]]
+id = "dock.modules.applications.indicators.open-window.shadow.blur"
+kind = "length"
+default = "6px"
+min = 0
+max = 100
+step = 1
+level = "simple"
+document = "theme"
+label = "Glow blur"
+description = "Softness of the glow around the open-window mark."
+aliases = ["--open-window-indicator-shadow-blur"]
+consumers = ["dock"]
+references = ["material.blur"]
+
+# ── dock.modules.text ──
+[[node]]
+id = "dock.modules.text"
+label = "Text"
+facet = "modules"
+
+[[param]]
+id = "dock.modules.text.size"
+kind = "length"
+default = "13px"
+min = 8
+max = 48
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Text size"
+description = "Size of the text of the Dock's text modules, such as the date and time, on one line. On a side edge it may shrink to fit the Dock."
+aliases = []
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.text.min-size"
+kind = "length"
+default = "9px"
+min = 6
+max = 48
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 0.5
+level = "simple"
+document = "theme"
+label = "Smallest text on a side edge"
+description = "On a side edge, the smallest size a module's text may shrink to, after wrapping, to fit the Dock. Below that, it is cut with an ellipsis."
+aliases = []
+consumers = ["dock"]
+
+[[param]]
+id = "dock.modules.text.max-lines"
+kind = "number"
+default = "3"
+min = 1
+max = 6
+step = 1
+level = "simple"
+document = "theme"
+label = "Lines on a side edge"
+description = "How many lines a module's text may take on a side edge; the rest is cut with an ellipsis."
+aliases = []
+consumers = ["dock"]
+
+# ── dock.modules.tray ──
+[[node]]
+id = "dock.modules.tray"
+label = "Tray"
+facet = "modules"
+summary = ["dock.modules.tray.size", "dock.modules.tray.icon-size", "dock.modules.tray.gap"]
+search_terms = ["notification area", "systray", "system tray"]
+
+[[param]]
+id = "dock.modules.tray.size"
+kind = "length"
+default = "32px"
+min = 14
+max = 128
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 1
+level = "simple"
+document = "theme"
+label = "Tray tile size"
+description = "Size of the clickable square around each tray icon on the Dock."
+aliases = ["--dock-tray-size"]
+consumers = ["dock"]
+search_terms = ["size", "dimension"]
+
+[[param]]
+id = "dock.modules.tray.icon-size"
+kind = "length"
+default = "22px"
+min = 10
+max = 112
+# Minimum kept: a zero-size icon or text draws nothing and collapses the layout it sizes.
+step = 1
+level = "simple"
+document = "theme"
+label = "Tray icon size"
+description = "Size of a tray icon inside its square on the Dock."
+aliases = ["--dock-tray-icon-size"]
+consumers = ["dock"]
+search_terms = ["size", "scale", "icons"]
+
+[[param]]
+id = "dock.modules.tray.gap"
+kind = "length"
+default = "7px"
+min = 0
+max = 200
+step = 1
+level = "simple"
+document = "theme"
+label = "Tray spacing"
+description = "Space between two tray icons on the Dock, and around the arrow for hidden icons."
+aliases = ["--dock-tray-gap"]
+consumers = ["dock"]
+search_terms = ["spacing", "space", "distance"]

@@ -1,0 +1,12 @@
+# loof-color -- pure color math shared by the GPUI host (icon color) and Settings (palette
+# seed from the wallpaper): sRGB <-> linear <-> OKLab/OKLCH, deterministic palette extraction
+# from pixels, seed clamping and WCAG contrast. No dependency, no GPUI, no I/O.
+# Location chosen as a new crate rather than loof-style so that it stays pure
+# and without dependency.
+[package]
+name = "loof-color"
+publish = false
+version.workspace = true
+edition = "2024"
+
+[dependencies]

@@ -1,0 +1,16 @@
+format = 10
+id = "soft-shadows"
+name = "soft-shadows"
+version = "1.0.0"
+kind = "layer"
+author = "gloof"
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+[values]
+"dock.frame.shadow-opacity" = "0.35"
+"dock.items.shadow.blur" = "24px"
+"dock.items.shadow.opacity" = "0.3"
+"material.shadow-opacity" = "0.25"

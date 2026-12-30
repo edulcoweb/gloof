@@ -1,0 +1,18 @@
+# This repository stores text files with LF endings. Without this file, Git for
+# Windows' system-wide core.autocrlf=true rewrites files to CRLF on a fresh
+# checkout (clone or worktree), which breaks byte-exact include_str! tests.
+# Force LF everywhere.
+* text=auto eol=lf
+
+# Binary assets: never apply end-of-line or text filtering to these.
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary

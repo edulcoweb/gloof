@@ -1,0 +1,140 @@
+format = 3
+id = "gloof-liquid"
+name = "Liquid"
+version = "1.0.0"
+author = "gloof"
+description = "Docks, Bars and popups turn liquid: they ripple when you sweep, click, or open and close them."
+targets = ["bar", "dock", "surfaces"]
+zones = ["bar.body", "dock.icon.float", "surfaces.body"]
+
+[provenance]
+source = "bundled"
+item = "gloof"
+
+# The character is shown in Settings as a "Preset" of the four physics parameters below: choosing it in Settings writes its
+# values into them (`loof_settings_model::effects::character_preset`), and editing one afterwards
+# keeps the character's share of the motion that the icons take. The manifest defaults are Water's
+# (`loof_style::fluid::SurfaceParams::WATER`; a test keeps the two in step).
+[parameters.character]
+kind = "choice"
+default = "water"
+values = ["water", "honey", "mercury"]
+labels = { water = "Water", honey = "Honey", mercury = "Mercury" }
+
+[parameters.amount]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 8.0
+step = 0.05
+
+[parameters.stiffness]
+kind = "number"
+default = 280.0
+min = 20.0
+max = 6000.0
+step = 10.0
+
+[parameters.wave_speed]
+kind = "number"
+default = 380.0
+min = 50.0
+max = 1200.0
+step = 10.0
+
+[parameters.damping]
+kind = "number"
+default = 7.0
+min = 1.0
+max = 60.0
+step = 1.0
+
+[parameters.viscosity]
+kind = "number"
+default = 300.0
+min = 0.0
+max = 3000.0
+step = 25.0
+
+# The light the slopes of the waves catch on the body (Docks and popups), a multiplier of the
+# glass's glint (`loof_style::dock_body::Tuning::optics`): 0 shows no light and no shade, 1 the
+# strongest. A preset does not change it.
+[parameters.highlights]
+kind = "number"
+default = 0.4
+min = 0.0
+max = 1.0
+step = 0.01
+
+# How hard the entrance of a popup (Flyout, Panel, Overlay) hits its liquid: a multiplier of what
+# the liquid feels of the motion of the surface as it comes in. 0 none, 1 default, 2 twice as hard.
+# Docks and Bars do not read it.
+[parameters.impact]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 2.0
+step = 0.05
+
+# The wake of the pointer that sweeps a popup or a Bar: multipliers of how hard its bow wave
+# pushes the liquid and of how wide it is, 1 being each surface's own
+# (`loof_style::liquid::held_wake_strength`, `held_wake_width`). A Dock has no wake. Each preset
+# writes its own (`loof_style::liquid::preset_wake`); the defaults are Water's.
+[parameters.wake_strength]
+kind = "number"
+default = 1.0
+min = 0.0
+max = 3.0
+step = 0.05
+
+[parameters.wake_width]
+kind = "number"
+default = 1.0
+min = 0.25
+max = 3.0
+step = 0.05
+
+# On a Dock: writes straight into the generic runtime hooks `dock.motion.liquid.*` (loof-registry),
+# as the other Dock Effects do. `enabled` is this Effect's own constant: without the Effect the
+# registry's `0` stands and the Dock moves as it always did.
+#
+# On the popup surfaces: the PopupHost reads this Effect's own `effects.liquid.*` ids
+# (`loof_style::popup_body::PopupLiquid::from_style`), so the character, the amount and the four
+# physics settings are also written under their own names. The core adds, from the assignment's
+# `presentations` (Flyouts, Panels, Overlays), the three ids `effects.liquid.flyout|panel|overlay`
+# that say which of them are liquid. Liquid does not open or close a popup: Popup motion does, and
+# the inertia of that motion sloshes the liquid (zone `surfaces.body`, which no other Effect owns). A
+# Dock ignores the popup names and the PopupHost the Dock's: each slice reads only its own tokens.
+#
+# On a Bar: the Bar reads its own `bar.motion.liquid.*`, written from the very same
+# parameters as the Dock's (no setting of its own). Which Bars, apart from the Docks, is the
+# assignment's scope (`per_kind` when it mixes every Dock with some Bars).
+[values]
+"bar.motion.liquid.enabled" = "1"
+"bar.motion.liquid.character" = "{effects.liquid.character}"
+"bar.motion.liquid.amount" = "{effects.liquid.amount}"
+"bar.motion.liquid.stiffness" = "{effects.liquid.stiffness}"
+"bar.motion.liquid.wave-speed" = "{effects.liquid.wave_speed}"
+"bar.motion.liquid.damping" = "{effects.liquid.damping}"
+"bar.motion.liquid.viscosity" = "{effects.liquid.viscosity}"
+"bar.motion.liquid.highlights" = "{effects.liquid.highlights}"
+"bar.motion.liquid.wake-strength" = "{effects.liquid.wake_strength}"
+"bar.motion.liquid.wake-width" = "{effects.liquid.wake_width}"
+"dock.motion.liquid.enabled" = "1"
+"dock.motion.liquid.character" = "{effects.liquid.character}"
+"dock.motion.liquid.amount" = "{effects.liquid.amount}"
+"dock.motion.liquid.stiffness" = "{effects.liquid.stiffness}"
+"dock.motion.liquid.wave-speed" = "{effects.liquid.wave_speed}"
+"dock.motion.liquid.damping" = "{effects.liquid.damping}"
+"dock.motion.liquid.viscosity" = "{effects.liquid.viscosity}"
+"dock.motion.liquid.highlights" = "{effects.liquid.highlights}"
+"effects.liquid.character" = "{effects.liquid.character}"
+"effects.liquid.amount" = "{effects.liquid.amount}"
+"effects.liquid.stiffness" = "{effects.liquid.stiffness}"
+"effects.liquid.wave-speed" = "{effects.liquid.wave_speed}"
+"effects.liquid.damping" = "{effects.liquid.damping}"
+"effects.liquid.viscosity" = "{effects.liquid.viscosity}"
+"effects.liquid.highlights" = "{effects.liquid.highlights}"
+"effects.liquid.impact" = "{effects.liquid.impact}"
+"effects.liquid.wake-strength" = "{effects.liquid.wake_strength}"
+"effects.liquid.wake-width" = "{effects.liquid.wake_width}"
