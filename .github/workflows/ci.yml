@@ -115,8 +115,18 @@ jobs:
       - name: Build
         run: cargo build --all-targets
 
+      # A runner never used a microphone nor a camera, so its user has no consent store. The privacy
+      # tests watch the real one: create it, empty, as Windows does on the first use.
+      - name: Create the privacy consent store
+        shell: pwsh
+        run: |
+          $store = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore'
+          foreach ($device in 'microphone', 'webcam') {
+            if (-not (Test-Path "$store\$device")) { New-Item "$store\$device" -Force | Out-Null }
+          }
+
       - name: Test
-        run: cargo test
+        run: cargo test --no-fail-fast
 
       - name: Validate product metadata graph
         shell: powershell
