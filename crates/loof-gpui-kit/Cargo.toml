@@ -4,7 +4,7 @@
 # runs from `crates/loof-gpui-host` with `--workspace` (or `-p loof-gpui-kit`).
 [package]
 name = "loof-gpui-kit"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2024"
 publish = false
 workspace = "../loof-gpui-host"
