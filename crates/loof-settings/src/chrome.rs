@@ -12,11 +12,13 @@ use gpui::{
 };
 use loof_gpui_kit::button::Button;
 use loof_gpui_kit::cost::Cost as KitCost;
-use loof_gpui_kit::focus::{self, Cancel};
-use loof_gpui_kit::icons::Icon;
+use loof_gpui_kit::ellipsis::Ellipsis;
+use loof_gpui_kit::focus::{self, Cancel, activatable_row};
+use loof_gpui_kit::icons::{Icon, icon};
 use loof_gpui_kit::sidebar::Sidebar;
 use loof_gpui_kit::toast::ToastPlace;
 use loof_gpui_kit::tokens::{Tokens, tokens};
+use loof_gpui_kit::tooltip::tooltip_text;
 use loof_settings_model::carve::{Object, Selection};
 use loof_settings_model::column::{Line, Page};
 use loof_settings_model::cost::Cost;
@@ -38,6 +40,10 @@ const COUNTER_WIDTH: f32 = 16.;
 const COMPACT_COUNTER_WIDTH: f32 = 12.;
 /// The wordmark at the head of the collapsed sidebar, scaled to its column.
 const COMPACT_WORDMARK_HEIGHT: f32 = 22.;
+
+/// The public repository, which `Star on GitHub` opens.
+const REPOSITORY: &str = "https://github.com/edulcoweb/gloof";
+const STAR_TIP: &str = "If you like gloof, a star helps other people find it. Opens GitHub.";
 
 actions!(loof_settings, [ToggleSidebar]);
 
@@ -744,12 +750,18 @@ impl Shell {
     ///
     /// The health is a developer's line: a build run from `target\` shows it. Elsewhere a line saying
     /// that all is well would mostly say that it often is not, and the notifications already say when
-    /// the core is lost (owner's review).
+    /// the core is lost (owner's review). The invitation to star the repository takes its room there.
     fn render_sidebar_foot(&self, t: &Tokens, compact: bool, cx: &mut Context<Self>) -> AnyElement {
         let health = if shows_health(self.conn.build.provenance) {
             self.render_health_foot(t, compact)
         } else {
-            div().flex_1().into_any_element()
+            div()
+                .flex()
+                .flex_1()
+                .min_w_0()
+                // Folded, the band has room for the fold button alone.
+                .when(!compact, |band| band.child(star_link(t)))
+                .into_any_element()
         };
         div()
             .id("sidebar-foot")
@@ -845,6 +857,38 @@ impl Shell {
     }
 }
 
+/// `Star on GitHub`, at the foot of the sidebar: always there and never asking, no notification and
+/// nothing to dismiss. Quiet at rest, it opens the repository in the browser.
+fn star_link(t: &Tokens) -> AnyElement {
+    let hover = t.colors.raised;
+    activatable_row(
+        div()
+            .id("sidebar-star")
+            .flex()
+            .min_w_0()
+            .items_center()
+            .gap(px(7.))
+            // The room of the ring and of the hover, taken back by the margin so that the star
+            // stays on the margin of the band.
+            .border_1()
+            .border_color(gpui::transparent_black())
+            .px(px(5.))
+            .py(px(3.))
+            .ml(px(-6.))
+            .rounded(px(t.radii.sm))
+            .text_size(px(t.typography.small))
+            .text_color(t.colors.text_muted)
+            .hover(move |style| style.bg(hover))
+            .tooltip(tooltip_text(STAR_TIP)),
+        t,
+        |_, cx| cx.open_url(REPOSITORY),
+    )
+    // An icon does not take the color of its row.
+    .child(icon(Icon::Star, px(14.)).text_color(t.colors.text_muted))
+    .child(div().min_w_0().ellipsis().child("Star on GitHub"))
+    .into_any_element()
+}
+
 /// Whether the foot of the sidebar shows the health of the core and the desktop: on a development
 /// build only.
 fn shows_health(provenance: loof_ipc::settings::Provenance) -> bool {
@@ -862,6 +906,11 @@ mod review_tests {
         for other in [Provenance::Public, Provenance::Daily, Provenance::Unknown] {
             assert!(!shows_health(other));
         }
+    }
+
+    #[test]
+    fn the_star_opens_the_repository_that_takes_the_issues() {
+        assert!(crate::crash_report::ISSUES.starts_with(&format!("{REPOSITORY}/")));
     }
 }
 

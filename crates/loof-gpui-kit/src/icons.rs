@@ -61,6 +61,8 @@ pub enum Icon {
     Download,
     /// Outgoing link ("Browse layouts in Library").
     External,
+    /// `Star on GitHub`, at the foot of the sidebar.
+    Star,
     /// Pencil: open an item's editor (Library rows).
     Edit,
     /// Two rounded squares, one set behind the other: `Duplicate`, a copy of what is there.
@@ -167,7 +169,7 @@ pub enum Icon {
 }
 
 impl Icon {
-    pub const ALL: [Icon; 86] = [
+    pub const ALL: [Icon; 87] = [
         Icon::ChevronDown,
         Icon::ChevronUp,
         Icon::ChevronRight,
@@ -199,6 +201,7 @@ impl Icon {
         Icon::Upload,
         Icon::Download,
         Icon::External,
+        Icon::Star,
         Icon::Edit,
         Icon::Duplicate,
         Icon::Activate,
@@ -290,6 +293,7 @@ impl Icon {
             Icon::Upload => "kit/icons/upload.svg",
             Icon::Download => "kit/icons/download.svg",
             Icon::External => "kit/icons/external.svg",
+            Icon::Star => "kit/icons/star.svg",
             Icon::Locate => "kit/icons/locate.svg",
             Icon::Inspect => "kit/icons/inspect.svg",
             Icon::Settings => "kit/icons/settings.svg",
@@ -484,6 +488,9 @@ impl Icon {
             Icon::Upload => stroke!("M9 12V4m-3 3 3-3 3 3M4 13v2h10v-2"),
             Icon::Download => stroke!("M9 3v8m-3-3 3 3 3-3M4 13v2h10v-2"),
             Icon::External => stroke!("M7 4.5H4.5v9h9V11M10 4.5h3.5V8M13.5 4.5 8.5 9.5"),
+            Icon::Star => {
+                stroke!("m9 2.5 2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.6l-4 2.2.8-4.5-3.3-3.1L7 6.6z")
+            }
             Icon::Edit => {
                 stroke!("m4 13.8.7-3.1 7.4-7.4 2.6 2.6-7.4 7.4zM10.8 4.6l2.6 2.6M4 13.8l3.3-.5")
             }
