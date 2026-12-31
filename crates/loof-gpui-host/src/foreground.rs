@@ -551,7 +551,12 @@ fn log_restored(hwnd: isize, lost: crate::fullscreen::Lost) {
         }
     };
     eprintln!(
-        "[loof-gpui-host] surface {hwnd:#x} was no longer in the foreground ({cause}): restored ({})",
+        "[loof-gpui-host] surface {hwnd:#x} was no longer in the foreground ({cause}): {} ({})",
+        if crate::native::is_topmost(hwnd) {
+            "restored"
+        } else {
+            "still out of it"
+        },
         crate::fullscreen::describe_foreground()
     );
 }
