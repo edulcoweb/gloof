@@ -1,7 +1,7 @@
 //! Pick in Carve: what the desktop chain means for the editor, and what
 //! the editor does with a drag.
 //!
-//! The shell tells Settings which registry nodes lie under the pointer ([`Chain`], narrowest first,
+//! The shell tells Settings which registry nodes lie under the pointer (`Chain`, narrowest first,
 //! `modules.cpu.chip[2:1]` › `modules.cpu.chip` › `modules.cpu` › `bar[main-bar]`). The model turns
 //! it into [`Selection`]s and into what the shell must outline, and turns a drop into a write of the
 //! configuration draft. Nothing here knows of IPC messages or windows; the view converts.

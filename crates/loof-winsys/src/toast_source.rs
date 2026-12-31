@@ -9,7 +9,7 @@
 //! 2. a toast of an app that registered a **COM activator** (`CustomActivator` of its AUMID) gets
 //!    its `launch` argument through `INotificationActivationCallback::Activate`;
 //! 3. a **system** toast (`Windows.SystemToast.*`, no app behind it) opens the page that matches
-//!    its source ([`system_page`]): a storage device opens This PC, where its drive is;
+//!    its source (`system_page`): a storage device opens This PC, where its drive is;
 //! 4. any other toast launches its application by AUMID, as before.
 //!
 //! Only the core calls this, with a notification id it found in its own live list: the

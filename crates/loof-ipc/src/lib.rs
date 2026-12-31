@@ -211,7 +211,7 @@ pub enum ToCore {
     /// Opening handshake: protocol version + identity of the surface ("bar", "dock"…).
     /// An old `backend` field is ignored without refusal: serde ignores unknown fields.
     Hello { protocol: u32, surface: SurfaceId },
-    /// Subscription to topics — the surface only receives what it displays ([D3]).
+    /// Subscription to topics — the surface only receives what it displays.
     Subscribe { topics: Vec<String> },
     /// Unsubscription.
     Unsubscribe { topics: Vec<String> },

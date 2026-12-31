@@ -2,7 +2,7 @@
 //!
 //! That virtual folder is the shell's own merge of the packaged applications (Store, MSIX, PWA)
 //! and of the Start menu shortcuts, per user and per machine, already deduplicated and named. It
-//! is read on demand: nothing is indexed nor watched ([performance] contract).
+//! is read on demand: nothing is indexed nor watched (performance contract).
 
 use windows::Win32::Foundation::PROPERTYKEY;
 use windows::Win32::System::Com::{CoTaskMemFree, IBindCtx};

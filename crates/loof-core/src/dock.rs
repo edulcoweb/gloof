@@ -2425,7 +2425,7 @@ fn settle_state(state: &mut TaskbarState, identity: &AppIdentity) -> bool {
     settle_state_moving(state, identity, &mut Vec::new())
 }
 
-/// [`settle_state`], noting in `moves` each `(old key, new key)` of a pin that changed key: what
+/// `settle_state`, noting in `moves` each `(old key, new key)` of a pin that changed key: what
 /// belongs to the application, its icon contrast, follows it.
 fn settle_state_moving(
     state: &mut TaskbarState,

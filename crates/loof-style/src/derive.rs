@@ -189,7 +189,7 @@ fn substitute_aliases(default: &str, registry: &Registry) -> String {
     out
 }
 
-/// The same rewrite as [`substitute_aliases`], for a value a *document* carries (a Theme or a
+/// The same rewrite as `substitute_aliases`, for a value a *document* carries (a Theme or a
 /// layer): `{palette.plane.bg}` is the canonical reference a Theme value holds (what the editor
 /// reads as « ↖ Palette · Background »), and the evaluator only knows `var(--bg)`. A document is user data,
 /// so nothing here panics: a reference to an id the registry does not declare, or to a param with no CSS

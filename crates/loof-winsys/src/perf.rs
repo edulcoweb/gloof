@@ -9,8 +9,8 @@
 //! live threads of the process.
 //!
 //! The `windows` crate exposes only reduced `SYSTEM_PROCESS_INFORMATION` / `SYSTEM_THREAD_INFORMATION`
-//! structs (the interesting fields are `Reserved`), so [`RawProcessInformation`] and
-//! [`RawThreadInformation`] below restate the documented x64 layout (phnt / Process Hacker). Their
+//! structs (the interesting fields are `Reserved`), so `RawProcessInformation` and
+//! `RawThreadInformation` below restate the documented x64 layout (phnt / Process Hacker). Their
 //! size and the offset of every field we read are checked at compile time, and the buffer is parsed
 //! with bounds-checked byte reads: the only `unsafe` here is the system calls themselves.
 //!

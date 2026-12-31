@@ -20,6 +20,11 @@ GPU, and changed by clicking on it.
 gloof runs next to Explorer. It injects nothing into other applications and sends no telemetry. The
 Windows taskbar is hidden while gloof runs, and comes back when you quit or uninstall it.
 
+gloof is designed and directed by one person, and built with AI assistance. It is tested on real
+hardware and by over 6,000 automated tests.
+
+If you like gloof, a star on this repository helps other people find it.
+
 ## Install
 
 Download the setup from [gloof.app](https://gloof.app/download/). Updates come from the same site,

@@ -83,7 +83,7 @@ pub const SHIFT_MAX: f64 = 4.0;
 /// Length of a ripple, physical pixels.
 pub const RIPPLE: f32 = 28.0;
 /// How fast the ripples and the frost run with the wind, physical pixels per second, in a calm;
-/// a gale runs them [`FLOW_CALM`] + [`FLOW_GAIN`] times as fast.
+/// a gale runs them `FLOW_CALM` + `FLOW_GAIN` times as fast.
 pub const RIPPLE_SPEED: f32 = 40.0;
 const FLOW_CALM: f32 = 0.35;
 const FLOW_GAIN: f32 = 1.65;

@@ -45,7 +45,7 @@
 //! - A **module type** (`modules.bat`, placed or not on the desktop) lifts its `chip` part: the type
 //!   *is* `Battery chip` for the Theme (step 6.2). A module that has more lists its own parts,
 //!   then the ones the Dock and the Status bar keep for it (`dock.modules.<type>`,
-//!   `bar.modules.<type>`; [`module_parts`]), each with its word: `Applications` reads `Adaptive icon
+//!   `bar.modules.<type>`; `module_parts`), each with its word: `Applications` reads `Adaptive icon
 //!   contrast · Icons · Indicators · Window list · Size · Chip`, `Indicators` being `In a Dock` and
 //!   `Size` `In a Status bar`. A node of those with settings only is one part, titled `Size` when they
 //!   are all lengths and by its label otherwise; one with nodes below it is a part for each of them,
@@ -56,7 +56,7 @@
 //!
 //! # The phrase
 //!
-//! One line, no counts, built from who wrote what ([`provenance`]) on the rows shown:
+//! One line, no counts, built from who wrote what (`provenance`) on the rows shown:
 //!
 //! | Situation                                              | Phrase                                                        |
 //! | ------------------------------------------------------ | ------------------------------------------------------------- |
@@ -731,7 +731,7 @@ impl EffectLine {
 /// instance) reads `On here` as soon as one object of the kind has it.
 ///
 /// The page of `Applications` lists the Effects of the Dock that draw its marks as well
-/// ([`MODULE_EFFECTS`]): they stay on the Dock, and « here » is the Dock it sits in.
+/// (`MODULE_EFFECTS`): they stay on the Dock, and « here » is the Dock it sits in.
 pub fn effects_footer(
     selection: &Selection,
     catalog: &Catalog,
@@ -1161,7 +1161,7 @@ fn leaf_title(registry: &Registry, node: &Node) -> String {
 }
 
 /// How the funnel names a part (`Size` for `bar.modules.applications`): the label of the node, except
-/// for a node of the Dock or of the Status bar that holds settings only ([`leaf_title`]).
+/// for a node of the Dock or of the Status bar that holds settings only (`leaf_title`).
 pub fn part_label(registry: &Registry, node: &str) -> Option<String> {
     let found = registry.node(node)?;
     let leaf = of_leaf_module(node)
