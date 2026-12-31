@@ -778,11 +778,7 @@ pub fn handle_command(method: &str, params: &Value) -> Result<Value, RpcError> {
                 "double" => Button::LeftDouble,
                 _ => Button::Left,
             };
-            let shell_owned = it.exe.as_deref().is_some_and(|path| {
-                std::path::Path::new(path)
-                    .file_name()
-                    .is_some_and(|name| name.eq_ignore_ascii_case("explorer.exe"))
-            });
+            let shell_owned = sys::is_shell_owned(it.exe.as_deref());
             if shell_owned && it.callback == 0 {
                 loof_winsys::shell::open_quick_settings().map_err(|message| RpcError {
                     code: -32040,
