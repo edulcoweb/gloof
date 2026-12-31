@@ -13,7 +13,7 @@
 //!   Save, since it restarts the shell;
 //! - [`TryOn`]: what was written, so that `Go back` restores exactly that and nothing else. `Keep`
 //!   is the single Save of Carve, `Go back` the discard of these writes
-//!   ([`SettingsModel::try_on`](crate::SettingsModel::try_on)).
+//!   (`SettingsModel::try_on`).
 //!
 //! A Setup **declares** values; it never erases. An Effect it does not list stays as it is, a
 //! Module option it does not set keeps its value. The Theme composition is the exception: a Setup

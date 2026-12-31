@@ -66,7 +66,7 @@
 //! the Gloof power drawing and `system.*` are the pictograms the System menu has always drawn.
 //!
 //! Beside the packs, `gloof:<name>` is a pseudo-pack of free icons: the drawings of the Start and
-//! System menu buttons and the pictograms of the actions ([`artwork::GloofIcon`]). It is no pack
+//! System menu buttons and the pictograms of the actions (`artwork::GloofIcon`). It is no pack
 //! (it is not an [`IconPack`] choice) and draws no role: a key `gloof:lock` is only ever an
 //! `IconKey`.
 //!

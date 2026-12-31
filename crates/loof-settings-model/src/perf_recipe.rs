@@ -322,7 +322,7 @@ const REST_BUDGETS: &[Budget] = &[
 ];
 
 /// The phases of the recipe, in order. The rests' budgets scale with the [`Load`]
-/// ([`REST_BUDGETS`]); the pointer on the Dock adds 7 ms/s to the rest's CPU.
+/// (`REST_BUDGETS`); the pointer on the Dock adds 7 ms/s to the rest's CPU.
 pub const PHASES_V1: [Phase; 6] = [
     Phase {
         id: "rest-far",

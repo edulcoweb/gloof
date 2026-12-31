@@ -29,7 +29,7 @@
 //! | [`validation`]   | deferred configuration validation (`settings.validate`, 220 ms, stale responses ignored) | `markDraftChanged`, `validateDraft` |
 //! | [`modules_list`]  | the list of the modules: the catalog types by where they stand on the desktop, the siblings of a placed module | — (new) |
 //! | [`nav`]           | the pages of Settings, badges, object instances     | `settings.html` (sidebar) |
-//! | [`column`]        | the column of the full window: Home, Theme, the Bars, the Docks, Modules, Popups, Launcher, Library, System, Updates | — (new) |
+//! | [`mod@column`]    | the column of the full window: Home, Theme, the Bars, the Docks, Modules, Popups, Launcher, Library, System, Updates | — (new) |
 //! | [`datetime`]      | date blocks of the date-time Module: free text, full format `%YYYY-%MM…`, preview | `shared/datetime.js` |
 //! | [`objects`]       | Objects: instances, type defaults, composition, Module options, per-instance Effects | Status bars, Docks, Modules pages |
 //! | [`options`]       | Carve's `Options` face and `Add`: scope, write target, the plan of rows, what can be added | — (new) |

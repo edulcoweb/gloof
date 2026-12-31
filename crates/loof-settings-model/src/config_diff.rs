@@ -579,7 +579,7 @@ fn assign_path(node: &mut Value, draft: Option<&Value>, parts: &[String], target
 /// A whole instance (`surface[name]`) comes or goes, the relative order of the instances
 /// (`surface[order]`) follows the draft, a zone (`surface[name].center`) is replaced as a block
 /// and any other path is set or removed where it stands. The modules of a zone that only gained
-/// or lost some go through [`apply_zone_subset`] instead.
+/// or lost some go through `apply_zone_subset` instead.
 pub fn apply_paths(baseline: &Value, draft: &Value, paths: &[String]) -> Value {
     if paths.is_empty() {
         return baseline.clone();

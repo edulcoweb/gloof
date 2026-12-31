@@ -23,7 +23,7 @@
 //! ring, the grey link. A change not saved yet has no sign of its own (decided on 2 Dec
 //! 2026): it is a sentence of a tooltip that is there for another reason, and a row whose only
 //! news is that change wears nothing, the foot of the window (`Discard`) counting it.
-//! [`InheritMark::of_row`] gathers them.
+//! `InheritMark::of_row` gathers them.
 //!
 //! This module is the words and the data; it decides nothing about the storage. Each ladder builds
 //! its notes with [`own_note`] and [`kept_note`]: the configuration rows here

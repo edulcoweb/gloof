@@ -8,7 +8,7 @@
 //! | [`hierarchy`]   | parent, label, crumb and foundation reference of an id               |
 //! | [`tree`]        | the places tree as owned types                                       |
 //! | [`flow`]        | which Effects a panel is the panel of, which shared Module type a node belongs to |
-//! | [`derive`]      | what inherits structurally                                 |
+//! | [`mod@derive`]  | what inherits structurally                                 |
 //! | [`advanced`]    | the groups and rows of Every value, the cascade trace                |
 //! | [`palette`]     | the harmonized palette generator (Accent)                            |
 //! | [`look`]        | Carve's Look face: who wrote a line, values in words, tiers, dead levers, the row |
