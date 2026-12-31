@@ -1,0 +1,83 @@
+name: Setup
+
+# Builds the setup from the sources of this repository, on a machine hosted by GitHub, with the same
+# script as a release. The result is not signed: it proves that the setup comes from this code, and it
+# is what a signing service would receive.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  # A change to the packaging itself is built before it is merged.
+  pull_request:
+    paths:
+      - '.github/workflows/setup.yml'
+      - 'package.ps1'
+      - 'packaging/**'
+      - 'global.json'
+
+concurrency:
+  group: setup-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: '0'
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      # actions/checkout v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      # actions/setup-dotnet v6.0.0
+      - name: .NET SDK of global.json
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          global-json-file: global.json
+
+      - name: Toolchain
+        run: rustup show
+
+      # actions/cache v6.1.0
+      - name: Cache the packaging tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/bin/cargo-audit.exe
+            ~/.cargo/bin/cargo-deny.exe
+            ~/.cargo/bin/cargo-about.exe
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: packaging-tools-${{ runner.os }}-audit-0.22.2-deny-0.20.2-about-0.9.3
+
+      # The versions are those package.ps1 expects: it refuses any other.
+      - name: Install pinned packaging tools
+        run: |
+          dotnet tool install -g vpk --version 1.2.161
+          cargo install --locked cargo-audit --version 0.22.2
+          cargo install --locked cargo-deny --version 0.20.2
+          cargo install --locked cargo-about --version 0.9.3 --features cli
+
+      # The licence check of package.ps1 reads both locks offline: a new machine has no crate yet.
+      - name: Fetch both locks
+        run: |
+          python -X utf8 scripts/gpui-vendor.py
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path crates/loof-gpui-host/Cargo.toml
+
+      - name: Build the setup
+        shell: pwsh
+        run: |
+          $version = [regex]::Match((Get-Content -Raw Cargo.toml), '(?m)^version = "([^"]+)"').Groups[1].Value
+          ./package.ps1 -Version $version
+
+      # actions/upload-artifact v7.0.1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: gloof-setup-unsigned
+          path: artifacts/velopack/beta/
+          if-no-files-found: error
