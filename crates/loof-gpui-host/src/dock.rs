@@ -6823,8 +6823,14 @@ impl Dock {
                     cx,
                 );
                 // One tile around the whole area, chevron included, as long as the waves draw its
-                // cells. Its thickness stays: a magnified icon stands out of it.
+                // cells. Its thickness stays: a magnified icon stands out of it, over its border.
                 let tray = tiled(div(), theme, 1.)
+                    .border_color(gpui::transparent_black())
+                    .child(under_border(
+                        [theme.border.width; 4],
+                        [theme.radius; 4],
+                        dock_theme::color(theme.border.color),
+                    ))
                     .relative()
                     .flex_none()
                     .along(edge, length)
@@ -9576,9 +9582,8 @@ impl Dock {
                     }
                 }),
             );
-        // GPUI paints the capsule's border with its container. The items keep
-        // their place in the layout, but are painted afterward so that this border
-        // never crosses an enlarged or moved icon.
+        // The items keep their place in the layout, but are painted after the rest of the
+        // capsule: an enlarged or moved icon passes over what stands beside it.
         let priority = if dragged {
             3
         } else if self.over_item == Some(index) {
@@ -9838,6 +9843,30 @@ fn tiled(frame: gpui::Div, theme: &Theme, scale: f32) -> gpui::Div {
                 spread_radius: px(theme.shadow.spread * scale),
             }])
         })
+}
+
+/// The border of a frame whose items may stand out of it, as its first child: GPUI paints the
+/// border of an element after its children, so the line would cross a magnified icon. The frame
+/// keeps the same `widths` (top, right, bottom, left) for its layout, in a transparent colour, and
+/// this covers its border box: an inset counts from the inside of the border.
+fn under_border(widths: [f32; 4], radii: [f32; 4], color: gpui::Rgba) -> gpui::Div {
+    let [top, right, bottom, left] = widths;
+    let [top_left, top_right, bottom_right, bottom_left] = radii;
+    div()
+        .absolute()
+        .top(px(-top))
+        .right(px(-right))
+        .bottom(px(-bottom))
+        .left(px(-left))
+        .border_t(px(top))
+        .border_r(px(right))
+        .border_b(px(bottom))
+        .border_l(px(left))
+        .rounded_tl(px(top_left))
+        .rounded_tr(px(top_right))
+        .rounded_br(px(bottom_right))
+        .rounded_bl(px(bottom_left))
+        .border_color(color)
 }
 
 fn icon_frame(theme: &Theme) -> gpui::Div {
@@ -10344,7 +10373,12 @@ impl Render for Dock {
         if self.gloofy_playing(now) {
             window.request_animation_frame();
         }
-        let candidate = self.candidate;
+        // Candidate session: blue identity border, whatever the Theme.
+        let frame_color = if self.candidate {
+            rgb(0x2f7cf6)
+        } else {
+            dock_theme::color(theme.frame_color)
+        };
         // With the glass over the content, the glass lays the capsule's colour itself.
         let glass_over = self.glass_over(&theme);
         // Full-width frame (`dock.frame.extent = fill`): the applications capsule takes all the
@@ -10435,23 +10469,18 @@ impl Render for Dock {
                         }])
                     },
                 )
-                // Candidate session: blue identity border, whatever the Theme.
                 .border_t(px(border_top))
                 .border_r(px(border_right))
                 .border_b(px(border_bottom))
                 .border_l(px(border_left))
-                .border_color(if !framed || skinned {
-                    // Width kept (the content's room does not change), invisible line.
-                    gpui::Rgba {
-                        r: 0.,
-                        g: 0.,
-                        b: 0.,
-                        a: 0.,
-                    }
-                } else if candidate {
-                    rgb(0x2f7cf6)
-                } else {
-                    dock_theme::color(theme.frame_color)
+                // Width kept for the layout, no line of its own: it is laid under the items below.
+                .border_color(gpui::transparent_black())
+                .when(framed && !skinned, |capsule| {
+                    capsule.child(under_border(
+                        [border_top, border_right, border_bottom, border_left],
+                        [corner_tl, corner_tr, corner_br, corner_bl],
+                        frame_color,
+                    ))
                 })
                 // The outline of the hill, painted under the items: the background and the border.
                 .children(hill.map(|paint| {
@@ -10460,11 +10489,7 @@ impl Render for Dock {
                         [corner_tl, corner_tr, corner_br, corner_bl],
                         [border_top, border_right, border_bottom, border_left],
                         (!glass_over).then(|| dock_theme::color(theme.background)),
-                        if candidate {
-                            rgb(0x2f7cf6)
-                        } else {
-                            dock_theme::color(theme.frame_color)
-                        },
+                        frame_color,
                     )
                 }))
                 .when(framed, |capsule| {

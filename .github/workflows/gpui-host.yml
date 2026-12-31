@@ -37,6 +37,24 @@ jobs:
       - name: Build release without launching
         working-directory: crates/loof-gpui-host
         run: cargo build --workspace --release --locked
+      # The runner has the animation effects of Windows turned off, which the shell reads as reduced
+      # motion: the tests of the transitions would see them land at once.
+      - name: Turn the animation effects of Windows on
+        shell: pwsh
+        run: |
+          Add-Type -Namespace Win32 -Name Settings -MemberDefinition @'
+          [DllImport("user32.dll", SetLastError = true)]
+          public static extern bool SystemParametersInfo(uint action, uint param, IntPtr value, uint update);
+          [DllImport("user32.dll", SetLastError = true)]
+          public static extern bool SystemParametersInfo(uint action, uint param, ref int value, uint update);
+          '@
+          $enabled = 0
+          [void][Win32.Settings]::SystemParametersInfo(0x1042, 0, [ref]$enabled, 0)
+          "Animation effects before: $enabled"
+          [void][Win32.Settings]::SystemParametersInfo(0x1043, 0, [IntPtr]1, 3)
+          [void][Win32.Settings]::SystemParametersInfo(0x1042, 0, [ref]$enabled, 0)
+          "Animation effects now: $enabled"
+          if (-not $enabled) { throw 'The animation effects are still off.' }
       - name: Tests without HWND (host, kit, GPUI Settings)
         working-directory: crates/loof-gpui-host
         run: cargo test --workspace --locked
