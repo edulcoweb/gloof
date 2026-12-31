@@ -2080,11 +2080,11 @@ dependencies = [
 
 [[package]]
 name = "loof-color"
-version = "0.2.1"
+version = "0.2.2"
 
 [[package]]
 name = "loof-gpui-host"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "embed-resource",
  "gpui",
@@ -2112,7 +2112,7 @@ dependencies = [
 
 [[package]]
 name = "loof-gpui-kit"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "gpui",
  "log",
@@ -2125,14 +2125,14 @@ dependencies = [
 
 [[package]]
 name = "loof-icons"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "miniz_oxide 0.8.9",
 ]
 
 [[package]]
 name = "loof-ipc"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-style",
  "serde",
@@ -2141,21 +2141,21 @@ dependencies = [
 
 [[package]]
 name = "loof-monitor"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "windows 0.62.2",
 ]
 
 [[package]]
 name = "loof-profile"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "dirs 6.0.0",
 ]
 
 [[package]]
 name = "loof-registry"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -2164,7 +2164,7 @@ dependencies = [
 
 [[package]]
 name = "loof-settings"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "embed-resource",
  "futures",
@@ -2190,7 +2190,7 @@ dependencies = [
 
 [[package]]
 name = "loof-settings-model"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-ipc",
  "loof-style",
@@ -2200,7 +2200,7 @@ dependencies = [
 
 [[package]]
 name = "loof-shell-native"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-style",
  "windows 0.62.2",
@@ -2211,7 +2211,7 @@ dependencies = [
 
 [[package]]
 name = "loof-style"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-icons",
  "loof-registry",
@@ -2221,7 +2221,7 @@ dependencies = [
 
 [[package]]
 name = "loof-winsys"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-monitor",
  "png",

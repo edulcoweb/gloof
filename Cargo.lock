@@ -554,11 +554,11 @@ checksum = "0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad"
 
 [[package]]
 name = "loof-color"
-version = "0.2.1"
+version = "0.2.2"
 
 [[package]]
 name = "loof-core"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "base64",
  "dirs",
@@ -591,14 +591,14 @@ dependencies = [
 
 [[package]]
 name = "loof-icons"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "miniz_oxide",
 ]
 
 [[package]]
 name = "loof-ipc"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-style",
  "serde",
@@ -607,7 +607,7 @@ dependencies = [
 
 [[package]]
 name = "loof-jumplist"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "embed-resource",
  "loof-ipc",
@@ -617,25 +617,25 @@ dependencies = [
 
 [[package]]
 name = "loof-monitor"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "windows",
 ]
 
 [[package]]
 name = "loof-profile"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "dirs",
 ]
 
 [[package]]
 name = "loof-rank"
-version = "0.2.1"
+version = "0.2.2"
 
 [[package]]
 name = "loof-registry"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-registry",
  "serde",
@@ -645,7 +645,7 @@ dependencies = [
 
 [[package]]
 name = "loof-rescue"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "embed-resource",
  "loof-profile",
@@ -656,7 +656,7 @@ dependencies = [
 
 [[package]]
 name = "loof-settings-model"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-ipc",
  "loof-registry",
@@ -667,7 +667,7 @@ dependencies = [
 
 [[package]]
 name = "loof-shell-native"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-style",
  "png",
@@ -679,7 +679,7 @@ dependencies = [
 
 [[package]]
 name = "loof-style"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-icons",
  "loof-registry",
@@ -689,7 +689,7 @@ dependencies = [
 
 [[package]]
 name = "loof-update"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-profile",
  "loof-winsys",
@@ -701,7 +701,7 @@ dependencies = [
 
 [[package]]
 name = "loof-winsys"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "loof-monitor",
  "png",
