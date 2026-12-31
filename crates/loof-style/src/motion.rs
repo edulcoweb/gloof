@@ -58,8 +58,8 @@
 //!   animations off a steady mark tells it instead ([`AttentionAnimation::drawn`]).
 //!
 //! A pose that two situations share has one name and one function, with the constants of the
-//! situation: Pulse and Ripple are the launch's, the focus's and the attention's ([`pulse_grow`],
-//! [`ripple_ring`]), Fade is the close's, the unpin's and the ungroup's ([`fade_out`]), Zap the
+//! situation: Pulse and Ripple are the launch's, the focus's and the attention's (`pulse_grow`,
+//! `ripple_ring`), Fade is the close's, the unpin's and the ungroup's ([`fade_out`]), Zap the
 //! unpin's and the ungroup's.
 //!
 //! # Scales
@@ -1403,7 +1403,7 @@ impl Response {
     /// - Bounce: the icon hops by one unit then by [`ATTENTION_BOUNCE_SECOND`] of it (parabolas, over
     ///   [`ATTENTION_BOUNCE_MS`]), then rests.
     /// - Ring: a ring spreads by [`RIPPLE_SPREAD`] units as far as the room it has and fades, over
-    ///   [`ATTENTION_RING_MS`] ([`ripple_ring`], the pose of a Ripple), then rests.
+    ///   [`ATTENTION_RING_MS`] (`ripple_ring`, the pose of a Ripple), then rests.
     /// - Wiggle: the icon shakes along the Dock by [`ATTENTION_WIGGLE_PX`], [`ATTENTION_WIGGLE_SWINGS`]
     ///   times to and fro and dying out, over [`ATTENTION_WIGGLE_MS`], then rests.
     /// - Breathe: a white veil of [`ATTENTION_BREATHE_VEIL`] rises and falls (a sine) over the cycle;

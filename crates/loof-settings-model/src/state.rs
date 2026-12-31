@@ -92,7 +92,7 @@ impl std::error::Error for ResponseError {}
 pub enum OpenDocumentError {
     /// The Theme draft covers one document at a time: the modified one must
     /// first be saved or abandoned. The view offers Save, Discard or Cancel, then calls
-    /// [`SettingsModel::open_document_discarding`] or saves first.
+    /// `SettingsModel::open_document_discarding` or saves first.
     UnsavedDraft,
     UnknownDocument(String),
 }
@@ -530,7 +530,7 @@ impl SettingsModel {
         self.composition.draft().base.as_deref()
     }
 
-    /// [`SettingsModel::resolve_path`] for a route already read.
+    /// `SettingsModel::resolve_path` for a route already read.
     ///
     /// A Library page lands on the tab its item lives in: `library/themes/<layer>`, the route of a
     /// layer before the `Layers` tab existed, lands on `Layers`, the page of the column.

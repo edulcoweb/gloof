@@ -15,7 +15,7 @@
 //! | ------------------------------------- | ------------------------------------ |
 //! | [`Catalog::effect_surfaces`]          | `effectSurfaces`                     |
 //! | [`conflicts`]                         | `effectConflicts`                    |
-//! | [`parameter_issue`], [`parameter_issues`] | `effectParameterIssue(s)`        |
+//! | `parameter_issue`, `parameter_issues` | `effectParameterIssue(s)`        |
 //! | [`ParamSpec::numeric_value`], [`ParamSpec::write_number`] | `effectNumericValue`, `normalizeEffectNumber` |
 //! | [`EffectsDraft::set_effect_enabled`]… | `effectAssignment(create)`, `bindEffectsPage` handlers |
 //! | [`rename_surface_references`]         | (absent from the JS: renaming migrated nothing) |
@@ -476,7 +476,7 @@ pub fn css_var_token(text: &str) -> Option<(String, Option<String>)> {
     })
 }
 
-/// [`parameter_issue`] against the Theme tokens a parameter can reference (`tokens`, see
+/// `parameter_issue` against the Theme tokens a parameter can reference (`tokens`, see
 /// [`crate::effect_tokens::theme_tokens`]). A `{ "theme": "--token" }` reference to a token absent
 /// from the list or of another `kind`, or outside the parameter's bounds, is rejected ("references
 /// an incompatible Theme token"), as the core would reject it. `tokens = None`: the list is
@@ -1948,7 +1948,7 @@ impl ParameterIssue {
     }
 }
 
-/// [`parameter_issues`] against the referenceable Theme tokens (see [`parameter_issue_in`]).
+/// `parameter_issues` against the referenceable Theme tokens (see [`parameter_issue_in`]).
 pub fn parameter_issues_in(
     catalog: &Catalog,
     assignments: &[Assignment],

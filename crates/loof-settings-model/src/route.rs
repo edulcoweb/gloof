@@ -222,7 +222,7 @@ pub enum Element {
     Licenses,
     /// Carve, the editor, as a page of the window. Unlike the parse-only items above it is a
     /// page: its root is [`Root::Carve`]. The route does not say what Carve edits, the selection of
-    /// the editor does; as an alias, [`legacy::resolve`](crate::route::legacy::resolve) lands
+    /// the editor does; as an alias, [`legacy::resolve`] lands
     /// `carve` on the root of the editor. Nothing navigates to it yet (the window shows Carve by its
     /// mode): the shell asserts it, like the parse-only items.
     Carve,

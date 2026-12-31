@@ -71,9 +71,9 @@ pub const STANDBY_OPTION: &str = "enabled";
 
 /// Do two `gloof.toml` documents (as JSON) differ only by the Module options in `live`, in the
 /// Module defaults or in an occurrence? Two equal documents do too. With `composition`, Modules may
-/// also come, go, move between zones and objects, or go in standby (see [`composition_is_live`]);
+/// also come, go, move between zones and objects, or go in standby (see `composition_is_live`);
 /// with the name of a surface type in `relaunch`, its surfaces may come and go (see
-/// [`surfaces_come_and_go`]).
+/// `surfaces_come_and_go`).
 pub fn differs_only_by_live_options(
     running: &Value,
     candidate: &Value,

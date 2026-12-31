@@ -57,6 +57,10 @@ const TRAY_MAILBOX_CAPACITY: usize = 256;
 const MAX_TRAY_COPYDATA: usize = 4 * 1024;
 const EXPLORER_RELAY_TIMEOUT_MS: u32 = 250;
 const DELAYED_RECAPTURE_TICKS: u8 = 4;
+/// Ticks between two registration requests to the owner of an icon without a callback.
+const REPAIR_INTERVAL_TICKS: u8 = 4;
+/// An app that never declares a callback is left alone after this many requests.
+const MAX_REPAIR_ATTEMPTS: u8 = 3;
 const MENU_ANCHOR_GAP: i32 = 8;
 const MENU_WATCH_DURATION: Duration = Duration::from_millis(800);
 const MENU_WATCH_INTERVAL: Duration = Duration::from_millis(8);
@@ -231,6 +235,25 @@ thread_local! {
     static REAL_TRAY: Cell<isize> = const { Cell::new(0) };
     /// Bounded raw-event mailbox. `wndproc` is only a producer; the pump loop is the consumer.
     static MAILBOX: RefCell<TrayMailbox> = RefCell::new(TrayMailbox::new());
+    /// Registration requests already sent for the icons without a callback.
+    static REPAIRS: RefCell<HashMap<(i64, u32), u8>> = RefCell::new(HashMap::new());
+}
+
+/// Puts the spy back in front of Explorer's tray. `FindWindow("Shell_TrayWnd")` returns the first
+/// one in Z order, so the icon messages only reach us from there.
+fn raise_spy(spy: HWND) {
+    // SAFETY: Z-order change of our own window, without activation.
+    let _ = unsafe {
+        SetWindowPos(
+            spy,
+            Some(HWND_TOPMOST),
+            0,
+            0,
+            0,
+            0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+        )
+    };
 }
 
 /// Starts the spy host: creates the topmost `Shell_TrayWnd` window, broadcasts `TaskbarCreated`,
@@ -245,6 +268,7 @@ pub fn run(
     SINK.with(|s| *s.borrow_mut() = Some(Box::new(on_event)));
     STATE.with(|state| state.borrow_mut().clear());
     MAILBOX.with(|mailbox| *mailbox.borrow_mut() = TrayMailbox::new());
+    REPAIRS.with(|repairs| repairs.borrow_mut().clear());
     crate::watch_trace::name_thread("systray");
 
     for mut item in initial_items {
@@ -297,15 +321,7 @@ pub fn run(
 
         // Topmost: `FindWindow("Shell_TrayWnd")` returns the first one in Z order → we must come
         // BEFORE explorer's to intercept the tray's WM_COPYDATA.
-        let _ = SetWindowPos(
-            hwnd,
-            Some(HWND_TOPMOST),
-            0,
-            0,
-            0,
-            0,
-            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
-        );
+        raise_spy(hwnd);
         REAL_TRAY.with(|c| c.set(find_real_tray(hwnd)));
 
         // Broadcasts TaskbarCreated → the apps re-add their icons (we capture the initial state).
@@ -320,6 +336,7 @@ pub fn run(
         // wndproc.
         let timer = SetTimer(None, 1, 500, None);
         let mut recapture_ticks = DELAYED_RECAPTURE_TICKS;
+        let mut repair_ticks = REPAIR_INTERVAL_TICKS;
 
         let mut msg = MSG::default();
         loop {
@@ -335,15 +352,7 @@ pub fn run(
                 if should_stop() {
                     break;
                 }
-                let _ = SetWindowPos(
-                    hwnd,
-                    Some(HWND_TOPMOST),
-                    0,
-                    0,
-                    0,
-                    0,
-                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
-                );
+                raise_spy(hwnd);
                 // Purge of dead owners: same continuous validation as the real taskbar. One
                 // `IsWindow` per icon every 500 ms — negligible.
                 purge_dead_owners();
@@ -365,6 +374,11 @@ pub fn run(
                             "[systray] TaskbarCreated recapture deferred until topmost settles"
                         );
                     }
+                } else if repair_ticks > 0 {
+                    repair_ticks -= 1;
+                } else {
+                    repair_ticks = REPAIR_INTERVAL_TICKS;
+                    request_missing_callbacks(taskbar_created);
                 }
                 continue;
             }
@@ -544,7 +558,8 @@ fn tray_rect_query_reply(sender: WPARAM, copy: &COPYDATASTRUCT) -> Option<LRESUL
 
 struct OwnerWindows {
     pid: u32,
-    visible: HashSet<isize>,
+    visible_only: bool,
+    windows: HashSet<isize>,
 }
 
 extern "system" fn collect_owner_window(hwnd: HWND, lparam: LPARAM) -> BOOL {
@@ -555,8 +570,8 @@ extern "system" fn collect_owner_window(hwnd: HWND, lparam: LPARAM) -> BOOL {
     unsafe {
         GetWindowThreadProcessId(hwnd, Some(&mut pid));
     }
-    if pid == context.pid && unsafe { IsWindowVisible(hwnd) }.as_bool() {
-        context.visible.insert(hwnd.0 as isize);
+    if pid == context.pid && (!context.visible_only || unsafe { IsWindowVisible(hwnd) }.as_bool()) {
+        context.windows.insert(hwnd.0 as isize);
     }
     BOOL(1)
 }
@@ -570,13 +585,19 @@ fn owner_pid(owner: HWND) -> Option<u32> {
 }
 
 fn visible_owner_windows(pid: u32) -> HashSet<isize> {
+    owner_windows(pid, true)
+}
+
+/// Top-level windows of a process: the ones a broadcast reaches.
+fn owner_windows(pid: u32, visible_only: bool) -> HashSet<isize> {
     let mut context = OwnerWindows {
         pid,
-        visible: HashSet::new(),
+        visible_only,
+        windows: HashSet::new(),
     };
     let context_ptr = &mut context as *mut OwnerWindows as isize;
     let _ = unsafe { EnumWindows(Some(collect_owner_window), LPARAM(context_ptr)) };
-    context.visible
+    context.windows
 }
 
 fn window_class(hwnd: HWND) -> String {
@@ -817,8 +838,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             // Relay to the real tray (safety net: if loof dies, the native taskbar keeps the
             // icons). The relay remains synchronous because `WM_COPYDATA` requires it, but it is
             // bounded: a frozen Explorer does not hold the third-party caller indefinitely. The
-            // send makes Explorer rise again; the pump re-asserts our topmost after the callback
-            // returns.
+            // send can make Explorer rise again: see below.
             let me = SELF_HWND.try_with(Cell::get).unwrap_or(0);
             let mut real = REAL_TRAY.try_with(Cell::get).unwrap_or(0);
             // The tray HWND is resolved once at startup; if Explorer restarts (crash/update) that
@@ -845,6 +865,13 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 if sent.0 != 0 {
                     relayed = Some(relay_result);
                 }
+            }
+            // Back in front before the sender resumes. On `TaskbarCreated`, an app deletes its icon
+            // then adds it at once: left to the pump, our return came too late and the addition
+            // went to Explorer alone. The next partial update then created an icon without a
+            // callback, deaf to every click (Discord).
+            if cds.dwData == TRAY_DWDATA {
+                raise_spy(hwnd);
             }
             return LRESULT(relay_reply(cds.dwData, relayed));
         }
@@ -936,17 +963,7 @@ fn drain_mailbox() {
     }
     let me = SELF_HWND.with(Cell::get);
     if me != 0 {
-        let _ = unsafe {
-            SetWindowPos(
-                HWND(me as *mut _),
-                Some(HWND_TOPMOST),
-                0,
-                0,
-                0,
-                0,
-                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
-            )
-        };
+        raise_spy(HWND(me as *mut _));
     }
 }
 
@@ -1144,6 +1161,63 @@ fn purge_dead_owners() {
         forget_virtual_icon_rect(owner, uid);
         eprintln!("[systray] dead owner purged (owner=0x{owner:x}, uid={uid})");
         emit(SystrayEvent::Removed { owner, uid });
+    }
+}
+
+/// Whether the icon belongs to Explorer, whose system icons may have no callback at all.
+pub fn is_shell_owned(exe: Option<&str>) -> bool {
+    exe.and_then(|path| std::path::Path::new(path).file_name())
+        .is_some_and(|name| name.eq_ignore_ascii_case("explorer.exe"))
+}
+
+/// Icons to ask again, after counting this request. An icon that got its callback, or whose owner
+/// died, starts afresh; one merely removed keeps its count, since the app deletes it to answer us.
+fn due_repairs(
+    state: &HashMap<(i64, u32), TrayItem>,
+    attempts: &mut HashMap<(i64, u32), u8>,
+    is_live: impl Fn(i64) -> bool,
+) -> Vec<(i64, u32)> {
+    attempts
+        .retain(|key, _| is_live(key.0) && state.get(key).is_none_or(|item| item.callback == 0));
+    state
+        .values()
+        .filter(|item| item.callback == 0 && !is_shell_owned(item.exe.as_deref()))
+        .filter_map(|item| {
+            let count = attempts.entry(item.key()).or_default();
+            (*count < MAX_REPAIR_ATTEMPTS).then(|| {
+                *count += 1;
+                item.key()
+            })
+        })
+        .collect()
+}
+
+/// Asks the owners of the icons without a callback to register them again.
+///
+/// An icon whose `NIM_ADD` escaped us is only known by its partial updates: it shows, but we have
+/// nowhere to send its clicks. `TaskbarCreated` makes the app declare it in full; only the windows
+/// of that process get it, so the other icons do not move.
+fn request_missing_callbacks(taskbar_created: u32) {
+    let due = STATE.with(|state| {
+        REPAIRS
+            .with(|repairs| due_repairs(&state.borrow(), &mut repairs.borrow_mut(), owner_is_live))
+    });
+    let mut asked = HashSet::new();
+    for (owner, uid) in due {
+        let Some(pid) = owner_pid(HWND(owner as *mut core::ffi::c_void)) else {
+            continue;
+        };
+        eprintln!(
+            "[systray] icon without a callback, registration requested (pid={pid}, uid={uid})"
+        );
+        if !asked.insert(pid) {
+            continue;
+        }
+        for window in owner_windows(pid, false) {
+            let window = HWND(window as *mut core::ffi::c_void);
+            // SAFETY: message POSTED (non-blocking) to a third-party HWND.
+            let _ = unsafe { PostMessageW(Some(window), taskbar_created, WPARAM(0), LPARAM(0)) };
+        }
     }
 }
 
@@ -1612,6 +1686,74 @@ mod tests {
         assert_eq!(retained.version, 0, "NIM_ADD/MODIFY never carries uVersion");
         assert_eq!(retained.tooltip, "undefined");
         assert_eq!(retained.exe.as_deref(), Some("app.exe"));
+    }
+
+    fn tray_item(owner: i64, callback: u32, exe: &str) -> TrayItem {
+        TrayItem {
+            owner,
+            uid: 3,
+            callback,
+            icon: 0,
+            version: 0,
+            tooltip: String::new(),
+            exe: Some(exe.into()),
+        }
+    }
+
+    fn state_of(items: impl IntoIterator<Item = TrayItem>) -> HashMap<(i64, u32), TrayItem> {
+        items.into_iter().map(|item| (item.key(), item)).collect()
+    }
+
+    #[test]
+    fn only_third_party_icons_without_a_callback_are_asked_again() {
+        let state = state_of([
+            tray_item(1, 0, r"C:\Apps\Discord.exe"),
+            tray_item(2, 0x8001, r"C:\Apps\Other.exe"),
+            tray_item(3, 0, r"C:\Windows\Explorer.EXE"),
+        ]);
+
+        let due = due_repairs(&state, &mut HashMap::new(), |_| true);
+
+        assert_eq!(due, vec![(1, 3)]);
+    }
+
+    #[test]
+    fn an_app_that_never_declares_a_callback_is_left_alone() {
+        let state = state_of([tray_item(1, 0, "app.exe")]);
+        let mut attempts = HashMap::new();
+        for _ in 0..MAX_REPAIR_ATTEMPTS {
+            assert_eq!(due_repairs(&state, &mut attempts, |_| true).len(), 1);
+            // The app deletes its icon to answer: the count must survive it.
+            due_repairs(&HashMap::new(), &mut attempts, |_| true);
+        }
+
+        assert!(due_repairs(&state, &mut attempts, |_| true).is_empty());
+    }
+
+    #[test]
+    fn a_repaired_icon_or_a_dead_owner_starts_afresh() {
+        let mut attempts = HashMap::from([((1, 3), 3), ((2, 3), 3)]);
+        let state = state_of([tray_item(1, 0x8001, "app.exe")]);
+
+        due_repairs(&state, &mut attempts, |owner| owner == 1);
+
+        assert!(attempts.is_empty());
+    }
+
+    /// The addition missed, a partial update leaves the icon deaf; the full declaration that
+    /// follows the request gives it its callback back.
+    #[test]
+    fn a_full_registration_repairs_an_icon_born_from_a_partial_update() {
+        let owner = unsafe { windows::Win32::UI::WindowsAndMessaging::GetDesktopWindow() }.0 as i64;
+        let declared = tray_item(owner, 0x8001, "app.exe");
+        let callback = || STATE.with(|state| state.borrow()[&(owner, 3)].callback);
+
+        apply(NIM_MODIFY, NIF_ICON, declared.clone());
+        assert_eq!(callback(), 0);
+
+        apply(NIM_DELETE, 0, declared.clone());
+        apply(NIM_ADD, NIF_MESSAGE | NIF_ICON, declared);
+        assert_eq!(callback(), 0x8001);
     }
 
     #[test]
