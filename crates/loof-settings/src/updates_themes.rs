@@ -58,6 +58,8 @@ const MOTION_MS: u64 = 240;
 const BODY_INDENT: f32 = 28.;
 /// The widest a value is written before it is cut: a colour mix is long.
 const VALUE_WIDTH: f32 = 150.;
+/// How much faster than the name the rest of a header gives way when the window is narrow.
+const DETAILS_SHRINK: f32 = 1_000.;
 
 /// A gesture on the section.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -299,7 +301,13 @@ impl Shell {
         let c = t.colors;
         let id = &section.id;
         let epoch = self.updates.theme_epoch;
-        let frame = div().border_b_1().border_color(c.border_subtle);
+        // A column stretches the header to the edge. As a block, this frame left it at the width of its
+        // words, and its buttons stopped short.
+        let frame = div()
+            .flex()
+            .flex_col()
+            .border_b_1()
+            .border_color(c.border_subtle);
         if let Some(answer) = section.answer {
             let Some(text) = section.answered_line() else {
                 return div().into_any_element();
@@ -366,30 +374,7 @@ impl Shell {
             .flex_none()
             .text_color(c.text_muted),
         )
-        .child(
-            div()
-                .flex_none()
-                .text_size(px(t.typography.label))
-                .font_weight(FontWeight::SEMIBOLD)
-                .text_color(c.text_strong)
-                .child(SharedString::from(section.name.clone())),
-        )
-        // Where the update comes from (`from gloof 0.1.0-beta.11`), once its release is known.
-        .children(section.origin().map(|origin| {
-            div()
-                .flex_none()
-                .text_size(px(t.typography.small))
-                .text_color(c.text_muted)
-                .child(SharedString::from(origin))
-        }))
-        .child(
-            div()
-                .flex_none()
-                .text_size(px(t.typography.small))
-                .text_color(c.text_muted)
-                .child(SharedString::from(format!("\u{b7} {}", section.tag()))),
-        )
-        .child(div().flex_1());
+        .child(header_words(t, section));
         if !open {
             header = header.child(
                 div()
@@ -559,6 +544,43 @@ fn settle(element: Div, key: String, reduced: bool) -> AnyElement {
             },
         )
         .into_any_element()
+}
+
+/// The words of a header: the name, then where the update comes from (`from gloof 0.1.0-beta.11`, once
+/// its release is known) and where the Theme is. They take the room the summary and the two answers
+/// leave, and are cut there, the name last: a line too long for the window would push its buttons
+/// out of the column.
+fn header_words(t: &Tokens, section: &ThemeUpdateSection) -> Div {
+    let c = t.colors;
+    let details: String = section
+        .origin()
+        .into_iter()
+        .chain([format!("\u{b7} {}", section.tag())])
+        .collect::<Vec<_>>()
+        .join("  ");
+    let mut details = div()
+        .min_w_0()
+        .ellipsis()
+        .text_size(px(t.typography.small))
+        .text_color(c.text_muted)
+        .child(SharedString::from(details));
+    details.style().flex_shrink = Some(DETAILS_SHRINK);
+    div()
+        .flex_1()
+        .min_w_0()
+        .flex()
+        .items_center()
+        .gap(px(8.))
+        .child(
+            div()
+                .min_w_0()
+                .ellipsis()
+                .text_size(px(t.typography.label))
+                .font_weight(FontWeight::SEMIBOLD)
+                .text_color(c.text_strong)
+                .child(SharedString::from(section.name.clone())),
+        )
+        .child(details)
 }
 
 /// `WHAT CHANGES · 2`.

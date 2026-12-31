@@ -10,8 +10,8 @@ use windows::Win32::Graphics::Gdi::{
 use windows::Win32::System::Threading::GetCurrentProcessId;
 use windows::Win32::UI::WindowsAndMessaging::{
     GWL_EXSTYLE, GWL_STYLE, GetClassNameW, GetForegroundWindow, GetShellWindow, GetWindowLongPtrW,
-    GetWindowThreadProcessId, HWND_BOTTOM, HWND_TOPMOST, IsIconic, IsWindow, IsWindowVisible,
-    IsZoomed, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetWindowPos, WS_CAPTION, WS_EX_TOPMOST,
+    GetWindowThreadProcessId, HWND_BOTTOM, IsIconic, IsWindow, IsWindowVisible, IsZoomed,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetWindowPos, WS_CAPTION, WS_EX_TOPMOST,
     WS_MAXIMIZEBOX, WS_SYSMENU, WS_THICKFRAME,
 };
 
@@ -555,13 +555,12 @@ pub fn yield_to_fullscreen(hwnd: isize, covered: bool) {
         });
         return;
     }
-    let after = if covered { HWND_BOTTOM } else { HWND_TOPMOST };
-    let place = || {
+    if covered {
         // SAFETY: Z-order only of our window, without moving or activating it.
         let _ = crate::native::yielding(hwnd, || unsafe {
             SetWindowPos(
                 HWND(hwnd as *mut _),
-                Some(after),
+                Some(HWND_BOTTOM),
                 0,
                 0,
                 0,
@@ -569,25 +568,9 @@ pub fn yield_to_fullscreen(hwnd: isize, covered: bool) {
                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
             )
         });
-    };
-    place();
-    if !covered && !crate::native::is_topmost(hwnd) {
-        // Windows keeps a window out of the band while one it owns sits in it without its owner.
-        let released = crate::native::release_stray_topmost_owned(hwnd);
-        place();
-        eprintln!(
-            "[loof-gpui-host] surface {hwnd:#x} refused the topmost band; {released} owned \
-             window(s) taken out of it, {}",
-            if crate::native::is_topmost(hwnd) {
-                "back in the band"
-            } else {
-                "still out of it"
-            }
-        );
-    }
-    if covered {
         crate::preview::hide();
     } else {
+        crate::native::enter_topmost(hwnd);
         // A Bar that comes back to the top of the band went over the Dock of its edge.
         crate::seating::keep_docks_above_bars();
     }

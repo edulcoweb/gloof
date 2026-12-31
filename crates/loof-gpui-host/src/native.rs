@@ -60,6 +60,10 @@ pub fn make_shell_surface(window: &gpui::Window) {
             eprintln!("[loof-gpui-host] surface not placed in the foreground: {error}");
         }
     }
+    // The first window of the thread owns its Default IME window, and may be refused the band.
+    if !is_topmost(hwnd.0 as isize) {
+        enter_topmost(hwnd.0 as isize);
+    }
 }
 
 /// Ordinary window without native decoration (Scratchpad): no Windows rounded corners, border or
@@ -496,6 +500,68 @@ mod under_tests {
             stray_topmost_owned(DOCK, &[(DOCK, 0, false), (31, 20, true), (20, DOCK, true)]),
             vec![20, 31]
         );
+    }
+}
+
+#[cfg(test)]
+mod topmost_tests {
+    use windows::Win32::UI::WindowsAndMessaging::{
+        CreateWindowExW, DestroyWindow, SW_SHOWNOACTIVATE, ShowWindow, WINDOW_EX_STYLE,
+        WS_DISABLED, WS_EX_TOOLWINDOW,
+    };
+    use windows::core::w;
+
+    use super::*;
+
+    fn popup(ex_style: WINDOW_EX_STYLE, owner: Option<HWND>) -> HWND {
+        // SAFETY: a window of a system class, off every screen, destroyed by the test.
+        unsafe {
+            CreateWindowExW(
+                ex_style | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
+                w!("STATIC"),
+                None,
+                WS_POPUP | WS_DISABLED,
+                -20_000,
+                -20_000,
+                200,
+                50,
+                owner,
+                None,
+                None,
+                None,
+            )
+        }
+        .expect("a popup")
+    }
+
+    /// The first surface of the thread, then one that owns a topmost window through an ordinary one,
+    /// as the Dock owns `MSCTFIME UI`: Windows refuses both at first, both end up in the band, and
+    /// come back to it after a yield.
+    #[test]
+    #[ignore = "opens windows, off every screen"]
+    fn a_surface_refused_by_a_window_it_owns_enters_the_band() {
+        let first = popup(WINDOW_EX_STYLE(0), None);
+        let second = popup(WINDOW_EX_STYLE(0), None);
+        let between = popup(WINDOW_EX_STYLE(0), Some(second));
+        popup(WS_EX_TOPMOST, Some(between));
+        for surface in [first, second] {
+            let key = surface.0 as isize;
+            // SAFETY: windows of this test, shown without activation, off every screen.
+            unsafe {
+                let _ = ShowWindow(surface, SW_SHOWNOACTIVATE);
+            }
+            enter_topmost(key);
+            assert!(is_topmost(key));
+            crate::fullscreen::yield_to_fullscreen(key, true);
+            assert!(!is_topmost(key));
+            enter_topmost(key);
+            assert!(is_topmost(key));
+        }
+        // SAFETY: the owned windows go with their owner.
+        unsafe {
+            let _ = DestroyWindow(second);
+            let _ = DestroyWindow(first);
+        }
     }
 }
 
@@ -1130,7 +1196,9 @@ pub fn is_topmost(key: isize) -> bool {
 /// the window stays where it is. A Dock owns the thread's Default IME window once it took the focus
 /// (a click), and that one owns the topmost `MSCTFIME UI`; a yield to `HWND_BOTTOM` (a UAC prompt)
 /// takes the Dock and its IME window out of the band but leaves `MSCTFIME UI` in it, and the Dock
-/// stayed under every window until the shell restarted.
+/// stayed under every window until the shell restarted. The first window of the thread owns the
+/// Default IME window from its creation: its very first entry can be refused, and the refused call
+/// itself puts the IME window in the band.
 pub(crate) fn stray_topmost_owned(key: isize, windows: &[(isize, isize, bool)]) -> Vec<isize> {
     let owner_of = |window: isize| {
         windows
@@ -1167,13 +1235,48 @@ pub(crate) fn stray_topmost_owned(key: isize, windows: &[(isize, isize, bool)]) 
     }
 }
 
+/// Puts the surface `key` in the topmost band, without moving or activating it. Windows can refuse
+/// it in silence because of a window it owns ([`stray_topmost_owned`]): that one is taken out of the
+/// band first, then follows its owner back into it.
+pub fn enter_topmost(key: isize) {
+    let place = || {
+        // SAFETY: Z-order only of our window, without moving or activating it.
+        let _ = yielding(key, || unsafe {
+            SetWindowPos(
+                HWND(key as *mut _),
+                Some(HWND_TOPMOST),
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+            )
+        });
+    };
+    place();
+    if is_topmost(key) {
+        return;
+    }
+    let released = release_stray_topmost_owned(key);
+    place();
+    eprintln!(
+        "[loof-gpui-host] surface {key:#x} refused the topmost band; {released} owned window(s) \
+         taken out of it, {}",
+        if is_topmost(key) {
+            "back in the band"
+        } else {
+            "still out of it"
+        }
+    );
+}
+
 /// Takes out of the topmost band the windows of this thread that would keep `key` out of it
 /// ([`stray_topmost_owned`]). Returns how many were moved.
-pub fn release_stray_topmost_owned(key: isize) -> usize {
+fn release_stray_topmost_owned(key: isize) -> usize {
     use windows::Win32::Foundation::LPARAM;
     use windows::Win32::System::Threading::GetCurrentThreadId;
     use windows::Win32::UI::WindowsAndMessaging::{
-        EnumThreadWindows, GW_OWNER, GetWindow, HWND_NOTOPMOST, SWP_NOOWNERZORDER,
+        EnumThreadWindows, GW_OWNER, GetWindow, HWND_NOTOPMOST,
     };
     use windows::core::BOOL;
     unsafe extern "system" fn collect(window: HWND, found: LPARAM) -> BOOL {
@@ -1202,7 +1305,9 @@ pub fn release_stray_topmost_owned(key: isize) -> usize {
         .collect();
     let stray = stray_topmost_owned(key, &windows);
     for window in &stray {
-        // SAFETY: a window of this thread: order only, its owner left where it is.
+        // Without `SWP_NOOWNERZORDER`: with it, Windows takes the window out of the band but refuses
+        // the band to its owner again right after.
+        // SAFETY: a window of this thread: order only.
         let _ = unsafe {
             SetWindowPos(
                 HWND(*window as *mut _),
@@ -1211,7 +1316,7 @@ pub fn release_stray_topmost_owned(key: isize) -> usize {
                 0,
                 0,
                 0,
-                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
             )
         };
     }
