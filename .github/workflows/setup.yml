@@ -42,6 +42,18 @@ jobs:
       - name: Toolchain
         run: rustup show
 
+      # actions/cache v6.1.0
+      - name: Cache the packaging tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/bin/cargo-audit.exe
+            ~/.cargo/bin/cargo-deny.exe
+            ~/.cargo/bin/cargo-about.exe
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: packaging-tools-${{ runner.os }}-audit-0.22.2-deny-0.20.2-about-0.9.3
+
       # The versions are those package.ps1 expects: it refuses any other.
       - name: Install pinned packaging tools
         run: |
@@ -49,6 +61,13 @@ jobs:
           cargo install --locked cargo-audit --version 0.22.2
           cargo install --locked cargo-deny --version 0.20.2
           cargo install --locked cargo-about --version 0.9.3 --features cli
+
+      # The licence check of package.ps1 reads both locks offline: a new machine has no crate yet.
+      - name: Fetch both locks
+        run: |
+          python -X utf8 scripts/gpui-vendor.py
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path crates/loof-gpui-host/Cargo.toml
 
       - name: Build the setup
         shell: pwsh
