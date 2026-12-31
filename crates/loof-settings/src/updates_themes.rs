@@ -301,7 +301,13 @@ impl Shell {
         let c = t.colors;
         let id = &section.id;
         let epoch = self.updates.theme_epoch;
-        let frame = div().border_b_1().border_color(c.border_subtle);
+        // A column, not a block: in a block the header takes the width of its words, and its buttons
+        // stop short of the edge.
+        let frame = div()
+            .flex()
+            .flex_col()
+            .border_b_1()
+            .border_color(c.border_subtle);
         if let Some(answer) = section.answer {
             let Some(text) = section.answered_line() else {
                 return div().into_any_element();
