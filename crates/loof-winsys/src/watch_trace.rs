@@ -163,7 +163,7 @@ pub(crate) fn drained(events: usize) {
     });
 }
 
-/// Writes the line of the calling thread once [`REPORT_EVERY`] has passed since the last one.
+/// Writes the line of the calling thread once `REPORT_EVERY` has passed since the last one.
 pub fn report_if_due() {
     if !enabled() {
         return;

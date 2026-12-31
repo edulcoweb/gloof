@@ -4,10 +4,10 @@
 //!
 //! The model produces requests and consumes responses, with no network:
 //!
-//! 1. [`SettingsModel::package_request`] builds the request for a [`PackageAction`], or refuses it
+//! 1. `SettingsModel::package_request` builds the request for a [`PackageAction`], or refuses it
 //!    ([`Refused`]) when the state blocks it (package in use, document modified…);
 //! 2. the view sends it to the core;
-//! 3. [`SettingsModel::apply_package_response`] adopts the response (`appearance`, `effects`,
+//! 3. `SettingsModel::apply_package_response` adopts the response (`appearance`, `effects`,
 //!    `modules` projection and registry) **without touching drafts in progress**, and returns
 //!    either the next step ([`PackageOutcome::Next`]: importing an Effect first goes through
 //!    `settings.effect.inspect`), or what has to be shown ([`Done`]).

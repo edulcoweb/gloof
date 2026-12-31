@@ -13,7 +13,7 @@
 //! | Square preview of a Theme, traits line, what a layer changes | [`preview`] |
 //! | Side-panel sheet of an item | [`sheet`] |
 //! | Tab counters, availability of a tab | [`count`], [`availability`] |
-//! | Setups: the library, its cards and sheets | [`setups`], [`SetupLibrary`] |
+//! | Setups: the library, its cards and sheets | `setups`, [`SetupLibrary`] |
 //! | Immediate actions: requests and responses | [`actions`] (via `SettingsModel::package_request`) |
 //!
 //! Everything here is derived from the model state ([`SettingsModel`]): the Theme library, the
@@ -260,7 +260,7 @@ pub struct Card {
     /// "by gloof", otherwise nothing.
     pub author: Option<String>,
     /// The line under the name: author and provenance ("by you · created from Gloof"), otherwise
-    /// "by <author>".
+    /// `by <author>`.
     pub byline: Option<String>,
     /// The traits line ("Glass · Rounded · Floating Dock", "Changes Dock frame · 1 setting",
     /// "Docks · Status bars"). It also serves as a search target.

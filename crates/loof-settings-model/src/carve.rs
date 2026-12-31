@@ -1220,7 +1220,7 @@ const NOT_MODULES: [&str; 2] = ["common", "text"];
 /// The module a key the Dock or the Status bar keeps for it belongs to: the object and
 /// the registry's name of the module (`bar.modules.tray.icon-size` → Status bar, `tray`;
 /// `dock.modules.separator.width` → Dock, `separator`). `None` for any other key, and for what is
-/// the object's own under `modules` ([`NOT_MODULES`]): the same rule as [`Selection::for_theme_node`].
+/// the object's own under `modules` (`NOT_MODULES`): the same rule as [`Selection::for_theme_node`].
 pub fn placed_module(key: &str) -> Option<(ObjectKind, &str)> {
     let (head, rest) = key.split_once('.')?;
     let kind = ObjectKind::of_type_key(head)?;
