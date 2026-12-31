@@ -301,8 +301,8 @@ impl Shell {
         let c = t.colors;
         let id = &section.id;
         let epoch = self.updates.theme_epoch;
-        // A column, not a block: in a block the header takes the width of its words, and its buttons
-        // stop short of the edge.
+        // A column stretches the header to the edge. As a block, this frame left it at the width of its
+        // words, and its buttons stopped short.
         let frame = div()
             .flex()
             .flex_col()
