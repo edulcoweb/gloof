@@ -83,6 +83,7 @@ mod wind_lean;
 fn main() {
     // A panic leaves its cause in crash.log of the log folder.
     loof_profile::logs::install_panic_hook(env!("CARGO_BIN_NAME"), env!("CARGO_PKG_VERSION"));
+    loof_profile::install::leave_release_dir();
     if let Err(error) = run() {
         eprintln!("[loof-gpui-host] failed: {error}");
         std::process::exit(1);

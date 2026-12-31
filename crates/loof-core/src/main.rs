@@ -440,6 +440,9 @@ fn main() -> std::io::Result<()> {
     // above are pure diagnostics with no observable effect, so they legitimately precede it.
     // Auto-apply stays off: the core applies a release explicitly, it never inherits one at startup.
     run_velopack_startup();
+    // Velopack starts the core from its release folder: every app it opens would keep that folder
+    // open and block the next update. Done after the Velopack hooks, which expect to run there.
+    loof_profile::install::leave_release_dir();
     // B1 exercises the installed Rust SDK without creating a second shell session. Only the
     // disposable package identity is accepted; the updater still runs our normal fast callbacks.
     if velopack_probe::run_if_requested()? {

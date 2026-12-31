@@ -57,7 +57,7 @@ default-members = [
 # Single version of the product release: Velopack packs a release under ONE version, and the
 # guardian checks after the swap that the executables are those of the expected version. Eight
 # independent versions would give that check no reference.
-version = "0.2.0"
+version = "0.2.1"
 
 # Line numbers only in debug: full debug info made up most of the ~25 GB of target/debug.
 # Backtraces still carry locations.

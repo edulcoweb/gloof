@@ -367,14 +367,44 @@ pub fn is_user_data_dir_in(path: &Path, appdata: &Path, local_app_data: &Path) -
 /// Windows path equality: case-insensitive, `/` and `\` alike, without a verbatim prefix or a
 /// trailing separator.
 pub fn same_path(left: &Path, right: &Path) -> bool {
-    fn normalized(path: &Path) -> String {
-        path.to_string_lossy()
-            .replace('/', "\\")
-            .trim_start_matches("\\\\?\\")
-            .trim_end_matches('\\')
-            .to_lowercase()
-    }
     normalized(left) == normalized(right)
+}
+
+fn normalized(path: &Path) -> String {
+    path.to_string_lossy()
+        .replace('/', "\\")
+        .trim_start_matches("\\\\?\\")
+        .trim_end_matches('\\')
+        .to_lowercase()
+}
+
+/// Moves an installed process out of the folder of its release. A process working from there
+/// holds that folder open, and so does every program it starts without a folder of its own: an app
+/// opened from a Dock or the Launcher keeps it open after the shell is gone, and Windows then
+/// refuses the folder swap of the next update. Velopack starts the core from the release folder, so
+/// the core leaves it first. Development builds are left where they were started.
+pub fn leave_release_dir() {
+    let (Ok(exe), Ok(cwd)) = (std::env::current_exe(), std::env::current_dir()) else {
+        return;
+    };
+    if !runs_from_installation(&exe) {
+        return;
+    }
+    let Some(release) = exe.parent() else {
+        return;
+    };
+    let neutral = dirs::home_dir().unwrap_or_else(std::env::temp_dir);
+    if let Some(target) = working_dir_outside(&cwd, release, &neutral) {
+        let _ = std::env::set_current_dir(target);
+    }
+}
+
+/// `neutral` when `cwd` is `release` or lies under it, else `None`: a working folder elsewhere
+/// is left as it is.
+pub fn working_dir_outside(cwd: &Path, release: &Path, neutral: &Path) -> Option<PathBuf> {
+    let (cwd, release) = (normalized(cwd), normalized(release));
+    let inside = cwd == release || cwd.starts_with(&format!("{release}\\"));
+    inside.then(|| neutral.to_path_buf())
 }
 
 #[cfg(test)]
@@ -383,6 +413,34 @@ mod tests {
 
     const LOCAL: &str = r"C:\Users\tester\AppData\Local";
     const ROAMING: &str = r"C:\Users\tester\AppData\Roaming";
+
+    /// A process working from its release folder moves out, wherever it is under it; a folder
+    /// that only shares the name's start stays.
+    #[test]
+    fn a_working_folder_in_the_release_moves_to_the_neutral_folder() {
+        let release = Path::new(r"C:\Users\tester\AppData\Local\gloof\current");
+        let home = Path::new(r"C:\Users\tester");
+        for cwd in [
+            r"C:\Users\tester\AppData\Local\gloof\current",
+            r"c:\users\TESTER\appdata\local\gloof\Current\",
+            r"C:\Users\tester\AppData\Local\gloof\current\assets",
+            r"\\?\C:\Users\tester\AppData\Local\gloof\current",
+        ] {
+            let target = working_dir_outside(Path::new(cwd), release, home);
+            assert_eq!(target.as_deref(), Some(home), "{cwd}");
+        }
+        for cwd in [
+            r"C:\Users\tester",
+            r"C:\Users\tester\AppData\Local\gloof",
+            r"C:\Users\tester\AppData\Local\gloof\current-old",
+        ] {
+            assert_eq!(
+                working_dir_outside(Path::new(cwd), release, home),
+                None,
+                "{cwd}"
+            );
+        }
+    }
 
     /// Only the public and the daily installations count; a development build runs
     /// from its `target\` directory.

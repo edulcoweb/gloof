@@ -156,6 +156,8 @@ fn fit_height(wanted: f32, screen: f32) -> f32 {
 fn main() {
     // A panic leaves its cause in crash.log of the logs folder.
     loof_profile::logs::install_panic_hook(env!("CARGO_BIN_NAME"), env!("CARGO_PKG_VERSION"));
+    // Its Start menu entry starts it from the release folder, which then stays open.
+    loof_profile::install::leave_release_dir();
     if let Err(error) = run() {
         eprintln!("[loof-settings] startup failed: {error}");
         std::process::exit(1);
